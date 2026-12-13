@@ -298,7 +298,7 @@
             <label class="flex items-center gap-1.5 cursor-pointer"><input id="include-learned" type="checkbox" class="accent-terracotta"> Öğrendiklerimi de sor</label>
             <button id="reset-progress" type="button" class="underline underline-offset-2 hover:text-rust transition">İlerlemeyi sıfırla</button>
         </div>
-        <p class="mt-2">Bir kelimeyi arka arkaya 2 kez doğru bilince öğrenilmiş sayılır.</p>
+        <p class="mt-2">Bir kelimeyi arka arkaya 2 kez doğru bilince öğrenilmiş sayılır. Doğru cevap 2 saniye sonra otomatik geçer, yanlış bildiğin kelime birkaç soru sonra tekrar karşına çıkar.</p>
     </footer>
 
     <!-- Tüm Kelime Listesi Modalı -->
@@ -1374,7 +1374,14 @@
             if (pool.length === 0) pool = OXFORD_A1_WORDS;
             const shuffled = shuffleArray(pool);
             const missedBefore = w => !isLearned(w.en) && progress[w.en] && progress[w.en].w > 0;
-            deck = [...shuffled.filter(missedBefore), ...shuffled.filter(w => !missedBefore(w))];
+            const missed = shuffled.filter(missedBefore);
+            deck = shuffled.filter(w => !missedBefore(w));
+            // Geçmişte yanlış yapılan kelimeler destenin ilk yarısına rastgele serpiştirilir (hepsi başa yığılmaz)
+            missed.forEach(w => {
+                const span = Math.min(deck.length + 1, Math.max(10, Math.ceil(deck.length * 0.5)));
+                deck.splice(Math.floor(Math.random() * span), 0, w);
+            });
+            clearTimeout(autoNextTimer);
             roundStreak = 0;
             renderPlayer();
             renderLearned();
@@ -1483,12 +1490,18 @@
                 answerInputEl.className = "w-full px-5 py-4 text-center text-lg sm:text-xl font-semibold bg-sageLight border-2 border-sage rounded-2xl text-sage transition-all";
                 feedbackBoxEl.className = "rounded-2xl p-4 text-center bg-sageLight border border-sage/30 text-sage";
                 feedbackTitleEl.textContent = "Doğru Cevap! (+1 Skor)";
+                clearTimeout(autoNextTimer);
+                autoNextTimer = setTimeout(() => { if (isAnswered) goToNextQuestion(); }, 2000);
                 feedbackDetailEl.textContent = `${item.en} = ${item.tr}${isLearned(item.en) ? "  ✓ Öğrenildi" : ""}`;
                 nextBtnEl.classList.remove("hidden");
             } else {
                 lives -= 1;
                 recordResult(item.en, false);
                 roundStreak = 0;
+                // Yanlış kelime 5-8 soru sonra bu turda bir kez daha karşına çıkar
+                if (!deck.slice(currentIndex + 1).includes(item)) {
+                    deck.splice(Math.min(currentIndex + 1 + 5 + Math.floor(Math.random() * 4), deck.length), 0, item);
+                }
                 renderLives();
                 mistakes.push({ en: item.en, tr: item.tr, user: rawUserAnswer.trim() });
 
@@ -1509,6 +1522,7 @@
 
         // Sonraki Soruya Geç veya Oyunu Bitir
         function goToNextQuestion() {
+            clearTimeout(autoNextTimer);
             if (lives <= 0) {
                 endGame(false);
                 return;
@@ -1640,6 +1654,7 @@
         const BADGES = { first10: "İlk 10 kelime öğrenildi", learned100: "100 kelime öğrenildi", combo10: "10 doğru üst üste", daily: "İlk günlük hedef" };
         let profile = null;
         let roundStreak = 0;
+        let autoNextTimer = null;
         let selectedAvatar = AVATARS[0];
         try { profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null"); } catch (e) { profile = null; }
         function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {} }
