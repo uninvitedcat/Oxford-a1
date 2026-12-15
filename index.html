@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Oxford A1 — Bohem Kelime Atölyesi</title>
-    <meta name="claude:search" content="Oxford A1 kelime listesindeki 897 kelimeyi yazarak test eden bir kelime ezberleme oyunu. Üç can, skor ve rekor tutar, öğrenilen kelimeleri hatırlar, oyuncuya rütbe ve günlük seri verir, açık ve yeşil tonlu koyu tema sunar; İngilizceden Türkçeye ve Türkçeden İngilizceye karışık sorular sorar. Sıcak toprak tonlarında, bohem bir tasarımı vardır.">
+    <meta name="claude:search" content="Oxford A1 kelime listesindeki 897 kelimeyi yazarak test eden bir kelime ezberleme oyunu. Üç can, skor ve rekor tutar, öğrenilen kelimeleri hatırlar, isteğe bağlı hesapla ortak sıralama sunar, oyuncuya rütbe ve günlük seri verir, açık ve yeşil tonlu koyu tema sunar; İngilizceden Türkçeye ve Türkçeden İngilizceye karışık sorular sorar. Sıcak toprak tonlarında, bohem bir tasarımı vardır."> 
     <style>body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-    <!-- Supabase JS -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <!-- Google Fonts: Lora (Bohem/Editoryal Serif) & Plus Jakarta Sans (Temiz Modern Arayüz) -->
@@ -42,9 +40,10 @@
     </script>
 
     <style>
+        /* Bohem doku ve yumuşak geçişler */
         body {
             background-color: #F7F3EB;
-            background-image:
+            background-image: 
                 radial-gradient(at 10% 10%, rgba(200, 109, 81, 0.06) 0px, transparent 50%),
                 radial-gradient(at 90% 90%, rgba(91, 123, 101, 0.07) 0px, transparent 50%);
             color: #2E2620;
@@ -69,27 +68,40 @@
             40%, 80% { transform: translateX(6px); }
         }
 
-        .anim-correct { animation: pulseGentle 0.4s ease-out; }
-        .anim-wrong { animation: shakeGentle 0.4s ease-in-out; }
+        .anim-correct {
+            animation: pulseGentle 0.4s ease-out;
+        }
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #F7F3EB; }
-        ::-webkit-scrollbar-thumb { background: #D5C7B2; border-radius: 9999px; }
+        .anim-wrong {
+            animation: shakeGentle 0.4s ease-in-out;
+        }
+
+        /* Özel ince kaydırma çubuğu */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5C7B2;
+            border-radius: 9999px;
+        }
     </style>
-    <script>(function(){var t=null;try{t=localStorage.getItem("oxford_a1_boho_theme")}catch(e){}var d=t?t==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark")})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem("oxford_a1_boho_theme")}catch(e){}var d=t?t==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark")})();</script>
     <style>
         :root{--parchment:247 243 235;--linen:255 253 249;--sand:228 217 200;--terracotta:200 109 81;--terracottaDark:168 85 60;--sage:91 123 101;--sageLight:235 242 237;--rust:184 74 57;--rustLight:249 234 231;--espresso:46 38 32;--taupe:120 107 95}
         html.dark{color-scheme:dark;--parchment:17 26 21;--linen:25 37 31;--sand:48 68 57;--terracotta:224 138 108;--terracottaDark:201 115 90;--sage:143 191 159;--sageLight:30 56 42;--rust:226 125 108;--rustLight:58 36 32;--espresso:232 239 230;--taupe:157 176 163}
         html.dark body{background-color:rgb(var(--parchment));background-image:radial-gradient(at 10% 10%,rgba(143,191,159,.10) 0,transparent 50%),radial-gradient(at 90% 90%,rgba(91,140,110,.12) 0,transparent 50%);color:rgb(var(--espresso))}
         html.dark .boho-card{background-color:rgb(var(--linen));border-color:rgb(var(--sand));box-shadow:0 18px 40px -15px rgba(0,0,0,.55),0 4px 12px -2px rgba(0,0,0,.3)}
-        html.dark #dict-modal, html.dark #leaderboard-modal{background-color:rgba(5,10,7,.65)}
+        html.dark #dict-modal,html.dark #lb-modal{background-color:rgba(5,10,7,.65)}
         html.dark ::-webkit-scrollbar-track{background:rgb(var(--parchment))}
         html.dark ::-webkit-scrollbar-thumb{background:rgb(var(--sand))}
     </style>
 </head>
 <body class="font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
-    <!-- Dekoratif Bohem Botanik Çizimler -->
+    <!-- Dekoratif Bohem Botanik Çizimler (Arka Plan Köşeleri) -->
     <svg class="fixed top-0 left-0 w-44 h-44 sm:w-64 sm:h-64 text-terracotta/15 pointer-events-none -z-10" viewBox="0 0 200 200" fill="none">
         <path d="M-10,140 C40,120 70,70 90,-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         <path d="M35,105 C20,85 25,65 42,60 C55,75 48,95 35,105 Z" stroke="currentColor" stroke-width="1.5"/>
@@ -106,7 +118,7 @@
         <circle cx="85" cy="165" r="24" stroke="currentColor" stroke-width="1"/>
     </svg>
 
-    <!-- Üst Bilgi Çubuğu -->
+    <!-- Üst Bilgi Çubuğu (Header) -->
     <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-2 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-full bg-terracotta/15 border border-terracotta/30 flex items-center justify-center text-terracotta">
@@ -116,28 +128,14 @@
             </div>
             <div>
                 <h1 class="font-serif font-semibold text-lg sm:text-xl tracking-tight text-espresso leading-none">Oxford A1</h1>
-                <p class="text-xs text-taupe mt-0.5">Kelime Atölyesi • <span id="total-vocab-count">0</span> Kelime</p>
-                <p class="text-[11px] text-taupe mt-1 leading-tight">
-                    <span id="player-line">Çevrimdışı</span>
-                    <button id="edit-profile" type="button" class="underline underline-offset-2 hover:text-terracotta ml-1">hesap / profil</button>
-                    <button id="btn-logout" type="button" class="hidden underline underline-offset-2 hover:text-rust ml-1.5">çıkış</button>
-                </p>
-                <div class="mt-1.5 flex items-center gap-2">
-                    <div class="h-1.5 w-24 rounded-full bg-sand/70 overflow-hidden"><div id="learned-bar" class="h-full bg-sage rounded-full transition-all duration-500" style="width:0%"></div></div>
-                    <span class="text-[11px] text-sage font-semibold"><span id="learned-count">0</span> öğrenildi</span>
-                    <span id="sync-status" class="text-[10px] text-taupe"></span>
-                </div>
+                <span id="total-vocab-count" class="hidden"></span>
             </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <div class="flex items-center gap-2 sm:gap-3">
             <button id="theme-toggle" type="button" aria-label="Koyu / açık tema" class="px-3 py-1.5 rounded-xl text-base bg-linen border border-sand hover:border-terracotta/50 transition shadow-sm">🌙</button>
 
-            <!-- Sıralama Butonu -->
-            <button id="btn-open-leaderboard" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm">
-                <span>🏆</span>
-                <span>Sıralama</span>
-            </button>
+            <button id="btn-open-lb" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm"><span>🏆</span><span>Sıralama</span></button>
 
             <!-- Sözlük İncele Butonu -->
             <button id="btn-open-dict" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm">
@@ -157,25 +155,49 @@
 
     <!-- Ana Uygulama Alanı -->
     <main class="w-full max-w-xl mx-auto px-4 my-auto py-4">
+        <section id="stats-card" class="boho-card rounded-3xl p-4 mb-4 flex items-center gap-4">
+            <div class="relative w-[76px] h-[76px] shrink-0">
+                <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90"><circle cx="18" cy="18" r="15.5" fill="none" stroke-width="3.2" style="stroke:rgb(var(--sand))"/><circle id="ring" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="97.39" stroke-dashoffset="97.39" style="stroke:rgb(var(--sage));transition:stroke-dashoffset .6s ease"/></svg>
+                <div class="absolute inset-0 flex items-center justify-center"><span id="ring-pct" class="font-serif font-bold text-base text-espresso">0%</span></div>
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5"><span id="p-avatar" class="text-lg">🦊</span><span id="p-name" class="font-serif font-bold text-espresso truncate">Misafir</span><button id="edit-profile" type="button" class="text-[11px] text-taupe underline underline-offset-2 hover:text-terracotta ml-1">değiştir</button></div>
+                <div class="text-xs text-sage font-semibold mt-0.5"><span id="p-rank">Çaylak</span> · <span id="learned-count">0</span> / 897 öğrenildi</div>
+                <div id="p-next" class="text-[11px] text-taupe mt-0.5"></div>
+                <div class="mt-2 flex items-center gap-2">
+                    <div class="flex-1 h-1.5 rounded-full bg-sand/70 overflow-hidden"><div id="daily-bar" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width:0%"></div></div>
+                    <span id="p-daily" class="text-[11px] text-taupe whitespace-nowrap"></span>
+                    <span id="p-streak" class="text-[11px] font-semibold text-terracotta whitespace-nowrap"></span>
+                </div>
+            </div>
+        </section>
 
-        <!-- Durum Göstergesi -->
+        
+        <!-- Durum Göstergesi (Skor, İlerleme, 3 Can) -->
         <div id="hud-bar" class="flex items-center justify-between mb-4 px-2">
+            <!-- Skor Kartı -->
             <div class="flex items-center gap-2 bg-linen border border-sand px-3.5 py-2 rounded-2xl shadow-sm">
                 <span class="text-xs uppercase tracking-wider text-taupe font-semibold">Skor</span>
                 <span id="score-display" class="font-serif text-xl font-bold text-terracotta">0</span>
             </div>
 
+            <!-- İlerleme -->
             <div class="text-center">
                 <span id="progress-display" class="text-xs font-medium text-taupe bg-sand/40 px-3 py-1 rounded-full">1 / 665</span>
             </div>
 
+            <!-- 3 Can Göstergesi -->
             <div class="flex items-center gap-1.5 bg-linen border border-sand px-3.5 py-2 rounded-2xl shadow-sm" title="3 yanlışta elenirsin">
-                <div id="lives-container" class="flex items-center gap-1"></div>
+                <div id="lives-container" class="flex items-center gap-1">
+                    <!-- Kalpler JS ile doldurulacak -->
+                </div>
             </div>
         </div>
 
         <!-- Soru Kartı -->
         <section id="quiz-card" class="boho-card rounded-3xl p-6 sm:p-10 transition-all duration-300 relative overflow-hidden">
+            
+            <!-- Üst Etiket: Dil Yönü -->
             <div class="flex items-center justify-between mb-6">
                 <span id="direction-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-terracotta/10 text-terracotta border border-terracotta/20">
                     İngilizce → Türkçe
@@ -183,6 +205,7 @@
                 <span class="text-xs text-taupe/70 italic font-serif">Tüm anlamlar kabul</span>
             </div>
 
+            <!-- Sorulan Kelime -->
             <div class="text-center my-6 sm:my-8">
                 <p class="text-xs uppercase tracking-widest text-taupe mb-2" id="prompt-hint">Bu kelimenin Türkçe karşılığı nedir?</p>
                 <h2 id="question-word" class="font-serif text-3xl sm:text-5xl font-bold text-espresso tracking-tight break-words leading-tight">
@@ -190,36 +213,39 @@
                 </h2>
             </div>
 
+            <!-- Cevap Formu -->
             <form id="answer-form" class="mt-6 space-y-4" autocomplete="off">
                 <div class="relative">
-                    <input
-                        type="text"
-                        id="answer-input"
-                        placeholder="Cevabını buraya yaz..."
-                        autocomplete="off"
-                        autocorrect="off"
-                        autocapitalize="off"
+                    <input 
+                        type="text" 
+                        id="answer-input" 
+                        placeholder="Cevabını buraya yaz..." 
+                        autocomplete="off" 
+                        autocorrect="off" 
+                        autocapitalize="off" 
                         spellcheck="false"
                         class="w-full px-5 py-4 text-center text-lg sm:text-xl font-medium bg-parchment/70 border-2 border-sand rounded-2xl text-espresso placeholder-taupe/50 focus:outline-none focus:border-terracotta focus:bg-linen transition-all"
                     />
                 </div>
 
+                <!-- Geri Bildirim Kutusu (Doğru / Yanlış) -->
                 <div id="feedback-box" class="hidden rounded-2xl p-4 text-center transition-all">
                     <p id="feedback-title" class="font-semibold text-base"></p>
                     <div id="feedback-detail" class="text-sm mt-1"></div>
                 </div>
 
+                <!-- Aksiyon Butonları -->
                 <div class="pt-1">
-                    <button
-                        type="submit"
+                    <button 
+                        type="submit" 
                         id="submit-btn"
                         class="w-full py-3.5 px-6 rounded-2xl bg-terracotta hover:bg-terracottaDark active:scale-[0.99] text-linen font-semibold text-base shadow-md shadow-terracotta/20 transition-all cursor-pointer"
                     >
                         Kontrol Et
                     </button>
 
-                    <button
-                        type="button"
+                    <button 
+                        type="button" 
                         id="next-btn"
                         class="hidden w-full py-3.5 px-6 rounded-2xl bg-espresso hover:bg-espresso/90 active:scale-[0.99] text-linen font-semibold text-base shadow-md transition-all cursor-pointer"
                     >
@@ -229,7 +255,7 @@
             </form>
         </section>
 
-        <!-- Oyun Bitti Ekranı -->
+        <!-- Oyun Bitti / Elendin Ekranı -->
         <section id="gameover-card" class="hidden boho-card rounded-3xl p-8 sm:p-10 text-center">
             <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rustLight border border-rust/30 flex items-center justify-center text-rust">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -252,13 +278,14 @@
 
             <p id="learned-summary" class="text-sm text-sage font-semibold mb-5"></p>
 
+            <!-- Son Hatalar Özeti -->
             <div id="mistakes-summary" class="hidden text-left bg-parchment/80 border border-sand rounded-2xl p-4 mb-6">
                 <p class="text-xs font-semibold uppercase tracking-wider text-taupe mb-2">Bu Turda Kaçırdığın Kelimeler:</p>
                 <ul id="mistakes-list" class="space-y-1.5 text-sm text-espresso"></ul>
             </div>
 
-            <button
-                type="button"
+            <button 
+                type="button" 
                 id="restart-btn"
                 class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-linen font-semibold text-base shadow-md shadow-terracotta/20 transition-all cursor-pointer"
             >
@@ -268,56 +295,33 @@
 
     </main>
 
-    <!-- Giriş / Kayıt / Profil Modalı -->
-    <div id="welcome-modal" class="hidden fixed inset-0 z-[60] bg-parchment/95 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="welcome-modal" class="hidden fixed inset-0 z-[60] bg-parchment flex items-center justify-center p-4">
         <div class="boho-card rounded-3xl p-7 w-full max-w-sm text-center">
-            <div class="flex gap-2 mb-5 bg-parchment p-1 rounded-2xl border border-sand">
-                <button id="tab-login" type="button" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-terracotta text-linen transition">Giriş Yap</button>
-                <button id="tab-register" type="button" class="flex-1 py-2 rounded-xl text-xs font-semibold text-taupe hover:text-espresso transition">Kayıt Ol</button>
-            </div>
-
-            <h2 id="auth-heading" class="font-serif text-2xl font-bold text-espresso mb-1">Hesabına Gir</h2>
-            <p id="auth-sub" class="text-sm text-taupe mb-4">E-posta gerekmez; kullanıcı adı ve şifrenle kaldığın yerden devam et.</p>
-
-            <div id="avatar-picker-wrap" class="hidden mb-4">
-                <div id="avatar-grid" class="grid grid-cols-4 gap-2"></div>
-            </div>
-
-            <input id="name-input" maxlength="16" placeholder="Kullanıcı adı (2-16 karakter)..." autocomplete="username" class="w-full px-4 py-3 text-center text-base bg-parchment/70 border-2 border-sand rounded-2xl text-espresso focus:outline-none focus:border-terracotta mb-3">
-            <input id="password-input" type="password" placeholder="Şifre (en az 6 karakter)..." autocomplete="current-password" class="w-full px-4 py-3 text-center text-base bg-parchment/70 border-2 border-sand rounded-2xl text-espresso focus:outline-none focus:border-terracotta mb-3">
-
-            <p id="auth-error" class="hidden text-xs text-rust font-medium mb-3"></p>
-
-            <button id="welcome-start" type="button" class="w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-linen font-semibold shadow-md shadow-terracotta/20 transition">Giriş Yap</button>
-            <button id="close-auth-modal" type="button" class="hidden mt-3 text-xs text-taupe underline hover:text-espresso">Kapat</button>
-        </div>
-    </div>
-
-    <!-- Sıralama Modalı -->
-    <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="boho-card w-full max-w-lg max-h-[80vh] rounded-3xl flex flex-col overflow-hidden">
-            <div class="p-5 border-b border-sand flex items-center justify-between gap-3 bg-linen">
-                <div>
-                    <h3 class="font-serif text-xl font-bold text-espresso">🏆 Ortak Sıralama</h3>
-                    <p class="text-xs text-taupe">En yüksek skor ve öğrenilen kelime sayısına göre</p>
-                </div>
-                <button id="btn-close-leaderboard" type="button" class="p-2 rounded-xl hover:bg-parchment text-taupe hover:text-espresso transition">✕</button>
-            </div>
-            <div id="leaderboard-list" class="p-4 overflow-y-auto divide-y divide-sand/60 text-sm">
-                <p class="text-center text-taupe py-6">Yükleniyor...</p>
-            </div>
+            <h2 class="font-serif text-2xl font-bold text-espresso mb-1">Hoş geldin!</h2>
+            <p class="text-sm text-taupe mb-5">Kelime yolculuğun için bir arkadaş ve bir isim seç.</p>
+            <div id="avatar-grid" class="grid grid-cols-4 gap-2 mb-4"></div>
+            <input id="name-input" maxlength="16" placeholder="Adın..." autocomplete="off" class="w-full px-4 py-3 text-center text-lg bg-parchment/70 border-2 border-sand rounded-2xl text-espresso focus:outline-none focus:border-terracotta mb-4">
+            <button id="welcome-start" type="button" class="w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-linen font-semibold shadow-md shadow-terracotta/20 transition">Başla</button>
+            <button id="welcome-login" type="button" class="hidden mt-3 text-xs text-taupe underline underline-offset-2">Zaten hesabım var</button>
         </div>
     </div>
 
     <!-- Alt Bilgi -->
     <footer class="w-full max-w-3xl mx-auto px-4 py-4 text-center text-xs text-taupe/80">
-        <p>Listedeki tüm anlamlar kabul edilir, Türkçe karakter farkı sayılmaz • Enter tuşu ile hızlı ilerleyebilirsin</p>
         <div class="mt-3 flex items-center justify-center gap-4 flex-wrap">
             <label class="flex items-center gap-1.5 cursor-pointer"><input id="include-learned" type="checkbox" class="accent-terracotta"> Öğrendiklerimi de sor</label>
             <button id="reset-progress" type="button" class="underline underline-offset-2 hover:text-rust transition">İlerlemeyi sıfırla</button>
         </div>
-        <p class="mt-2">Bir kelimeyi arka arkaya 2 kez doğru bilince öğrenilmiş sayılır. Doğru cevap 0,8 saniye sonra otomatik geçer, yanlış bildiğin kelime birkaç soru sonra tekrar karşına çıkar.</p>
     </footer>
+
+    <!-- Sıralama / Giriş Modalı -->
+    <div id="lb-modal" class="hidden fixed inset-0 z-[70] bg-espresso/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="boho-card rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="p-5 pb-3 flex items-center justify-between"><h2 class="font-serif text-xl font-bold text-espresso">🏆 Sıralama</h2><button id="lb-close" type="button" class="text-taupe hover:text-espresso text-2xl leading-none px-2" aria-label="Kapat">×</button></div>
+            <div id="lb-account" class="px-5 pb-3"></div>
+            <div id="lb-list" class="px-5 pb-5 overflow-y-auto"></div>
+        </div>
+    </div>
 
     <!-- Tüm Kelime Listesi Modalı -->
     <div id="dict-modal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs flex items-center justify-center p-4">
@@ -336,20 +340,18 @@
             <div class="p-4 bg-parchment/50 border-b border-sand">
                 <input type="text" id="dict-search" placeholder="İngilizce veya Türkçe kelime ara..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-sand text-sm focus:outline-none focus:border-terracotta">
             </div>
-            <div id="dict-list-container" class="p-4 overflow-y-auto divide-y divide-sand/60 text-sm"></div>
+            <div id="dict-list-container" class="p-4 overflow-y-auto divide-y divide-sand/60 text-sm">
+                <!-- Kelimeler JS ile listelenecek -->
+            </div>
         </div>
     </div>
 
     <script>
-        const SUPABASE_URL = "https://ugvlzajqynpwrumfntzh.supabase.co";
-        const SUPABASE_KEY = "sb_publishable_qMz_1ZBiKaIkpwOZsb7w9A_HPo4PoEB";
-        const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-
-        function usernameToSyntheticEmail(username) {
-            const clean = username.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
-            return `${clean}@oxforda1.local`;
-        }
-
+        /**
+         * OXFORD WORD LIST - A1 (Sayfa 1 - 19 Arası Eksiksiz Tüm Kelimeler)
+         * Her kelime: { en: "İngilizce Kelime", m: ["Ana anlam", "Listedeki diğer anlamlar..."] }
+         * PDF'deki tüm kelimeler OCR hatalarından arındırılarak eksiksiz eklenmiştir.
+         */
         const OXFORD_A1_WORDS = [
             { en: "about", m: ["yaklaşık", "hemen hemen", "aşağı yukarı"] },
             { en: "above", m: ["yukarıda", "üzerine", "yukarısında"] },
@@ -1249,77 +1251,35 @@
             { en: "your", m: ["senin", "sizin"] },
             { en: "yourself", m: ["kendin", "kendiniz", "kendini"] }
         ];
+        // m[0] = ana anlam (soruda sorulan), diğerleri listedeki ek anlamlar (hepsi doğru kabul edilir)
         OXFORD_A1_WORDS.forEach(w => { w.tr = w.m[0]; });
 
+        // Uygulama Durumu (State)
         let deck = [];
         let currentIndex = 0;
-        let currentDirection = "EN_TO_TR";
+        let currentDirection = "EN_TO_TR"; // "EN_TO_TR" veya "TR_TO_EN"
         let score = 0;
         let lives = 3;
         let highScore = 0;
-        let currentUser = null;
         try { highScore = parseInt(localStorage.getItem("oxford_a1_boho_highscore") || "0", 10) || 0; } catch (e) {}
         let isAnswered = false;
         let mistakes = [];
 
+        // İlerleme Takibi: her kelime için { s: üst üste doğru, w: toplam yanlış }
         const PROGRESS_KEY = "oxford_a1_boho_progress";
         const MASTER_STREAK = 2;
         let progress = {};
         try { progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}") || {}; } catch (e) { progress = {}; }
-
+        function saveProgress() { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) {} scheduleSync(); }
         function isLearned(en) { return ((progress[en] && progress[en].s) || 0) >= MASTER_STREAK; }
         function countLearned() { return OXFORD_A1_WORDS.filter(w => isLearned(w.en)).length; }
         function renderLearned() {
-            const n = countLearned();
+            const n = countLearned(), total = OXFORD_A1_WORDS.length, pct = n / total;
             document.getElementById("learned-count").textContent = n;
-            document.getElementById("learned-bar").style.width = (n / OXFORD_A1_WORDS.length * 100) + "%";
+            document.getElementById("ring").style.strokeDashoffset = String(97.39 * (1 - pct));
+            document.getElementById("ring-pct").textContent = Math.round(pct * 100) + "%";
+            renderPlayer();
         }
-
-        let cloudSaveTimer = null;
-        function setSyncStatus(text) {
-            const el = document.getElementById("sync-status");
-            if (el) el.textContent = text;
-        }
-
-        async function syncToCloud() {
-            try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) {}
-            try { localStorage.setItem("oxford_a1_boho_highscore", String(highScore)); } catch (e) {}
-            if (!sb || !currentUser) return;
-            setSyncStatus("• kaydediliyor");
-            const learnedCount = countLearned();
-            const [pRes, prRes] = await Promise.all([
-                sb.from("profiles").upsert({
-                    id: currentUser.id,
-                    name: profile ? profile.name : "Oyuncu",
-                    avatar: profile ? profile.avatar : "🦊",
-                    best_score: highScore,
-                    learned_count: learnedCount,
-                    updated_at: new Date().toISOString()
-                }, { onConflict: "id" }),
-                sb.from("progress").upsert({
-                    id: currentUser.id,
-                    data: {
-                        words: progress,
-                        profile: profile,
-                        highScore: highScore
-                    },
-                    updated_at: new Date().toISOString()
-                }, { onConflict: "id" })
-            ]);
-            if (pRes.error || prRes.error) {
-                setSyncStatus("• senkron hatası");
-                console.error(pRes.error || prRes.error);
-            } else {
-                setSyncStatus("• bulutta");
-            }
-        }
-
-        function saveProgress() {
-            try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) {}
-            clearTimeout(cloudSaveTimer);
-            cloudSaveTimer = setTimeout(syncToCloud, 350);
-        }
-
         function recordResult(en, ok) {
             const p = progress[en] || { s: 0, w: 0 };
             if (ok) { p.s += 1; } else { p.s = 0; p.w += 1; }
@@ -1328,6 +1288,7 @@
             renderLearned();
         }
 
+        // DOM Elemanları
         const totalVocabCountEl = document.getElementById("total-vocab-count");
         const highScoreDisplayEl = document.getElementById("high-score-display");
         const scoreDisplayEl = document.getElementById("score-display");
@@ -1356,17 +1317,14 @@
         const mistakesSummaryEl = document.getElementById("mistakes-summary");
         const mistakesListEl = document.getElementById("mistakes-list");
 
+        // Sözlük Modal Elemanları
         const dictModalEl = document.getElementById("dict-modal");
         const btnOpenDictEl = document.getElementById("btn-open-dict");
         const btnCloseDictEl = document.getElementById("btn-close-dict");
         const dictSearchEl = document.getElementById("dict-search");
         const dictListContainerEl = document.getElementById("dict-list-container");
 
-        const lbModalEl = document.getElementById("leaderboard-modal");
-        const btnOpenLbEl = document.getElementById("btn-open-leaderboard");
-        const btnCloseLbEl = document.getElementById("btn-close-leaderboard");
-        const lbListEl = document.getElementById("leaderboard-list");
-
+        // Fisher-Yates Karıştırma Algoritması (Her açılışta ve her oyunda tamamen rastgele sıra)
         function shuffleArray(array) {
             const arr = [...array];
             for (let i = arr.length - 1; i > 0; i--) {
@@ -1376,17 +1334,29 @@
             return arr;
         }
 
+        // Metin Normalizasyonu (Büyük/küçük harf duyarsız, sadece baş/son boşlukları temizler, tam anlamı korur)
+        function normalizeAnswer(str, lang) {
+            const trimmed = str.trim().replace(/\s+/g, " ");
+            return lang === "TR" ? trimmed.toLocaleLowerCase("tr-TR") : trimmed.toLowerCase();
+        }
+
+        // 3 Can İkonlarını Çiz
         function renderLives() {
             livesContainerEl.innerHTML = "";
             for (let i = 0; i < 3; i++) {
                 const isActive = i < lives;
                 const heart = document.createElement("span");
                 heart.className = `transition-all duration-300 ${isActive ? "text-rust scale-100" : "text-sand scale-90"}`;
-                heart.innerHTML = `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="${isActive ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`;
+                heart.innerHTML = `
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${isActive ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                `;
                 livesContainerEl.appendChild(heart);
             }
         }
 
+        // Yeni Oyun Başlat
         function startNewGame() {
             const includeLearned = document.getElementById("include-learned").checked;
             let pool = includeLearned ? OXFORD_A1_WORDS : OXFORD_A1_WORDS.filter(w => !isLearned(w.en));
@@ -1395,6 +1365,7 @@
             const missedBefore = w => !isLearned(w.en) && progress[w.en] && progress[w.en].w > 0;
             const missed = shuffled.filter(missedBefore);
             deck = shuffled.filter(w => !missedBefore(w));
+            // Geçmişte yanlış yapılan kelimeler destenin ilk yarısına rastgele serpiştirilir (hepsi başa yığılmaz)
             missed.forEach(w => {
                 const span = Math.min(deck.length + 1, Math.max(10, Math.ceil(deck.length * 0.5)));
                 deck.splice(Math.floor(Math.random() * span), 0, w);
@@ -1421,14 +1392,19 @@
             loadQuestion();
         }
 
+        // Sıradaki Soruyu Yükle
         function loadQuestion() {
             if (currentIndex >= deck.length) {
                 endGame(true);
                 return;
             }
+
             isAnswered = false;
             const item = deck[currentIndex];
+
+            // Rastgele yön seç: Bir İngilizce->Türkçe, bir Türkçe->İngilizce karışık
             currentDirection = Math.random() < 0.5 ? "EN_TO_TR" : "TR_TO_EN";
+
             progressDisplayEl.textContent = `${currentIndex + 1} / ${deck.length}`;
             quizCardEl.classList.remove("anim-correct", "anim-wrong");
 
@@ -1449,14 +1425,17 @@
             answerInputEl.value = "";
             answerInputEl.disabled = false;
             answerInputEl.className = "w-full px-5 py-4 text-center text-lg sm:text-xl font-medium bg-parchment/70 border-2 border-sand rounded-2xl text-espresso placeholder-taupe/50 focus:outline-none focus:border-terracotta focus:bg-linen transition-all";
+
             feedbackBoxEl.classList.add("hidden");
             submitBtnEl.classList.remove("hidden");
             nextBtnEl.classList.add("hidden");
 
+            answerInputEl.focus();
             setTimeout(() => answerInputEl.focus(), 50);
             updateSpeakBtn(item);
         }
 
+        // --- Cevap karşılaştırma yardımcıları ---
         const AUTO_NEXT_MS = 800;
         function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
         function normTR(s) {
@@ -1488,14 +1467,22 @@
                 .join(' <span class="opacity-40">·</span> ');
         }
 
+        // Cevabı Kontrol Et
         function checkAnswer() {
-            if (isAnswered) { goToNextQuestion(); return; }
+            if (isAnswered) {
+                goToNextQuestion();
+                return;
+            }
+
             const rawUserAnswer = answerInputEl.value;
-            if (!rawUserAnswer.trim()) { answerInputEl.focus(); return; }
+            if (!rawUserAnswer.trim()) {
+                answerInputEl.focus();
+                return;
+            }
 
             isAnswered = true;
             updateSpeakBtn(deck[currentIndex]);
-            answerInputEl.disabled = true;
+            // Giriş kutusu kapatılmaz: klavye açık kalsın (yazma isAnswered iken engellenir)
 
             const item = deck[currentIndex];
             const toTR = currentDirection === "EN_TO_TR";
@@ -1523,10 +1510,11 @@
                 recordResult(item.en, true);
                 onCorrect();
                 scoreDisplayEl.textContent = score;
+
                 if (score > highScore) {
                     highScore = score;
+                    try { localStorage.setItem("oxford_a1_boho_highscore", String(highScore)); } catch (e) {}
                     highScoreDisplayEl.textContent = highScore;
-                    saveProgress();
                 }
 
                 quizCardEl.classList.add("anim-correct");
@@ -1537,9 +1525,13 @@
                 let detail = `<div class="font-serif text-xl font-bold">${esc(item.en)}</div><div class="mt-1 leading-relaxed">${meaningsHtml(item, hit ? hit.idx : 0)}</div>`;
                 if (hit) {
                     const typed = rawUserAnswer.trim().replace(/\s+/g, " ").toLocaleLowerCase("tr-TR");
-                    if (typed !== hit.text.toLocaleLowerCase("tr-TR")) detail += `<div class="mt-2">Doğru yazılış: <strong>${esc(hit.text)}</strong></div>`;
+                    if (typed !== hit.text.toLocaleLowerCase("tr-TR")) {
+                        detail += `<div class="mt-2">Doğru yazılış: <strong>${esc(hit.text)}</strong></div>`;
+                    }
                 }
-                if (altEn) detail += `<div class="mt-2">Bu anlam için “<strong>${esc(altEn)}</strong>” da doğru. Sorulan kelime: <strong>${esc(item.en)}</strong></div>`;
+                if (altEn) {
+                    detail += `<div class="mt-2">Bu anlam için “<strong>${esc(altEn)}</strong>” da doğru. Sorulan kelime: <strong>${esc(item.en)}</strong></div>`;
+                }
                 if (isLearned(item.en)) detail += `<div class="mt-2 font-semibold">✓ Öğrenildi</div>`;
                 feedbackDetailEl.innerHTML = detail;
 
@@ -1551,6 +1543,7 @@
                 lives -= 1;
                 recordResult(item.en, false);
                 roundStreak = 0;
+                // Yanlış kelime 5-8 soru sonra bu turda bir kez daha karşına çıkar
                 if (!deck.slice(currentIndex + 1).includes(item)) {
                     deck.splice(Math.min(currentIndex + 1 + 5 + Math.floor(Math.random() * 4), deck.length), 0, item);
                 }
@@ -1571,13 +1564,18 @@
             }
         }
 
+        // Sonraki Soruya Geç veya Oyunu Bitir
         function goToNextQuestion() {
             clearTimeout(autoNextTimer);
-            if (lives <= 0) { endGame(false); return; }
+            if (lives <= 0) {
+                endGame(false);
+                return;
+            }
             currentIndex += 1;
             loadQuestion();
         }
 
+        // Oyun Bitiş Ekranı
         function endGame(completedAll) {
             quizCardEl.classList.add("hidden");
             hudBarEl.classList.add("hidden");
@@ -1599,95 +1597,80 @@
                 mistakesSummaryEl.classList.remove("hidden");
                 mistakesListEl.innerHTML = mistakes.map(m => `
                     <li class="flex items-center justify-between gap-2 py-1 border-b border-sand/50 last:border-none">
-                        <span><strong class="font-serif text-espresso">${esc(m.en)}</strong> → <span class="text-sage font-semibold">${esc(m.tr)}</span></span>
+                        <span><strong class="font-serif text-espresso">${m.en}</strong> → <span class="text-sage font-semibold">${m.tr}</span></span>
                         <span class="text-xs text-rust line-through">${esc(m.user)}</span>
                     </li>
                 `).join("");
             } else {
                 mistakesSummaryEl.classList.add("hidden");
             }
-            syncToCloud();
         }
 
+        // Tam Sözlük Listesini Render Et
         function renderDictionary(filter = "") {
             const q = normTR(filter);
             const filtered = OXFORD_A1_WORDS.filter(w => normTR(w.en).includes(q) || normTR(w.m.join(" ")).includes(q));
+
             if (filtered.length === 0) {
                 dictListContainerEl.innerHTML = `<p class="text-center text-taupe py-6">Aramana uygun kelime bulunamadı.</p>`;
                 return;
             }
-            dictListContainerEl.innerHTML = filtered.map(w => `
+
+            dictListContainerEl.innerHTML = filtered.map((w, idx) => `
                 <div class="py-2.5 px-2 flex items-center justify-between hover:bg-parchment/60 rounded-lg transition">
-                    <span class="font-serif font-semibold text-espresso text-base">${esc(w.en)}${isLearned(w.en) ? ' <span class="text-sage text-sm">✓</span>' : ''}</span>
+                    <span class="font-serif font-semibold text-espresso text-base">${w.en}${isLearned(w.en) ? ' <span class="text-sage text-sm">✓</span>' : ''}</span>
                     <span class="text-taupe font-medium text-right text-sm max-w-[65%]">${esc(w.m.join(" · "))}</span>
                 </div>
             `).join("");
         }
 
-        async function openLeaderboard() {
-            lbModalEl.classList.remove("hidden");
-            lbListEl.innerHTML = `<p class="text-center text-taupe py-6">Sıralama yükleniyor...</p>`;
-            if (!sb) {
-                lbListEl.innerHTML = `<p class="text-center text-rust py-6">Supabase bağlantısı kurulamadı.</p>`;
-                return;
-            }
-            const { data, error } = await sb
-                .from("profiles")
-                .select("id, name, avatar, best_score, learned_count")
-                .order("best_score", { ascending: false })
-                .order("learned_count", { ascending: false })
-                .limit(25);
+        // Olay Dinleyicileri (Event Listeners)
+        answerFormEl.addEventListener("submit", (e) => {
+            e.preventDefault();
+            checkAnswer();
+        });
 
-            if (error) {
-                lbListEl.innerHTML = `<p class="text-center text-rust py-6">Sıralama alınamadı: ${esc(error.message)}</p>`;
-                return;
-            }
-            if (!data || data.length === 0) {
-                lbListEl.innerHTML = `<p class="text-center text-taupe py-6">Henüz sıralamada oyuncu yok.</p>`;
-                return;
-            }
+        nextBtnEl.addEventListener("click", () => {
+            goToNextQuestion();
+        });
 
-            lbListEl.innerHTML = data.map((row, idx) => {
-                const isMe = currentUser && row.id === currentUser.id;
-                const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
-                return `
-                    <div class="py-3 px-3 flex items-center justify-between gap-3 rounded-xl ${isMe ? "bg-terracotta/10 border border-terracotta/25" : "hover:bg-parchment/60"}">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="font-bold text-sm w-7 text-center">${medal}</span>
-                            <span class="text-xl">${esc(row.avatar || "🦊")}</span>
-                            <div class="truncate">
-                                <div class="font-semibold text-espresso truncate">${esc(row.name)} ${isMe ? '<span class="text-[11px] text-terracotta">(Sen)</span>' : ''}</div>
-                                <div class="text-[11px] text-taupe">${rankFor(row.learned_count || 0)} · ${row.learned_count || 0} öğrenildi</div>
-                            </div>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <div class="font-serif font-bold text-lg text-terracotta">${row.best_score || 0}</div>
-                            <div class="text-[10px] uppercase tracking-wider text-taupe">Rekor</div>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        answerFormEl.addEventListener("submit", (e) => { e.preventDefault(); checkAnswer(); });
-        nextBtnEl.addEventListener("click", () => { goToNextQuestion(); });
+        // Cevap verildikten sonra Enter tuşuna tekrar basınca sonraki soruya geç
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" && isAnswered && dictModalEl.classList.contains("hidden") && lbModalEl.classList.contains("hidden") && !quizCardEl.classList.contains("hidden")) {
+            if (e.key === "Enter" && isAnswered && dictModalEl.classList.contains("hidden") && !quizCardEl.classList.contains("hidden")) {
                 e.preventDefault();
                 goToNextQuestion();
             }
         });
-        restartBtnEl.addEventListener("click", () => { nextBtnEl.textContent = "Sonraki Kelime →"; startNewGame(); });
 
-        btnOpenDictEl.addEventListener("click", () => { renderDictionary(); dictSearchEl.value = ""; dictModalEl.classList.remove("hidden"); setTimeout(() => dictSearchEl.focus(), 50); });
-        btnCloseDictEl.addEventListener("click", () => { dictModalEl.classList.add("hidden"); if (!isAnswered) answerInputEl.focus(); });
-        dictModalEl.addEventListener("click", (e) => { if (e.target === dictModalEl) dictModalEl.classList.add("hidden"); });
-        dictSearchEl.addEventListener("input", (e) => { renderDictionary(e.target.value); });
+        restartBtnEl.addEventListener("click", () => {
+            nextBtnEl.textContent = "Sonraki Kelime →";
+            startNewGame();
+        });
 
-        btnOpenLbEl.addEventListener("click", openLeaderboard);
-        btnCloseLbEl.addEventListener("click", () => { lbModalEl.classList.add("hidden"); if (!isAnswered) answerInputEl.focus(); });
-        lbModalEl.addEventListener("click", (e) => { if (e.target === lbModalEl) lbModalEl.classList.add("hidden"); });
+        // Sözlük Modal Kontrolleri
+        btnOpenDictEl.addEventListener("click", () => {
+            renderDictionary();
+            dictSearchEl.value = "";
+            dictModalEl.classList.remove("hidden");
+            setTimeout(() => dictSearchEl.focus(), 50);
+        });
 
+        btnCloseDictEl.addEventListener("click", () => {
+            dictModalEl.classList.add("hidden");
+            if (!isAnswered) answerInputEl.focus();
+        });
+
+        dictModalEl.addEventListener("click", (e) => {
+            if (e.target === dictModalEl) {
+                dictModalEl.classList.add("hidden");
+            }
+        });
+
+        dictSearchEl.addEventListener("input", (e) => {
+            renderDictionary(e.target.value);
+        });
+
+        // Başlangıçta oyunu başlat
         const resetBtnEl = document.getElementById("reset-progress");
         let resetArmed = false, resetTimer;
         resetBtnEl.addEventListener("click", () => {
@@ -1700,12 +1683,12 @@
             clearTimeout(resetTimer);
             resetArmed = false;
             progress = {};
+            saveProgress();
             resetBtnEl.textContent = "İlerlemeyi sıfırla";
             renderLearned();
-            saveProgress();
         });
 
-        // Oyuncu profili ve Auth
+        // Oyuncu profili, rütbe, günlük hedef, rozet
         const PROFILE_KEY = "oxford_a1_boho_profile";
         const DAILY_GOAL = 20;
         const AVATARS = ["🦊", "🐼", "🦉", "🐱", "🐢", "🦋", "🐙", "🦄"];
@@ -1715,26 +1698,23 @@
         let roundStreak = 0;
         let autoNextTimer = null;
         let selectedAvatar = AVATARS[0];
-        let authMode = "login"; // "login" veya "register"
         try { profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null"); } catch (e) { profile = null; }
-
-        function saveProfile() {
-            try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
-            clearTimeout(cloudSaveTimer);
-            cloudSaveTimer = setTimeout(syncToCloud, 350);
-        }
+        function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {} }
         function todayKey(offset = 0) { const d = new Date(); d.setDate(d.getDate() + offset); return d.toLocaleDateString("sv-SE"); }
         function rankFor(n) { let r = RANKS[0][1]; for (const [min, name] of RANKS) { if (n >= min) r = name; } return r; }
         function currentStreak() { return profile && (profile.lastDay === todayKey() || profile.lastDay === todayKey(-1)) ? profile.streak : 0; }
         function dailyCount() { return profile && profile.dailyDate === todayKey() ? profile.dailyCount : 0; }
         function renderPlayer() {
-            const logoutBtn = document.getElementById("btn-logout");
-            if (currentUser) logoutBtn.classList.remove("hidden"); else logoutBtn.classList.add("hidden");
-            if (!profile) {
-                document.getElementById("player-line").textContent = "Misafir mod";
-                return;
-            }
-            document.getElementById("player-line").textContent = `${profile.avatar} ${profile.name} · ${rankFor(countLearned())} · 🔥 ${currentStreak()} gün · Bugün ${Math.min(dailyCount(), DAILY_GOAL)}/${DAILY_GOAL}`;
+            const n = countLearned();
+            const next = RANKS.find(r => r[0] > n);
+            const daily = Math.min(dailyCount(), DAILY_GOAL);
+            document.getElementById("p-avatar").textContent = profile ? profile.avatar : "🦊";
+            document.getElementById("p-name").textContent = profile ? profile.name : "Misafir";
+            document.getElementById("p-rank").textContent = rankFor(n);
+            document.getElementById("p-next").textContent = next ? `${next[1]} rütbesine ${next[0] - n} kelime kaldı` : "En yüksek rütbedesin 🎉";
+            document.getElementById("daily-bar").style.width = (daily / DAILY_GOAL * 100) + "%";
+            document.getElementById("p-daily").textContent = `Bugün ${daily}/${DAILY_GOAL}`;
+            document.getElementById("p-streak").textContent = `🔥 ${currentStreak()}`;
         }
         function toast(msg) {
             const n = document.querySelectorAll(".toast-msg").length;
@@ -1746,7 +1726,7 @@
             setTimeout(() => t.remove(), 3200);
         }
         function giveBadge(key) {
-            if (!profile || profile.badges.includes(key)) return;
+            if (profile.badges.includes(key)) return;
             profile.badges.push(key);
             toast("🏅 Yeni rozet: " + BADGES[key]);
         }
@@ -1776,41 +1756,7 @@
                 c.className = "text-2xl py-2 rounded-xl border-2 transition " + (c.textContent === selectedAvatar ? "border-terracotta bg-terracotta/10" : "border-sand bg-linen");
             });
         }
-        function setAuthMode(mode) {
-            authMode = mode;
-            const tabLogin = document.getElementById("tab-login");
-            const tabReg = document.getElementById("tab-register");
-            const heading = document.getElementById("auth-heading");
-            const sub = document.getElementById("auth-sub");
-            const avatarWrap = document.getElementById("avatar-picker-wrap");
-            const startBtn = document.getElementById("welcome-start");
-            const errEl = document.getElementById("auth-error");
-            errEl.classList.add("hidden");
-
-            if (mode === "register") {
-                tabReg.className = "flex-1 py-2 rounded-xl text-xs font-semibold bg-terracotta text-linen transition";
-                tabLogin.className = "flex-1 py-2 rounded-xl text-xs font-semibold text-taupe hover:text-espresso transition";
-                heading.textContent = "Yeni Hesap Aç";
-                sub.textContent = "Bir arkadaş seç, kullanıcı adı (2-16 karakter) ve şifre belirle.";
-                avatarWrap.classList.remove("hidden");
-                startBtn.textContent = "Kayıt Ol ve Başla";
-            } else {
-                tabLogin.className = "flex-1 py-2 rounded-xl text-xs font-semibold bg-terracotta text-linen transition";
-                tabReg.className = "flex-1 py-2 rounded-xl text-xs font-semibold text-taupe hover:text-espresso transition";
-                heading.textContent = "Hesabına Gir";
-                sub.textContent = "E-posta gerekmez; kullanıcı adı ve şifrenle kaldığın yerden devam et.";
-                avatarWrap.classList.add("hidden");
-                startBtn.textContent = "Giriş Yap";
-            }
-        }
-
-        function showAuthError(msg) {
-            const errEl = document.getElementById("auth-error");
-            errEl.textContent = msg;
-            errEl.classList.remove("hidden");
-        }
-
-        function openWelcome(defaultMode = "login", allowClose = false) {
+        function openWelcome() {
             const grid = document.getElementById("avatar-grid");
             selectedAvatar = profile ? profile.avatar : AVATARS[0];
             grid.innerHTML = "";
@@ -1822,166 +1768,33 @@
                 grid.appendChild(b);
             });
             paintAvatars();
-            setAuthMode(defaultMode);
-            const closeBtn = document.getElementById("close-auth-modal");
-            if (allowClose) closeBtn.classList.remove("hidden"); else closeBtn.classList.add("hidden");
             const input = document.getElementById("name-input");
             input.value = profile ? profile.name : "";
-            document.getElementById("password-input").value = "";
             document.getElementById("welcome-modal").classList.remove("hidden");
             setTimeout(() => input.focus(), 50);
         }
-
-        async function loadCloudUserData(user) {
-            currentUser = user;
-            if (!sb || !user) return;
-            setSyncStatus("• yükleniyor");
-            const [profRes, progRes] = await Promise.all([
-                sb.from("profiles").select("*").eq("id", user.id).maybeSingle(),
-                sb.from("progress").select("*").eq("id", user.id).maybeSingle()
-            ]);
-
-            if (progRes.data && progRes.data.data) {
-                const d = progRes.data.data;
-                if (d.words && typeof d.words === "object") {
-                    progress = d.words;
-                    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) {}
-                }
-                if (d.profile) {
-                    profile = d.profile;
-                    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
-                }
-                if (typeof d.highScore === "number" && d.highScore > highScore) {
-                    highScore = d.highScore;
-                }
-            }
-
-            if (profRes.data) {
-                if (typeof profRes.data.best_score === "number" && profRes.data.best_score > highScore) {
-                    highScore = profRes.data.best_score;
-                }
-                if (!profile) {
-                    profile = {
-                        name: profRes.data.name,
-                        avatar: profRes.data.avatar || "🦊",
-                        badges: [],
-                        streak: 0,
-                        lastDay: "",
-                        dailyDate: "",
-                        dailyCount: 0,
-                        rank: rankFor(profRes.data.learned_count || 0)
-                    };
-                } else {
-                    profile.name = profRes.data.name || profile.name;
-                    profile.avatar = profRes.data.avatar || profile.avatar;
-                }
-                try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
-            }
-
-            try { localStorage.setItem("oxford_a1_boho_highscore", String(highScore)); } catch (e) {}
-            highScoreDisplayEl.textContent = highScore;
-            renderLearned();
+        function submitWelcome() {
+            const input = document.getElementById("name-input");
+            const name = input.value.trim();
+            if (!name) { input.focus(); return; }
+            if (!profile) profile = { badges: [], streak: 0, lastDay: "", dailyDate: "", dailyCount: 0, rank: "" };
+            profile.name = name;
+            profile.avatar = selectedAvatar;
+            saveProfile();
+            document.getElementById("welcome-modal").classList.add("hidden");
             renderPlayer();
-            setSyncStatus("• bulutta");
-            startNewGame();
+            if (!isAnswered && !quizCardEl.classList.contains("hidden")) answerInputEl.focus();
         }
-
-        async function submitWelcome() {
-            const nameInput = document.getElementById("name-input");
-            const passInput = document.getElementById("password-input");
-            const name = nameInput.value.trim();
-            const password = passInput.value;
-
-            if (name.length < 2 || name.length > 16) {
-                showAuthError("Kullanıcı adı 2 ile 16 karakter arasında olmalıdır.");
-                nameInput.focus();
-                return;
-            }
-            if (password.length < 6) {
-                showAuthError("Şifre en az 6 karakter olmalıdır.");
-                passInput.focus();
-                return;
-            }
-            if (!sb) {
-                showAuthError("Supabase istemcisi yüklenemedi.");
-                return;
-            }
-
-            const btn = document.getElementById("welcome-start");
-            btn.disabled = true;
-            btn.textContent = authMode === "register" ? "Kaydediliyor..." : "Giriş yapılıyor...";
-
-            const email = usernameToSyntheticEmail(name);
-
-            if (authMode === "register") {
-                const { data, error } = await sb.auth.signUp({ email, password });
-                btn.disabled = false;
-                btn.textContent = "Kayıt Ol ve Başla";
-                if (error) {
-                    showAuthError(error.message.includes("already registered") ? "Bu kullanıcı adı zaten kayıtlı." : error.message);
-                    return;
-                }
-                if (!profile) profile = { badges: [], streak: 0, lastDay: "", dailyDate: "", dailyCount: 0, rank: "" };
-                profile.name = name;
-                profile.avatar = selectedAvatar;
-                try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
-
-                if (data.user) {
-                    currentUser = data.user;
-                    await syncToCloud();
-                    await loadCloudUserData(data.user);
-                }
-                document.getElementById("welcome-modal").classList.add("hidden");
-                toast("✨ Hesabın oluşturuldu!");
-            } else {
-                const { data, error } = await sb.auth.signInWithPassword({ email, password });
-                btn.disabled = false;
-                btn.textContent = "Giriş Yap";
-                if (error) {
-                    showAuthError("Kullanıcı adı veya şifre hatalı.");
-                    return;
-                }
-                if (data.user) {
-                    await loadCloudUserData(data.user);
-                }
-                document.getElementById("welcome-modal").classList.add("hidden");
-                toast("👋 Tekrar hoş geldin!");
-            }
-        }
-
-        async function initProfile() {
-            document.getElementById("tab-login").addEventListener("click", () => setAuthMode("login"));
-            document.getElementById("tab-register").addEventListener("click", () => setAuthMode("register"));
+        function initProfile() {
             document.getElementById("welcome-start").addEventListener("click", submitWelcome);
-            document.getElementById("close-auth-modal").addEventListener("click", () => {
-                document.getElementById("welcome-modal").classList.add("hidden");
-            });
-            document.getElementById("password-input").addEventListener("keydown", (e) => {
-                if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); submitWelcome(); }
-            });
             document.getElementById("name-input").addEventListener("keydown", (e) => {
                 if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); submitWelcome(); }
             });
-            document.getElementById("edit-profile").addEventListener("click", () => openWelcome(currentUser ? "register" : "login", true));
-            document.getElementById("btn-logout").addEventListener("click", async () => {
-                if (sb) await sb.auth.signOut();
-                currentUser = null;
-                setSyncStatus("");
-                renderPlayer();
-                openWelcome("login", false);
-            });
-
-            if (sb) {
-                const { data: { session } } = await sb.auth.getSession();
-                if (session && session.user) {
-                    await loadCloudUserData(session.user);
-                    return;
-                }
-            }
-            renderPlayer();
-            openWelcome("login", true);
+            document.getElementById("edit-profile").addEventListener("click", openWelcome);
+            if (!profile) openWelcome(); else renderPlayer();
         }
 
+        // Telaffuz (tarayıcının kendi sesi)
         function speakWord(w) {
             if (!("speechSynthesis" in window) || !w) return;
             speechSynthesis.cancel();
@@ -2006,6 +1819,169 @@
             b.style.display = show ? "block" : "none";
         }
 
+        // ===== Online (Supabase) =====
+        const SUPABASE_URL = "https://ugvlzajqynpwrumfntzh.supabase.co";   // örn. https://abcdxyz.supabase.co
+        const SUPABASE_KEY = "sb_publishable_qMz_1ZBiKaIkpwOZsb7w9A_HPo4PoEB";   // Project Settings > API > anon public anahtarı
+        const ONLINE = !!(SUPABASE_URL && SUPABASE_KEY);
+        const SESSION_KEY = "oxford_a1_boho_session";
+        let session = null;
+        try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) { session = null; }
+
+        async function sb(path, { method = "GET", body, token, prefer } = {}) {
+            const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
+            if (token) headers.Authorization = "Bearer " + token;
+            if (prefer) headers.Prefer = prefer;
+            const res = await fetch(SUPABASE_URL + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+            const text = await res.text();
+            let json = null;
+            try { json = text ? JSON.parse(text) : null; } catch (e) {}
+            if (!res.ok) throw new Error((json && (json.msg || json.message || json.error_description || json.error)) || ("HTTP " + res.status));
+            return json;
+        }
+        function emailFor(name) {
+            let s = normTR(name).replace(/\s+/g, "");
+            if (!s) s = Array.from(name).map(c => c.codePointAt(0).toString(16)).join("");
+            return s + "@example.com";
+        }
+        function saveSession(r) {
+            session = {
+                access_token: r.access_token, refresh_token: r.refresh_token,
+                expires_at: r.expires_at || Math.floor(Date.now() / 1000) + (r.expires_in || 3600),
+                user_id: (r.user && r.user.id) || (session && session.user_id)
+            };
+            try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) {}
+        }
+        async function getToken() {
+            if (!session) return null;
+            if (session.expires_at - 60 > Date.now() / 1000) return session.access_token;
+            saveSession(await sb("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: session.refresh_token } }));
+            return session.access_token;
+        }
+        function authError(m) {
+            if (m === "CONFIRM") return "Supabase'te e-posta doğrulaması (Confirm email) kapatılmalı.";
+            if (/already registered|already exists/i.test(m)) return "Bu isim alınmış. Giriş yapmayı dene.";
+            if (/invalid login|invalid_credentials/i.test(m)) return "İsim ya da şifre yanlış.";
+            if (/failed to fetch|networkerror|load failed/i.test(m)) return "Sunucuya ulaşılamadı. İnternetini kontrol et.";
+            return m;
+        }
+        async function pullAndMerge() {
+            const token = await getToken(), uid = session.user_id;
+            const [prog, prof] = await Promise.all([
+                sb(`/rest/v1/progress?select=data&id=eq.${uid}`, { token }),
+                sb(`/rest/v1/profiles?select=name,avatar,best_score&id=eq.${uid}`, { token })
+            ]);
+            const remote = (prog && prog[0] && prog[0].data) || {};
+            Object.keys(remote).forEach(en => {
+                const a = progress[en] || { s: 0, w: 0 }, b = remote[en] || {};
+                progress[en] = { s: Math.max(a.s || 0, b.s || 0), w: Math.max(a.w || 0, b.w || 0) };
+            });
+            if (prof && prof[0]) {
+                if (!profile) profile = { badges: [], streak: 0, lastDay: "", dailyDate: "", dailyCount: 0, rank: "" };
+                profile.name = prof[0].name;
+                profile.avatar = prof[0].avatar || profile.avatar || AVATARS[0];
+                if ((prof[0].best_score || 0) > highScore) {
+                    highScore = prof[0].best_score;
+                    highScoreDisplayEl.textContent = highScore;
+                    try { localStorage.setItem("oxford_a1_boho_highscore", String(highScore)); } catch (e) {}
+                }
+                saveProfile();
+            }
+            try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) {}
+            renderLearned();
+        }
+        async function pushAll() {
+            if (!ONLINE || !session || !profile) return;
+            const token = await getToken(), uid = session.user_id, now = new Date().toISOString();
+            await sb("/rest/v1/profiles?on_conflict=id", { method: "POST", token, prefer: "resolution=merge-duplicates,return=minimal",
+                body: { id: uid, name: profile.name, avatar: profile.avatar, best_score: highScore, learned_count: countLearned(), updated_at: now } });
+            await sb("/rest/v1/progress?on_conflict=id", { method: "POST", token, prefer: "resolution=merge-duplicates,return=minimal",
+                body: { id: uid, data: progress, updated_at: now } });
+        }
+        let syncTimer = null;
+        function scheduleSync() {
+            if (!ONLINE || !session) return;
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => pushAll().catch(e => console.warn("Senkron hatası:", e.message)), 4000);
+        }
+        async function doAuth(kind) {
+            const name = document.getElementById("auth-name").value.trim();
+            const pw = document.getElementById("auth-pass").value;
+            const msg = document.getElementById("auth-msg");
+            if (name.length < 2) { msg.textContent = "İsim en az 2 karakter olmalı."; return; }
+            if (pw.length < 6) { msg.textContent = "Şifre en az 6 karakter olmalı."; return; }
+            msg.textContent = "Bekle...";
+            try {
+                const r = await sb(kind === "signup" ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password", { method: "POST", body: { email: emailFor(name), password: pw } });
+                if (!r || !r.access_token) throw new Error("CONFIRM");
+                saveSession(r);
+                if (kind === "signup") {
+                    if (!profile) profile = { badges: [], streak: 0, lastDay: "", dailyDate: "", dailyCount: 0, rank: "" };
+                    profile.name = name; profile.avatar = profile.avatar || AVATARS[0];
+                    saveProfile();
+                }
+                await pullAndMerge();
+                await pushAll();
+                document.getElementById("welcome-modal").classList.add("hidden");
+                renderPlayer();
+                renderLb();
+            } catch (e) { msg.textContent = authError(e.message); }
+        }
+        async function renderLb() {
+            const acc = document.getElementById("lb-account"), list = document.getElementById("lb-list");
+            if (!ONLINE) { acc.innerHTML = ""; list.innerHTML = `<p class="text-sm text-taupe py-4">Online özellikler henüz bağlanmadı.</p>`; return; }
+            const inp = "w-full px-4 py-2.5 mb-2 bg-parchment/70 border-2 border-sand rounded-xl text-espresso focus:outline-none focus:border-terracotta";
+            if (session && profile) {
+                acc.innerHTML = `<div class="flex items-center justify-between text-sm text-taupe"><span>Giriş yapıldı: <strong class="text-espresso">${esc(profile.avatar)} ${esc(profile.name)}</strong></span><button id="auth-logout" type="button" class="underline underline-offset-2 hover:text-rust">Çıkış</button></div>`;
+                document.getElementById("auth-logout").addEventListener("click", () => { session = null; try { localStorage.removeItem(SESSION_KEY); } catch (e) {} renderLb(); });
+            } else {
+                acc.innerHTML = `<p class="text-sm text-taupe mb-2">Sıralamada yer almak ve ilerlemeni her cihazda görmek için giriş yap ya da kayıt ol.</p>`
+                    + `<input id="auth-name" maxlength="16" autocomplete="username" placeholder="Kullanıcı adı" class="${inp}">`
+                    + `<input id="auth-pass" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)" class="${inp}">`
+                    + `<div class="flex gap-2"><button id="auth-login" type="button" class="flex-1 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-linen font-semibold text-sm">Giriş yap</button><button id="auth-signup" type="button" class="flex-1 py-2.5 rounded-xl border-2 border-sand text-espresso font-semibold text-sm hover:border-terracotta/50">Kayıt ol</button></div>`
+                    + `<p id="auth-msg" class="text-xs text-rust mt-2 min-h-[1rem]"></p>`;
+                if (profile) document.getElementById("auth-name").value = profile.name;
+                document.getElementById("auth-login").addEventListener("click", () => doAuth("login"));
+                document.getElementById("auth-signup").addEventListener("click", () => doAuth("signup"));
+                ["auth-name", "auth-pass"].forEach(id => document.getElementById(id).addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); doAuth("login"); }
+                }));
+            }
+            list.innerHTML = `<p class="text-sm text-taupe py-4">Yükleniyor...</p>`;
+            try {
+                const rows = await sb("/rest/v1/profiles?select=name,avatar,learned_count,best_score&order=learned_count.desc,best_score.desc&limit=30");
+                list.innerHTML = rows.length ? rows.map((r, i) => {
+                    const me = profile && r.name === profile.name;
+                    return `<div class="flex items-center gap-3 py-2 px-2 rounded-xl ${me ? "bg-sageLight" : ""}"><span class="w-6 text-center font-bold text-taupe">${["🥇", "🥈", "🥉"][i] || (i + 1)}</span><span class="text-xl">${esc(r.avatar || "🙂")}</span><span class="flex-1 min-w-0 truncate font-semibold text-espresso">${esc(r.name)}</span><span class="text-xs text-taupe text-right"><strong class="text-sage">${r.learned_count}</strong> öğrenildi · rekor ${r.best_score}</span></div>`;
+                }).join("") : `<p class="text-sm text-taupe py-4">Henüz kimse yok. İlk sen ol!</p>`;
+            } catch (e) { list.innerHTML = `<p class="text-sm text-rust py-4">Sıralama yüklenemedi: ${esc(authError(e.message))}</p>`; }
+        }
+        function initOnline() {
+            const modal = document.getElementById("lb-modal");
+            document.getElementById("btn-open-lb").addEventListener("click", () => { modal.classList.remove("hidden"); renderLb(); });
+            document.getElementById("lb-close").addEventListener("click", () => modal.classList.add("hidden"));
+            modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+            const wl = document.getElementById("welcome-login");
+            if (ONLINE) wl.classList.remove("hidden");
+            wl.addEventListener("click", () => { modal.classList.remove("hidden"); renderLb(); });
+            if (ONLINE && session) pullAndMerge().then(pushAll).then(renderPlayer).catch(e => console.warn("Senkron hatası:", e.message));
+        }
+
+        // Klavye: giriş kutusu hep odakta kalsın
+        function initKeyboard() {
+            answerInputEl.setAttribute("enterkeyhint", "go");
+            answerInputEl.setAttribute("autocapitalize", "none");
+            answerInputEl.setAttribute("spellcheck", "false");
+            answerInputEl.addEventListener("beforeinput", (e) => { if (isAnswered) e.preventDefault(); });
+            [submitBtnEl, nextBtnEl].forEach(b => b.addEventListener("mousedown", (e) => e.preventDefault()));
+            document.addEventListener("click", (e) => {
+                if (e.target.closest("button, a, input, label, textarea, select")) return;
+                if (quizCardEl.classList.contains("hidden")) return;
+                if (document.querySelector("#welcome-modal:not(.hidden), #dict-modal:not(.hidden), #lb-modal:not(.hidden)")) return;
+                answerInputEl.focus();
+            });
+        }
+
+        // Tema düğmesi
         const themeBtnEl = document.getElementById("theme-toggle");
         function syncThemeBtn() { themeBtnEl.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙"; }
         themeBtnEl.addEventListener("click", () => {
@@ -2017,7 +1993,9 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             startNewGame();
-            initProfile().catch(e => console.error(e));
+            try { initProfile(); } catch (e) { console.error(e); }
+            try { initOnline(); } catch (e) { console.error(e); }
+            try { initKeyboard(); } catch (e) { console.error(e); }
         });
     </script>
 </body>
