@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Oxford A1 — Bohem Kelime Atölyesi</title>
-    <meta name="claude:search" content="Oxford A1 kelime listesindeki 897 kelimeyi yazarak test eden bir kelime ezberleme oyunu. Üç can, skor ve rekor tutar, öğrenilen kelimeleri hatırlar, isteğe bağlı hesapla ortak sıralama sunar, oyuncuya rütbe ve günlük seri verir, açık ve yeşil tonlu koyu tema sunar; İngilizceden Türkçeye ve Türkçeden İngilizceye karışık sorular sorar. Sıcak toprak tonlarında, bohem bir tasarımı vardır."> 
+    <meta name="claude:search" content="Oxford A1 kelime listesindeki 897 kelimeyi yazarak test eden bir kelime ezberleme oyunu. Üç can, skor ve rekor tutar, öğrenilen kelimeleri hatırlar, isteğe bağlı hesapla ortak sıralama ve iki kişilik canlı düello sunar, oyuncuya rütbe ve günlük seri verir, açık ve yeşil tonlu koyu tema sunar; İngilizceden Türkçeye ve Türkçeden İngilizceye karışık sorular sorar. Sıcak toprak tonlarında, bohem bir tasarımı vardır."> 
     <style>body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -97,6 +97,29 @@
         html.dark #dict-modal,html.dark #lb-modal{background-color:rgba(5,10,7,.65)}
         html.dark ::-webkit-scrollbar-track{background:rgb(var(--parchment))}
         html.dark ::-webkit-scrollbar-thumb{background:rgb(var(--sand))}
+        html,body{overflow-x:hidden}
+        /* Telefonda klavye açıkken: yalnızca skor/can ve soru kartı, sabit konumda */
+        html:has(body.kb-open){overflow:hidden}
+        body.kb-open header, body.kb-open footer, body.kb-open #stats-card{display:none}
+        body.kb-open main{position:fixed;left:0;right:0;margin:0 auto;width:100%;max-width:36rem;top:var(--vvt,0px);height:var(--vvh,100%);overflow:hidden;padding-top:10px;padding-bottom:6px;display:flex;flex-direction:column;justify-content:flex-start}
+        body.kb-open main>*{flex:none}
+        body.kb-open #quiz-card{padding:1rem;margin-top:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+        body.kb-open #quiz-card .my-6{margin-top:.5rem;margin-bottom:.5rem}
+        body.kb-open #quiz-card .mb-6{margin-bottom:.5rem}
+        body.kb-open #answer-form{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:.5rem;gap:.5rem}
+        body.kb-open #answer-form .pt-1{display:none}
+        body.kb-open #answer-form>*{margin:0}
+        body.kb-open #feedback-box{order:-1;flex:1 1 0;min-height:0;overflow-y:auto}
+        body.kb-open #feedback-box.hidden{display:block;visibility:hidden}
+        body.kb-open .anim-wrong,body.kb-open .anim-correct{animation:none}
+        /* Düello */
+        .hp-track{position:relative;height:18px;border-radius:9999px;background:rgb(var(--sand)/.55);overflow:hidden;border:2px solid rgb(var(--espresso)/.75);margin-top:2px;transition:box-shadow .3s}
+        .hp-fill,.hp-trail{position:absolute;top:0;bottom:0;left:0;width:100%}
+        .hp-fill{background:linear-gradient(#8be3a0,#2fa356);transition:width .35s ease}
+        .hp-trail{background:#e5484d;transition:width 1s ease .35s}
+        .hp-right .hp-fill,.hp-right .hp-trail{left:auto;right:0}
+        .hp-track.hp-flash-g{box-shadow:0 0 12px 2px #2fa356}
+        .hp-track.hp-flash-r{box-shadow:0 0 12px 2px #e5484d}
     </style>
 </head>
 <body class="font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
@@ -136,6 +159,8 @@
             <button id="theme-toggle" type="button" aria-label="Koyu / açık tema" class="px-3 py-1.5 rounded-xl text-base bg-linen border border-sand hover:border-terracotta/50 transition shadow-sm">🌙</button>
 
             <button id="btn-open-lb" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm"><span>🏆</span><span>Sıralama</span></button>
+
+            <button id="btn-open-duel" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm"><span>⚔️</span><span>Düello</span></button>
 
             <!-- Sözlük İncele Butonu -->
             <button id="btn-open-dict" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm">
@@ -313,6 +338,48 @@
             <button id="reset-progress" type="button" class="underline underline-offset-2 hover:text-rust transition">İlerlemeyi sıfırla</button>
         </div>
     </footer>
+
+    <!-- Düello -->
+    <div id="duel-modal" class="hidden fixed left-0 right-0 z-[80] bg-parchment flex flex-col" style="top:var(--vvt,0px);height:var(--vvh,100%)">
+        <div class="px-3 pt-2 pb-2 relative shrink-0">
+            <button id="d-close" type="button" class="absolute right-2 top-0 text-taupe hover:text-espresso text-2xl leading-none px-2 z-10" aria-label="Kapat">×</button>
+            <div class="flex items-end gap-2 mt-6">
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1 text-sm font-bold text-espresso"><span id="d-me-av">🦊</span><span id="d-me-name" class="truncate"></span></div>
+                    <div class="hp-track"><div id="d-me-trail" class="hp-trail"></div><div id="d-me-hp" class="hp-fill"></div></div>
+                </div>
+                <div class="w-12 text-center shrink-0"><div id="d-q" class="text-[10px] text-taupe leading-none">⚔️</div><div id="d-time" class="font-serif text-2xl font-bold text-espresso leading-none mt-0.5">10</div></div>
+                <div class="flex-1 min-w-0 hp-right">
+                    <div class="flex items-center gap-1 justify-end text-sm font-bold text-espresso"><span id="d-opp-name" class="truncate"></span><span id="d-opp-av">❔</span></div>
+                    <div class="hp-track"><div id="d-opp-trail" class="hp-trail"></div><div id="d-opp-hp" class="hp-fill"></div></div>
+                </div>
+            </div>
+            <div class="mt-2 h-1.5 rounded-full bg-sand/70 overflow-hidden"><div id="d-timebar" class="h-full bg-terracotta" style="width:100%"></div></div>
+        </div>
+        <div class="flex-1 min-h-0 flex flex-col">
+            <div id="d-lobby" class="px-5 pt-4 text-center">
+                <p class="text-sm text-taupe mb-4">20 soru · her soruda 10 saniye · bilemeyen can kaybeder, bilen can kazanır.</p>
+                <button id="d-host" type="button" class="w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-linen font-semibold shadow-md shadow-terracotta/20">⚔️ Oda aç</button>
+                <p class="text-xs text-taupe my-3">ya da arkadaşının kodunu yaz</p>
+                <div class="flex gap-2"><input id="d-code-input" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="KOD" class="flex-1 min-w-0 px-4 py-3 text-center text-lg tracking-[0.4em] uppercase bg-parchment/70 border-2 border-sand rounded-2xl text-espresso focus:outline-none focus:border-terracotta"><button id="d-join" type="button" class="px-6 rounded-2xl border-2 border-sand text-espresso font-semibold hover:border-terracotta/50">Katıl</button></div>
+                <p id="d-lobby-msg" class="text-xs text-rust mt-3 min-h-[1rem]"></p>
+            </div>
+            <div id="d-wait" class="hidden px-5 pt-6 text-center">
+                <p class="text-xs uppercase tracking-widest text-taupe">Oda kodu</p>
+                <p id="d-code" class="font-serif text-5xl font-bold tracking-[0.3em] text-terracotta my-3 pl-[0.3em]"></p>
+                <p id="d-wait-msg" class="text-sm text-taupe"></p>
+            </div>
+            <div id="d-game" class="hidden flex-1 min-h-0 flex flex-col px-4 pb-3">
+                <div class="text-center pt-3"><p id="d-hint" class="text-xs uppercase tracking-widest text-taupe"></p><h2 id="d-word" class="font-serif text-3xl font-bold text-espresso break-words leading-tight mt-1"></h2></div>
+                <div class="text-center min-h-[3.5rem] mt-3 text-sm text-espresso"><div id="d-fb"></div><div id="d-opp-st" class="text-xs text-taupe mt-1"></div></div>
+                <form id="d-form" class="mt-auto pt-2 space-y-2" autocomplete="off">
+                    <input id="d-input" type="text" placeholder="Cevabını yaz..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" class="w-full px-5 py-3.5 text-center text-lg font-medium bg-parchment/70 border-2 border-sand rounded-2xl text-espresso placeholder-taupe/50 focus:outline-none focus:border-terracotta">
+                    <button id="d-send" type="submit" class="w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-linen font-semibold">Cevapla</button>
+                </form>
+            </div>
+            <div id="d-result" class="hidden px-5 pt-6 text-center"></div>
+        </div>
+    </div>
 
     <!-- Sıralama / Giriş Modalı -->
     <div id="lb-modal" class="hidden fixed inset-0 z-[70] bg-espresso/40 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1966,19 +2033,258 @@
             if (ONLINE && session) pullAndMerge().then(pushAll).then(renderPlayer).catch(e => console.warn("Senkron hatası:", e.message));
         }
 
-        // Klavye: giriş kutusu hep odakta kalsın
+        // Klavye ve görünür alan (telefonda yerleşim sabit kalsın)
         function initKeyboard() {
             answerInputEl.setAttribute("enterkeyhint", "go");
             answerInputEl.setAttribute("autocapitalize", "none");
             answerInputEl.setAttribute("spellcheck", "false");
             answerInputEl.addEventListener("beforeinput", (e) => { if (isAnswered) e.preventDefault(); });
             [submitBtnEl, nextBtnEl].forEach(b => b.addEventListener("mousedown", (e) => e.preventDefault()));
+            const coarse = window.matchMedia("(pointer: coarse)").matches;
+            let lastFocusAt = 0;
+            answerInputEl.addEventListener("focus", () => { lastFocusAt = performance.now(); });
             document.addEventListener("click", (e) => {
+                if (performance.now() - lastFocusAt < 600) return;   // odaklanan dokunuşun kendi tıklaması sayılmaz
                 if (e.target.closest("button, a, input, label, textarea, select")) return;
-                if (quizCardEl.classList.contains("hidden")) return;
+                if (document.body.classList.contains("duel-open") || quizCardEl.classList.contains("hidden")) return;
                 if (document.querySelector("#welcome-modal:not(.hidden), #dict-modal:not(.hidden), #lb-modal:not(.hidden)")) return;
-                answerInputEl.focus();
+                if (coarse && document.activeElement === answerInputEl) answerInputEl.blur();   // dokununca diğer bölümler geri gelir
+                else answerInputEl.focus();
             });
+            if (coarse) {
+                answerInputEl.addEventListener("focus", () => document.body.classList.add("kb-open"));
+                answerInputEl.addEventListener("blur", () => document.body.classList.remove("kb-open"));
+            }
+            const vv = window.visualViewport, root = document.documentElement;
+            let base = vv ? vv.height : window.innerHeight, kbWas = false;
+            const upd = () => {
+                const h = vv ? vv.height : window.innerHeight;
+                root.style.setProperty("--vvh", h + "px");
+                root.style.setProperty("--vvt", (vv ? vv.offsetTop : 0) + "px");
+                const ae = document.activeElement, mine = ae === answerInputEl || ae === duelInput;
+                if (!mine) base = Math.max(base, h);
+                const open = h < base - 120;
+                if (coarse && kbWas && !open && mine) ae.blur();   // klavye kapanınca kutu da bırakılır
+                kbWas = open;
+            };
+            if (vv) { vv.addEventListener("resize", upd); vv.addEventListener("scroll", upd); }
+            window.addEventListener("resize", upd);
+            upd();
+        }
+
+        // ===== Düello (Supabase Realtime, kütüphanesiz) =====
+        const DUEL_Q = 20, DUEL_SEC = 10;
+        const WORD_BY_EN = new Map(OXFORD_A1_WORDS.map(w => [w.en, w]));
+        const $d = (id) => document.getElementById(id);
+        const duelInput = $d("d-input");
+        let duel = null;
+        const RT = { ws: null, ref: 0, hb: null, topic: "", joinRef: "1" };
+
+        function judge(item, dir, raw) {
+            if (dir === 0) { const k = normTR(raw); return !!buildAccepted(item).find(a => a.key === k); }
+            const k = normEN(raw);
+            if (k === normEN(item.en)) return true;
+            return (ENGLISH_BY_MEANING.get(normTR(item.tr)) || []).some(w => normEN(w) === k);
+        }
+        function rtSend(event, payload, topic) {
+            if (!RT.ws || RT.ws.readyState !== 1) return;
+            RT.ws.send(JSON.stringify({ topic: topic || RT.topic, event, payload, ref: String(++RT.ref), join_ref: RT.joinRef }));
+        }
+        function rtBroadcast(ev, data) { rtSend("broadcast", { type: "broadcast", event: ev, payload: data }); }
+        function rtConnect(code) {
+            RT.topic = "realtime:duel-" + code;
+            const ws = new WebSocket(SUPABASE_URL.replace(/^http/, "ws") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(SUPABASE_KEY) + "&vsn=1.0.0");
+            RT.ws = ws;
+            ws.onopen = async () => {
+                const token = await getToken().catch(() => null);
+                RT.joinRef = String(RT.ref + 1);
+                const payload = { config: { broadcast: { ack: false, self: false }, presence: { key: "", enabled: false }, postgres_changes: [], private: false } };
+                if (token) payload.access_token = token;
+                rtSend("phx_join", payload);
+                RT.hb = setInterval(() => rtSend("heartbeat", {}, "phoenix"), 20000);
+            };
+            ws.onmessage = (ev) => {
+                let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+                if (!duel || ws !== RT.ws) return;
+                if (m.event === "phx_reply" && m.topic === RT.topic && m.payload && m.payload.status === "error") return duelFail("Bağlantı kurulamadı. Giriş yapıp tekrar dene.");
+                if (m.event === "phx_reply" && m.topic === RT.topic && m.payload && m.payload.status === "ok" && !duel.joined) {
+                    duel.joined = true;
+                    if (duel.role === "guest") rtBroadcast("join", { name: profile.name, avatar: profile.avatar });
+                }
+                if (m.event === "broadcast" && m.payload) onRt(m.payload.event, m.payload.payload || {});
+            };
+            ws.onclose = () => { if (duel && ws === RT.ws && !duel.finished) duelFail("Bağlantı koptu."); };
+        }
+        function duelShow(id) { ["d-lobby", "d-wait", "d-game", "d-result"].forEach(x => $d(x).classList.toggle("hidden", x !== id)); }
+        function duelStopTimers() { if (!duel) return; clearInterval(duel.tick); clearTimeout(duel.advance); clearTimeout(duel.guard); clearTimeout(duel.joinTimer); }
+        function duelClose() {
+            if (duel && duel.started && !duel.finished) rtBroadcast("final", { reason: "left" });
+            duelStopTimers(); clearInterval(RT.hb);
+            if (RT.ws) { const w = RT.ws; RT.ws = null; try { w.close(); } catch (e) {} }
+            duel = null;
+            $d("duel-modal").classList.add("hidden"); document.body.classList.remove("duel-open");
+        }
+        function duelOpen() {
+            if (!ONLINE || !session || !profile) { toast("Düello için önce giriş yap"); $d("lb-modal").classList.remove("hidden"); renderLb(); return; }
+            document.body.classList.add("duel-open");
+            $d("duel-modal").classList.remove("hidden");
+            $d("d-lobby-msg").textContent = "";
+            ["me", "opp"].forEach(w => { $d(`d-${w}-hp`).style.width = "100%"; $d(`d-${w}-trail`).style.width = "100%"; });
+            $d("d-me-av").textContent = profile.avatar; $d("d-me-name").textContent = profile.name;
+            $d("d-opp-av").textContent = "❔"; $d("d-opp-name").textContent = ""; $d("d-q").textContent = "⚔️"; $d("d-time").textContent = DUEL_SEC; $d("d-timebar").style.width = "100%";
+            duelShow("d-lobby");
+        }
+        function duelNew(role, code) {
+            duel = { role, code, me: { hp: 100, ok: 0 }, opp: { hp: 100, ok: 0, name: "", avatar: "" }, words: [], dirs: [], i: -1, oppAns: {}, oppDone: -1, missed: 0, locked: true, joined: false, started: false, finished: false };
+            $d("d-code").textContent = code;
+        }
+        function duelFail(msg) {
+            if (!duel) return;
+            const was = duel.started; duelStopTimers(); duel.finished = true;
+            if (!was) { duelShow("d-lobby"); $d("d-lobby-msg").textContent = msg; if (RT.ws) { const w = RT.ws; RT.ws = null; try { w.close(); } catch (e) {} } duel = null; return; }
+            $d("d-result").innerHTML = `<h2 class="font-serif text-2xl font-bold text-espresso">${esc(msg)}</h2><button type="button" class="mt-6 px-8 py-3 rounded-2xl bg-terracotta text-linen font-semibold">Kapat</button>`;
+            duelShow("d-result");
+        }
+        function duelHost() {
+            const L = "ABCDEFGHJKLMNPRSTUVYZ";
+            const code = Array.from({ length: 4 }, () => L[Math.floor(Math.random() * L.length)]).join("");
+            duelNew("host", code); duelShow("d-wait");
+            $d("d-wait-msg").textContent = "Kodu arkadaşına gönder, o katılınca oyun başlar.";
+            rtConnect(code);
+        }
+        function duelJoin() {
+            const code = $d("d-code-input").value.trim().toUpperCase();
+            if (code.length !== 4) { $d("d-lobby-msg").textContent = "Kod 4 harfli olmalı."; return; }
+            duelNew("guest", code); duelShow("d-wait");
+            $d("d-wait-msg").textContent = "Odaya bağlanıyor...";
+            rtConnect(code);
+            duel.joinTimer = setTimeout(() => { if (duel && !duel.opp.name) duelFail("Oda bulunamadı. Kodu kontrol et."); }, 8000);
+        }
+        function setBar(who, hp, ok) {
+            $d(`d-${who}-hp`).style.width = hp + "%"; $d(`d-${who}-trail`).style.width = hp + "%";
+            const tr = $d(`d-${who}-hp`).parentElement;
+            tr.classList.remove("hp-flash-g", "hp-flash-r"); void tr.offsetWidth; tr.classList.add(ok ? "hp-flash-g" : "hp-flash-r");
+        }
+        function applyHp(p, ok, who) {
+            if (ok) { p.hp = Math.min(100, p.hp + 5); p.ok++; } else { p.hp = Math.max(0, p.hp - 10); }
+            setBar(who, p.hp, ok);
+        }
+        function duelSetupBars() {
+            $d("d-me-av").textContent = profile.avatar; $d("d-me-name").textContent = profile.name;
+            $d("d-opp-av").textContent = duel.opp.avatar || "🙂"; $d("d-opp-name").textContent = duel.opp.name;
+            ["me", "opp"].forEach(w => { $d(`d-${w}-hp`).style.width = "100%"; $d(`d-${w}-trail`).style.width = "100%"; });
+            $d("d-q").textContent = "HAZIR"; $d("d-time").textContent = DUEL_SEC; $d("d-timebar").style.width = "100%";
+            $d("d-hint").textContent = "Düello başlıyor"; $d("d-word").textContent = "Hazır ol!"; $d("d-fb").innerHTML = ""; $d("d-opp-st").textContent = "";
+            duelShow("d-game");
+        }
+        function onRt(ev, d) {
+            if (!duel) return;
+            if (ev === "join" && duel.role === "host" && !duel.started) {
+                duel.opp.name = d.name; duel.opp.avatar = d.avatar;
+                rtBroadcast("hello", { name: profile.name, avatar: profile.avatar });
+                duelBegin();
+            } else if (ev === "hello" && duel.role === "guest") {
+                clearTimeout(duel.joinTimer); duel.opp.name = d.name; duel.opp.avatar = d.avatar;
+                $d("d-wait-msg").textContent = "Rakip: " + d.name + " — başlıyor...";
+            } else if (ev === "start" && duel.role === "guest") {
+                duel.started = true; duel.words = d.words; duel.dirs = d.dirs; duelSetupBars();
+            } else if (ev === "q") { duelQuestion(d.i); }
+            else if (ev === "ans") { duelOppAnswer(d); }
+            else if (ev === "final") { duelFinish(d.reason); }
+        }
+        function duelBegin() {
+            duel.started = true;
+            const pool = shuffleArray(OXFORD_A1_WORDS).slice(0, DUEL_Q);
+            duel.words = pool.map(w => w.en); duel.dirs = pool.map(() => (Math.random() < 0.5 ? 0 : 1));
+            rtBroadcast("start", { words: duel.words, dirs: duel.dirs });
+            duelSetupBars();
+            duel.advance = setTimeout(() => duelNext(0), 2500);
+        }
+        function duelNext(i) { rtBroadcast("q", { i }); duelQuestion(i); }
+        function duelQuestion(i) {
+            if (!duel || duel.finished) return;
+            clearInterval(duel.tick); clearTimeout(duel.advance); clearTimeout(duel.guard);
+            duel.i = i; duel.locked = false; duel.myAns = null;
+            const w = WORD_BY_EN.get(duel.words[i]), dir = duel.dirs[i];
+            $d("d-q").textContent = `${i + 1}/${DUEL_Q}`;
+            $d("d-hint").textContent = dir === 0 ? "Türkçesi nedir?" : "İngilizcesi nedir?";
+            $d("d-word").textContent = dir === 0 ? w.en : w.tr;
+            $d("d-fb").innerHTML = ""; $d("d-opp-st").textContent = "Rakip düşünüyor...";
+            duelInput.value = ""; duelInput.focus();
+            duel.t0 = performance.now();
+            duel.tick = setInterval(duelTick, 100); duelTick();
+            if (duel.oppAns[i]) duelOppAnswer(duel.oppAns[i]);
+            if (duel.role === "host") duel.guard = setTimeout(() => {
+                if (!duel || duel.i !== i || duel.oppDone === i) return;
+                duel.missed++;
+                if (duel.missed >= 2) { rtBroadcast("final", { reason: "disconnect" }); duelFinish("disconnect"); }
+                else duelOppAnswer({ i, ok: false, ms: DUEL_SEC * 1000, synthetic: true });
+            }, (DUEL_SEC + 3.5) * 1000);
+        }
+        function duelTick() {
+            if (!duel) return;
+            const left = Math.max(0, DUEL_SEC - (performance.now() - duel.t0) / 1000);
+            if (!duel.locked) { $d("d-time").textContent = Math.ceil(left); $d("d-timebar").style.width = (left / DUEL_SEC * 100) + "%"; }
+            if (left <= 0 && !duel.locked) duelAnswer("", true);
+        }
+        function duelAnswer(raw, timeout) {
+            if (!duel || duel.locked || duel.i < 0) return;
+            if (!timeout && !raw.trim()) return;
+            duel.locked = true; clearInterval(duel.tick);
+            const i = duel.i, w = WORD_BY_EN.get(duel.words[i]), dir = duel.dirs[i];
+            const ms = Math.min(DUEL_SEC * 1000, Math.round(performance.now() - duel.t0));
+            const ok = !timeout && judge(w, dir, raw);
+            applyHp(duel.me, ok, "me");
+            duel.myAns = { i, ok, ms };
+            rtBroadcast("ans", { i, ok, ms });
+            const correct = dir === 0 ? w.tr : w.en;
+            $d("d-fb").innerHTML = ok ? `<span class="text-sage font-bold text-lg">✓ Doğru</span>`
+                : `<span class="text-rust font-bold">✗ ${timeout ? "Süre doldu" : "Yanlış"}</span><div class="mt-1">Doğru cevap: <strong class="font-serif text-xl">${esc(correct)}</strong></div>`;
+            duelCheckBoth();
+        }
+        function duelOppAnswer(d) {
+            if (!duel) return;
+            duel.oppAns[d.i] = d;
+            if (d.i !== duel.i || duel.oppDone === d.i) return;
+            duel.oppDone = d.i;
+            if (!d.synthetic) duel.missed = 0;
+            applyHp(duel.opp, d.ok, "opp");
+            $d("d-opp-st").textContent = d.ok ? "Rakip: ✓ bildi" : "Rakip: ✗ bilemedi";
+            duelCheckBoth();
+        }
+        function duelCheckBoth() {
+            if (!duel || duel.role !== "host" || duel.finished) return;
+            if (!duel.myAns || duel.myAns.i !== duel.i || duel.oppDone !== duel.i || duel.advancing === duel.i) return;
+            duel.advancing = duel.i; clearTimeout(duel.guard);
+            duel.advance = setTimeout(() => {
+                if (!duel) return;
+                if (duel.me.hp <= 0 || duel.opp.hp <= 0 || duel.i + 1 >= DUEL_Q) { rtBroadcast("final", { reason: "done" }); duelFinish("done"); }
+                else duelNext(duel.i + 1);
+            }, 1500);
+        }
+        function duelFinish(reason) {
+            if (!duel || duel.finished) return;
+            duelStopTimers(); duel.finished = true;
+            const a = duel.me, b = duel.opp;
+            const res = (a.hp - b.hp) || (a.ok - b.ok);
+            let title = res > 0 ? "🏆 Kazandın!" : res < 0 ? "Kaybettin" : "🤝 Berabere";
+            if (reason === "left") title = "Rakip ayrıldı — kazandın 🏆";
+            if (reason === "disconnect") title = "Rakibin bağlantısı koptu";
+            const row = (nm, p) => `<div class="flex items-center justify-between py-2 border-b border-sand"><span class="font-semibold text-espresso">${esc(nm)}</span><span class="text-sm text-taupe">${p.hp} can · ${p.ok} doğru</span></div>`;
+            $d("d-result").innerHTML = `<h2 class="font-serif text-3xl font-bold text-espresso">${title}</h2><div class="mt-5 text-left">${row(profile.name, a)}${row(b.name || "Rakip", b)}</div><button type="button" class="mt-6 px-8 py-3 rounded-2xl bg-terracotta text-linen font-semibold">Kapat</button>`;
+            duelShow("d-result");
+        }
+        function initDuel() {
+            $d("btn-open-duel").addEventListener("click", duelOpen);
+            $d("d-close").addEventListener("click", duelClose);
+            $d("d-host").addEventListener("click", duelHost);
+            $d("d-join").addEventListener("click", duelJoin);
+            $d("d-result").addEventListener("click", (e) => { if (e.target.closest("button")) duelClose(); });
+            $d("d-code-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); duelJoin(); } });
+            $d("d-form").addEventListener("submit", (e) => { e.preventDefault(); duelAnswer(duelInput.value, false); });
+            duelInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); duelAnswer(duelInput.value, false); } });
+            duelInput.addEventListener("beforeinput", (e) => { if (!duel || duel.locked) e.preventDefault(); });
+            $d("d-send").addEventListener("mousedown", (e) => e.preventDefault());
         }
 
         // Tema düğmesi
@@ -1996,6 +2302,7 @@
             try { initProfile(); } catch (e) { console.error(e); }
             try { initOnline(); } catch (e) { console.error(e); }
             try { initKeyboard(); } catch (e) { console.error(e); }
+            try { initDuel(); } catch (e) { console.error(e); }
         });
     </script>
 </body>
