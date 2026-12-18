@@ -6,7 +6,7 @@
     <title>English Studio</title>
     <meta name="apple-mobile-web-app-title" content="English Studio">
     <meta name="application-name" content="English Studio">
-    <meta name="studio-version" content="2026-12-18-arena-v3">
+    <meta name="studio-version" content="2026-12-18-grove-v4">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta name="description" content="English Studio: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
@@ -277,7 +277,68 @@ body.duel-open{overflow:hidden}
 @media(max-height:480px){body.duel-open .arena-top{display:none}.arena-scoreboard{margin-bottom:5px;padding:7px}.arena-player>strong{font-size:19px}.arena-player>small{font-size:9px}.arena-game{gap:5px}.arena-question{padding:8px}.arena-question h2{font-size:19px;margin:2px}.arena-kind{margin-bottom:4px}#d-form{margin-top:0}#d-input{padding:8px}.arena-primary{min-height:40px;padding:9px}.arena-feedback.good,.arena-feedback.bad{padding:6px}}
 
 </style>
-<style>body.studio-keyboard:not(.duel-open) #studio-header{display:none}body.studio-keyboard:not(.duel-open) #learning-studio{position:fixed;top:var(--vvt,0px);left:0;right:0;height:var(--vvh,100%);overflow:auto;padding:8px 12px}body.studio-keyboard #studio-workspace{padding:12px}body.studio-keyboard .workspace-heading{margin-bottom:8px}body.studio-keyboard #studio-content h4{padding:8px 0}body.studio-keyboard #studio-content .studio-primary{margin-top:6px;padding:9px}body.studio-keyboard #studio-content .studio-input{padding:9px}</style></head>
+<style>body.studio-keyboard:not(.duel-open) #studio-header{display:none}body.studio-keyboard:not(.duel-open) #learning-studio{position:fixed;top:var(--vvt,0px);left:0;right:0;height:var(--vvh,100%);overflow:auto;padding:8px 12px}body.studio-keyboard #studio-workspace{padding:12px}body.studio-keyboard .workspace-heading{margin-bottom:8px}body.studio-keyboard #studio-content h4{padding:8px 0}body.studio-keyboard #studio-content .studio-primary{margin-top:6px;padding:9px}body.studio-keyboard #studio-content .studio-input{padding:9px}</style><style>
+/* Botanical progression and a genuinely isolated arena screen */
+html.arena-screen,body.duel-open{overflow:hidden!important;overscroll-behavior:none!important;height:100%!important}
+body.duel-open{position:fixed!important;inset:0!important;width:100%!important;min-height:0!important}
+body.duel-open > :not(#duel-modal):not(script):not(style){display:none!important}
+#duel-modal{bottom:auto;overflow:hidden;overscroll-behavior:none;isolation:isolate}
+#duel-modal .arena-shell{height:100%;max-height:100%;min-height:0;position:relative;z-index:1;overflow:hidden}
+#duel-modal .arena-lobby,#duel-modal .arena-wait,#duel-modal .arena-result{overflow:auto;overscroll-behavior:contain;min-height:0;flex:0 1 auto}
+#duel-modal .arena-game{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#d-form{margin-top:6px;flex:none;background:rgb(var(--parchment));padding:5px 0 0}
+#d-form.parked{position:absolute;bottom:10px;left:50%;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;padding:0;margin:0}
+#d-form.parked #d-input{width:2px;height:2px;padding:0;border:0;min-height:0;font-size:16px}
+#d-form.parked #d-send{display:none}
+#d-input:focus{border-color:rgb(var(--sage));box-shadow:0 0 0 2px rgb(var(--sage)/.17)}
+#d-keyboard-ready{margin-top:12px;font-size:12px;min-height:40px}
+.grove-card{display:grid;grid-template-columns:115px minmax(0,1fr);gap:14px;align-items:center;border:1px solid rgb(var(--sand));background:rgb(var(--linen));border-radius:20px;padding:10px 15px;margin:12px 0 0;overflow:hidden}
+.grove-card h2{font:600 20px Lora,Georgia,serif;margin:0 0 4px;color:rgb(var(--espresso))}
+.grove-card p{font-size:12px;color:rgb(var(--taupe));line-height:1.45;margin:4px 0}
+.grove-count{font:700 19px Lora,Georgia,serif;color:rgb(var(--sage))}
+.grove-stage{font-size:11px;color:rgb(var(--taupe));margin-left:5px}
+.grove-track{height:5px;background:rgb(var(--sand));border-radius:10px;margin:8px 0 4px;overflow:hidden}
+.grove-track i{display:block;height:100%;width:0;background:rgb(var(--sage));border-radius:10px;transition:width .4s ease}
+.grove-tree{width:112px;height:112px;position:relative;isolation:isolate;margin:auto;overflow:hidden}
+.grove-tree::before{content:"";position:absolute;left:10%;right:10%;bottom:4%;height:11%;border-radius:50%;background:#a7ad8a30;z-index:-1}
+.grove-trunk{position:absolute;left:49%;bottom:10%;height:65%;width:4%;background:#927456;border-radius:70% 25% 25% 30%;transform:rotate(2deg)}
+.grove-branch{position:absolute;left:49%;bottom:var(--b);height:var(--h);width:2.4%;border-radius:100%;background:#987c5b;transform-origin:50% 100%;transform:rotate(var(--r))}
+.grove-leaf{position:absolute;left:var(--x);top:var(--y);width:var(--s,13%);height:var(--s,13%);border-radius:85% 8% 85% 8%;background:var(--c,#768d62);transform:translate(-50%,-50%) rotate(var(--r));box-shadow:inset 0 0 0 1px #ffffff22;opacity:.96}
+.grove-leaf.new{animation:leaf-grow .65s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes leaf-grow{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(0);opacity:0}to{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);opacity:.96}}
+.grove-sprout{display:inline-block;width:10px;height:15px;border-radius:90% 8% 90% 8%;background:#7d9467;transform:rotate(28deg);vertical-align:middle}
+.grove-mini{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:650;color:rgb(var(--sage));margin:0 0 8px;min-height:19px}
+.grove-mini.growing .grove-sprout{animation:sprout-pop .55s ease both}
+@keyframes sprout-pop{0%{transform:rotate(28deg) scale(.5)}65%{transform:rotate(28deg) scale(1.5)}100%{transform:rotate(28deg) scale(1)}}
+.grove-mini .grove-plus{color:rgb(var(--sage));font-weight:700}
+.arena-result .grove-tree{width:156px;height:156px;margin:0 auto 4px}
+.arena-result .grove-tree .grove-leaf{animation:leaf-grow .65s var(--delay,0s) both}
+.arena-result .grove-tree.autumn .grove-leaf{animation:none}
+.grove-flower{position:absolute;left:var(--x);top:var(--y);width:8%;height:8%;background:#e9b5a1;border-radius:50%;box-shadow:4px 0 #e9b5a1,-4px 0 #e9b5a1,0 4px #e9b5a1,0 -4px #e9b5a1,inset 0 0 0 2px #f7e0ae;animation:flower-bloom .7s var(--delay,0s) both}
+@keyframes flower-bloom{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+#arena-season{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.season-particle{position:absolute;top:-22px;left:var(--x);width:var(--size);height:var(--size);border-radius:85% 10% 85% 10%;background:var(--c);opacity:0;animation:season-drift var(--time) var(--delay) ease-in-out both}
+#arena-season.spring .season-particle:nth-child(3n){border-radius:50%;box-shadow:3px 0 var(--c),-3px 0 var(--c),0 3px var(--c),0 -3px var(--c)}
+@keyframes season-drift{0%{opacity:0;transform:translate(0,-10px) rotate(0)}12%{opacity:.72}80%{opacity:.55}100%{opacity:0;transform:translate(var(--drift),110dvh) rotate(260deg)}}
+@media(max-width:700px){.grove-card{grid-template-columns:92px minmax(0,1fr);padding:10px 12px;gap:12px}.grove-card .grove-tree{width:92px;height:92px}.grove-card h2{font-size:18px}.grove-card p{font-size:11px}.grove-count{font-size:17px}.arena-result .grove-tree{width:135px;height:135px}}
+@media(max-height:500px){#duel-modal .arena-top{display:flex;padding-bottom:4px}.arena-top button{height:32px;width:36px}.arena-top strong{font-size:15px}.arena-scoreboard{padding:5px 8px 9px}.arena-player>strong{font-size:18px}.arena-clock strong{font-size:22px}.arena-game{padding-bottom:0}#d-form{margin-top:2px;gap:5px}#d-input{font-size:16px;padding:7px}#d-send{min-height:36px;padding:7px}.arena-choice{min-height:40px}.arena-result .grove-tree{width:100px;height:100px}}
+body.arena-compact #duel-modal .arena-top{display:flex;padding-bottom:4px}
+body.arena-compact #duel-modal .arena-top button{height:34px;width:36px}
+body.arena-compact #duel-modal .arena-top strong{font-size:15px}
+body.arena-compact #duel-modal .arena-scoreboard{padding:5px 8px 9px;margin-bottom:5px}
+body.arena-compact #duel-modal .arena-player>strong{font-size:18px}
+body.arena-compact #duel-modal .arena-clock strong{font-size:22px}
+body.arena-compact #duel-modal .arena-game{gap:4px;padding-bottom:0}
+body.arena-compact #duel-modal .arena-question{padding:8px}
+body.arena-compact #duel-modal .arena-question h2{font-size:19px;margin:2px}
+body.arena-compact #duel-modal .grove-mini{font-size:10px;margin:0;min-height:14px}
+body.arena-compact #duel-modal #d-form{margin-top:2px;gap:5px}
+body.arena-compact #duel-modal #d-input{font-size:16px;padding:7px}
+body.arena-compact #duel-modal #d-send{min-height:36px;padding:7px}
+body.arena-compact #duel-modal .arena-choice{min-height:40px;padding:7px 10px}
+@media(prefers-reduced-motion:reduce){.grove-leaf.new,.arena-result .grove-tree .grove-leaf,.grove-flower,.grove-mini.growing .grove-sprout{animation:none!important}.season-particle{display:none!important}.grove-track i{transition:none}}
+
+</style></head>
 <body class="studio-active font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
     <!-- Dekoratif Bohem Botanik Çizimler (Arka Plan Köşeleri) -->
@@ -359,7 +420,7 @@ body.duel-open{overflow:hidden}
         </div>
 
         <!-- Soru Kartı -->
-        <section id="quiz-card" class="boho-card rounded-3xl p-6 sm:p-10 transition-all duration-300 relative overflow-hidden">
+        <section id="quiz-card" class="boho-card rounded-3xl p-6 sm:p-10 transition-all duration-300 relative overflow-hidden"><div id="grove-word" class="grove-mini"><i class="grove-sprout" aria-hidden="true"></i><span id="grove-word-count">0 yaprak</span><span id="grove-word-plus" class="grove-plus" aria-live="polite"></span></div>
             
             <!-- Üst Etiket: Dil Yönü -->
             <div class="flex items-center justify-between mb-6">
@@ -473,6 +534,7 @@ body.duel-open{overflow:hidden}
             <span class="destination-meta">6 çalışma alanı</span><span class="destination-cta">Pratiğe başla <span aria-hidden="true">→</span></span>
           </button>
         </div>
+        <section class="grove-card" aria-label="Öğrenme ağacın"><div id="grove-art"></div><div><h2>Bilgi ağacın</h2><span id="grove-count" class="grove-count">0 yaprak</span><span id="grove-stage" class="grove-stage">Fidan</span><div class="grove-track"><i id="grove-progress"></i></div><p id="grove-next"></p><p>Her doğru cevapla bir yaprak büyür.</p></div></section>
         <aside class="daily-panel daily-compact">
           <div class="daily-heading"><span>Günlük hedef</span><span class="goal-icon" aria-hidden="true">✳</span></div>
           <div class="daily-value"><strong id="studio-done">0</strong><span> / 10</span></div>
@@ -486,7 +548,7 @@ body.duel-open{overflow:hidden}
       </div>
       <div id="studio-workspace" class="hidden boho-card">
         <div class="workspace-heading"><div><p id="studio-kicker" class="text-xs uppercase tracking-widest text-terracotta font-semibold">A1–A2</p><h3 id="studio-title" class="font-serif text-2xl font-bold text-espresso">Pratik</h3></div><button id="studio-home-btn" type="button" class="back-btn">← Atölye</button></div>
-        <div id="studio-content" aria-live="polite"></div>
+        <div id="grove-work" class="grove-mini"><i class="grove-sprout" aria-hidden="true"></i><span id="grove-work-count">0 yaprak</span><span id="grove-work-plus" class="grove-plus" aria-live="polite"></span></div><div id="studio-content" aria-live="polite"></div>
       </div>
       <button id="studio-back-game" type="button" hidden>Kelime oyunu</button>
     </section>
@@ -511,7 +573,7 @@ body.duel-open{overflow:hidden}
     </footer>
 
     <div id="duel-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Arkadaş Arenası">
-      <div class="arena-shell">
+      <div id="arena-season" aria-hidden="true"></div><div class="arena-shell">
         <header class="arena-top"><button id="d-close" type="button" aria-label="Arenayı kapat">←</button><strong>Arkadaş Arenası</strong><span class="arena-top-level">A1–A2</span></header>
         <div id="d-scoreboard" class="arena-scoreboard hidden">
           <div class="arena-player"><div class="player-name"><span id="d-me-av">🦊</span> <span id="d-me-name"></span></div><strong id="d-me-score">0</strong><small id="d-me-combo">0 doğru</small><div class="arena-meter"><div id="d-me-hp"></div></div></div>
@@ -527,16 +589,16 @@ body.duel-open{overflow:hidden}
           <div class="arena-join"><input id="d-code-input" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ODA KODU" aria-label="Oda kodu"><button id="d-join" type="button" class="arena-secondary">Katıl</button></div>
           <p id="d-lobby-msg" role="status"></p>
         </div>
-        <div id="d-wait" class="hidden arena-panel arena-wait"><span class="wait-pulse" aria-hidden="true">✳</span><h2>Rakibini bekliyoruz</h2><p>Bu kodu arkadaşınla paylaş.</p><strong id="d-code"></strong><button id="d-copy" type="button" class="arena-secondary">Kodu kopyala</button><p id="d-wait-msg" role="status"></p></div>
+        <div id="d-wait" class="hidden arena-panel arena-wait"><span class="wait-pulse" aria-hidden="true">✳</span><h2>Rakibini bekliyoruz</h2><p>Bu kodu arkadaşınla paylaş.</p><strong id="d-code"></strong><button id="d-copy" type="button" class="arena-secondary">Kodu kopyala</button><p id="d-wait-msg" role="status"></p><button id="d-keyboard-ready" type="button" class="arena-secondary">Yazılı sorular için klavyeyi hazırla</button></div>
         <div id="d-game" class="hidden arena-game">
-          <div id="d-question-card" class="arena-panel arena-question">
+          <div id="grove-duel" class="grove-mini"><i class="grove-sprout" aria-hidden="true"></i><span id="grove-duel-count">0 yaprak</span><span id="grove-duel-plus" class="grove-plus" aria-live="polite"></span></div><div id="d-question-card" class="arena-panel arena-question">
             <div id="d-hint" class="arena-kind"></div><h2 id="d-word"></h2><p id="d-context"></p>
             <button id="d-listen" class="hidden arena-secondary" type="button">▶ Cümleyi dinle</button>
           </div>
           <div id="d-options" class="arena-options"></div>
           <div id="d-fb" aria-live="polite" class="arena-feedback"></div><div id="d-opp-st" role="status"></div>
-          <form id="d-form" autocomplete="off"><input id="d-input" type="text" placeholder="Cevabını yaz..." aria-label="Cevabın" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button id="d-send" type="submit" class="arena-primary">Cevapla</button></form>
         </div>
+          <form id="d-form" class="hidden" autocomplete="off"><input id="d-input" type="text" placeholder="Cevabını yaz..." aria-label="Cevabın" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button id="d-send" type="submit" class="arena-primary">Cevapla</button></form>
         <div id="d-result" class="hidden arena-panel arena-result"></div>
       </div>
     </div>
@@ -1737,6 +1799,7 @@ body.duel-open{overflow:hidden}
             if (isCorrect) {
                 score += 1;
                 recordResult(item.en, true);
+                window.groveEarn?.();
                 onCorrect();
                 scoreDisplayEl.textContent = score;
 
@@ -2227,8 +2290,9 @@ body.duel-open{overflow:hidden}
                 const ae = document.activeElement, mine = ae === answerInputEl || ae === duelInput || !!ae?.classList.contains('studio-input');
                 if (!mine) base = Math.max(base, h);
                 const open = h < base - 120;
+                document.body.classList.toggle('arena-compact', h < 500);
                 document.body.classList.toggle('studio-keyboard', open && document.body.classList.contains('studio-active') && !!ae?.classList.contains('studio-input'));
-                if (coarse && kbWas && !open && mine) ae.blur();   // klavye kapanınca kutu da bırakılır
+                if (coarse && kbWas && !open && mine && ae!==duelInput) ae.blur();   // klavye kapanınca kutu da bırakılır
                 kbWas = open;
             };
             if (vv) { vv.addEventListener("resize", upd); vv.addEventListener("scroll", upd); }
@@ -2240,7 +2304,12 @@ body.duel-open{overflow:hidden}
         const DUEL_Q = 20, DUEL_SEC = 20;
         const WORD_BY_EN = new Map(ENGLISH_WORDS.map(w => [w.en,w]));
         const $d=id=>document.getElementById(id), duelInput=$d('d-input');
-        let duel=null,pendingArenaLogin=false;
+        let duel=null,pendingArenaLogin=false,arenaScroll=0;
+        const iosKeyboard=()=>/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+        function parkArenaForm(park){const f=$d('d-form');f.classList.remove('hidden');f.classList.toggle('parked',park);duelInput.tabIndex=park?-1:0;}
+        function primeArenaKeyboard(){if(!iosKeyboard())return;parkArenaForm(true);duelInput.focus({preventScroll:true});}
+        function refreshArenaFocus(){if(iosKeyboard()&&document.activeElement!==duelInput)duelInput.focus({preventScroll:true});}
+        
         const RT={ws:null,ref:0,hb:null,topic:'',joinRef:'1'};
         const randomId=()=>Array.from(crypto.getRandomValues(new Uint32Array(2)),x=>x.toString(36)).join('');
         const arenaNorm=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,;:]/g,'').replace(/\s+/g,' ').trim();
@@ -2267,18 +2336,18 @@ body.duel-open{overflow:hidden}
           ws.onclose=()=>{if(duel&&RT.ws===ws){if(!duel.finished)duelFail('Bağlantı koptu. Yeni oda oluşturabilirsin.');else{const b=$d('d-rematch');if(b){b.disabled=true;b.textContent='Rakip bağlantısı kapandı';}}}};
           duel.connectTimer=setTimeout(()=>{if(duel&&RT.ws===ws&&!duel.joined)duelFail('Bağlantı zaman aşımına uğradı. Tekrar dene.');},12000);
         }
-        function duelShow(id){['d-lobby','d-wait','d-game','d-result'].forEach(n=>$d(n).classList.toggle('hidden',n!==id));$d('d-scoreboard').classList.toggle('hidden',id!=='d-game');}
+        function duelShow(id){['d-lobby','d-wait','d-game','d-result'].forEach(n=>$d(n).classList.toggle('hidden',n!==id));$d('d-scoreboard').classList.toggle('hidden',id!=='d-game');if(id==='d-lobby'||id==='d-result'){duelInput.blur();$d('d-form').classList.add('hidden');}if(id!=='d-result')window.groveSeason?.('');}
         function duelStopTimers(){if(!duel)return;clearInterval(duel.tick);['advance','guard','joinTimer','connectTimer'].forEach(k=>clearTimeout(duel[k]));}
         function rtClose(){clearInterval(RT.hb);if(RT.ws){const ws=RT.ws;RT.ws=null;try{ws.close()}catch{}}}
         function stopArenaAudio(){if('speechSynthesis'in window)speechSynthesis.cancel();}
         function duelClose(){
           if(duel&&duel.peer)rtBroadcast('final',{reason:'left',match:duel.match});
           duelStopTimers();rtClose();stopArenaAudio();duel=null;
-          duelInput.blur();$d('d-copy').textContent='Kodu kopyala';$d('duel-modal').classList.add('hidden');document.body.classList.remove('duel-open');
+          duelInput.blur();$d('d-copy').textContent='Kodu kopyala';$d('duel-modal').classList.add('hidden');document.body.classList.remove('duel-open');document.documentElement.classList.remove('arena-screen');window.scrollTo(0,arenaScroll);window.groveSeason?.('');
         }
         function duelOpen(){
           if(!ONLINE||!session||!profile){pendingArenaLogin=true;toast('Düello için önce giriş yap');$d('lb-modal').classList.remove('hidden');renderLb();return}
-          if(document.activeElement)document.activeElement.blur();document.body.classList.remove('kb-open');document.body.classList.add('duel-open');
+          if(document.activeElement)document.activeElement.blur();arenaScroll=window.scrollY||0;document.body.classList.remove('kb-open');document.body.classList.add('duel-open');document.documentElement.classList.add('arena-screen');
           $d('duel-modal').classList.remove('hidden');$d('d-lobby-msg').textContent='';duelShow('d-lobby');
         }
         const freshPlayer=()=>({points:0,ok:0,combo:0,best:0,ms:0,rounds:0});
@@ -2286,8 +2355,8 @@ body.duel-open{overflow:hidden}
         function duelFail(msg){
           if(!duel)return;duelStopTimers();rtClose();stopArenaAudio();duelInput.blur();duel=null;duelShow('d-lobby');$d('d-lobby-msg').textContent=msg;
         }
-        function duelHost(){const L='ABCDEFGHJKLMNPRSTUVYZ';const code=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>L[x%L.length]).join('');duelNew('host',code);duelShow('d-wait');$d('d-wait-msg').textContent='Oda hazırlanıyor...';rtConnect(code);}
-        function duelJoin(){const code=$d('d-code-input').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(code)){$d('d-lobby-msg').textContent='4 harfli oda kodunu yaz.';return}duelNew('guest',code);duelShow('d-wait');$d('d-wait-msg').textContent='Odaya bağlanıyor...';rtConnect(code);duel.joinTimer=setTimeout(()=>{if(duel&&!duel.peer)duelFail('Oda bulunamadı. İkinizin de güncel sürümde olduğunu kontrol et.');},15000);}
+        function duelHost(){const L='ABCDEFGHJKLMNPRSTUVYZ';const code=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>L[x%L.length]).join('');duelNew('host',code);duelShow('d-wait');primeArenaKeyboard();$d('d-wait-msg').textContent='Oda hazırlanıyor...';rtConnect(code);}
+        function duelJoin(){const code=$d('d-code-input').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(code)){$d('d-lobby-msg').textContent='4 harfli oda kodunu yaz.';return}duelNew('guest',code);duelShow('d-wait');primeArenaKeyboard();$d('d-wait-msg').textContent='Odaya bağlanıyor...';rtConnect(code);duel.joinTimer=setTimeout(()=>{if(duel&&!duel.peer)duelFail('Oda bulunamadı. İkinizin de güncel sürümde olduğunu kontrol et.');},15000);}
         function renderArenaScore(){if(!duel)return;for(const who of ['me','opp']){const p=duel[who];$d('d-'+who+'-score').textContent=p.points;$d('d-'+who+'-combo').textContent=p.ok+' doğru'+(p.combo>=2?' · 🔥 '+p.combo:'');$d('d-'+who+'-hp').style.width=(p.ok/DUEL_Q*100)+'%';}}
         function applyArenaAnswer(p,q,a){
           const ok=!a.timeout&&arenaJudge(q,a.raw);const ms=Math.min(DUEL_SEC*1000,Math.max(0,Number(a.ms)||0));p.rounds++;p.ms+=ms;
@@ -2295,7 +2364,7 @@ body.duel-open{overflow:hidden}
           return {ok,earned};
         }
         function resetMatch(match,deck){duelStopTimers();duel.match=match;duel.deck=deck;duel.me=freshPlayer();duel.opp={...freshPlayer(),name:duel.opp.name,avatar:duel.opp.avatar};duel.i=-1;duel.missed=0;duel.oppAns={};duel.oppDone=-1;duel.myAns=null;duel.advancing=-1;duel.locked=true;duel.started=true;duel.finished=false;duel.readyMe=false;duel.readyOpp=false;
-          $d('d-me-av').textContent=profile.avatar;$d('d-me-name').textContent=profile.name;$d('d-opp-av').textContent=duel.opp.avatar||'🙂';$d('d-opp-name').textContent=duel.opp.name;renderArenaScore();duelShow('d-game');$d('d-q').textContent='HAZIR';$d('d-time').textContent='20';$d('d-timebar').style.width='100%';$d('d-hint').textContent='Karışık tur';$d('d-word').textContent='Hazır ol!';$d('d-context').textContent='';$d('d-options').replaceChildren();$d('d-fb').textContent='';$d('d-opp-st').textContent='Birazdan başlıyoruz…';$d('d-form').classList.add('hidden');$d('d-listen').classList.add('hidden');
+          $d('d-me-av').textContent=profile.avatar;$d('d-me-name').textContent=profile.name;$d('d-opp-av').textContent=duel.opp.avatar||'🙂';$d('d-opp-name').textContent=duel.opp.name;renderArenaScore();duelShow('d-game');$d('d-q').textContent='HAZIR';$d('d-time').textContent='20';$d('d-timebar').style.width='100%';$d('d-hint').textContent='Karışık tur';$d('d-word').textContent='Hazır ol!';$d('d-context').textContent='';$d('d-options').replaceChildren();$d('d-fb').textContent='';$d('d-opp-st').textContent='Birazdan başlıyoruz…';if(iosKeyboard())parkArenaForm(true);else $d('d-form').classList.add('hidden');$d('d-listen').classList.add('hidden');
         }
         function validDeck(deck){return Array.isArray(deck)&&deck.length===DUEL_Q&&deck.every(q=>q&&['word','text','choice','listen'].includes(q.kind)&&(q.kind==='word'?WORD_BY_EN.has(q.word):typeof q.answer==='string')&&(!['choice','listen'].includes(q.kind)||(Array.isArray(q.options)&&q.options.includes(q.answer))));}
         function duelBegin(){if(!duel||duel.role!=='host')return;const deck=window.makeArenaDeck();if(!validDeck(deck))return duelFail('Soru havuzu yüklenemedi. Sayfayı yenile.');const match=randomId();resetMatch(match,deck);rtBroadcast('start',{match,deck});duel.advance=setTimeout(()=>duelNext(0),1800);}
@@ -2319,9 +2388,9 @@ body.duel-open{overflow:hidden}
           $d('d-word').textContent=q.kind==='word'?(q.dir===0?w.en:w.tr):q.prompt;
           $d('d-context').textContent=q.hideContext?'':(q.context||'');$d('d-listen').classList.toggle('hidden',q.kind!=='listen');
           $d('d-listen').textContent='▶ Cümleyi dinle';$d('d-fb').textContent='';$d('d-fb').className='arena-feedback';$d('d-opp-st').textContent='Rakip düşünüyor…';
-          const typed=q.kind==='word'||q.kind==='text';$d('d-form').classList.toggle('hidden',!typed);duelInput.value='';duelInput.removeAttribute('aria-readonly');$d('d-send').disabled=false;
+          const typed=q.kind==='word'||q.kind==='text';if(typed||iosKeyboard())parkArenaForm(!typed);else $d('d-form').classList.add('hidden');duelInput.value='';duelInput.removeAttribute('aria-readonly');$d('d-send').disabled=false;
           const options=$d('d-options');options.replaceChildren();
-          if(typed){duelInput.focus({preventScroll:true});}else{duelInput.blur();q.options.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='arena-choice';b.textContent=o;b.onclick=()=>duelAnswer(o,false);options.append(b);});}
+          if(typed){duelInput.focus({preventScroll:true});}else{if(!iosKeyboard())duelInput.blur();q.options.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='arena-choice';b.textContent=o;['pointerdown','mousedown'].forEach(type=>b.addEventListener(type,e=>{if(iosKeyboard())e.preventDefault()}));b.onclick=()=>{if(iosKeyboard())refreshArenaFocus();duelAnswer(o,false)};options.append(b);});}
           duel.t0=performance.now();$d('d-game').scrollTop=0;duel.tick=setInterval(duelTick,100);duelTick();if(duel.oppAns[i])duelOppAnswer(duel.oppAns[i]);
           duel.guard=setTimeout(()=>{if(!duel||duel.finished||duel.i!==i)return;if(duel.role==='host'){if(duel.oppDone!==i){duel.missed=(duel.missed||0)+1;if(duel.missed>=2){rtBroadcast('final',{match:duel.match,reason:'disconnect'});duelFinish('disconnect');}else duelOppAnswer({i,raw:'',timeout:true,ms:DUEL_SEC*1000,synthetic:true});}}else if(duel.i===i){duelFail('Rakipten yanıt alınamadı. Bağlantıyı kontrol et.');}},(DUEL_SEC+(duel.role==='host'?5:12))*1000);
         }
@@ -2331,7 +2400,7 @@ body.duel-open{overflow:hidden}
           const correct=questionAnswer(q);duelInput.setAttribute('aria-readonly','true');$d('d-send').disabled=true;
           $d('d-options').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct');else if(b.textContent===raw)b.classList.add('wrong');});
           const fb=$d('d-fb');fb.className='arena-feedback '+(ok?'good':'bad');fb.textContent=ok?'✓ Doğru · +'+earned+' puan':(timeout?'Süre doldu':'Yanlış')+' · Doğru cevap: '+correct;if(q.hideContext&&q.context)fb.textContent+=' — '+q.context;
-          if(ok&&navigator.vibrate)navigator.vibrate(35);
+          if(ok){window.groveEarn?.();if(navigator.vibrate)navigator.vibrate(35);}
           duelCheckBoth();
         }
         function duelOppAnswer(d){if(!duel||duel.finished||d.i<duel.i)return;duel.oppAns[d.i]=d;if(d.i!==duel.i||duel.oppDone===d.i)return;duel.oppDone=d.i;if(!d.synthetic)duel.missed=0;
@@ -2340,22 +2409,24 @@ body.duel-open{overflow:hidden}
           duel.advance=setTimeout(()=>{if(!duel||duel.finished)return;if(duel.i+1>=DUEL_Q){rtBroadcast('final',{match:duel.match,reason:'done'});duelFinish('done');}else duelNext(duel.i+1)},1700);}
         function updateRematch(){const b=$d('d-rematch');if(b){b.disabled=duel.readyMe;b.textContent=duel.readyMe?'Rakip bekleniyor…':duel.readyOpp?'Rakip hazır · rövanş yap':'Rövanş yap';}}
         function duelFinish(reason){if(!duel||duel.finished)return;duelStopTimers();stopArenaAudio();duelInput.blur();duel.finished=true;const a=duel.me,b=duel.opp;const res=a.points-b.points||a.ok-b.ok||b.ms-a.ms;
+          const season=reason==='done'?(res>0?'spring':res<0?'autumn':'') : '';
           const title=reason==='left'?'Rakip ayrıldı':reason==='disconnect'?'Bağlantı koptu':res>0?'Kazandın!':res<0?'Bu tur rakibinin!':'Berabere!';
           const row=(nm,p)=>'<div class="result-player"><div><strong>'+esc(nm)+'</strong><small>'+p.ok+'/'+DUEL_Q+' doğru · En iyi seri '+p.best+'</small></div><strong>'+p.points+'</strong></div>';
-          $d('d-result').innerHTML='<div class="result-emblem">'+(res>0?'✳':'⚔')+'</div><h2>'+title+'</h2><p>'+ (reason==='done'?'20 soruluk karşılaşma tamamlandı.':'Karşılaşma sona erdi.')+'</p>'+row(profile.name,a)+row(b.name||'Rakip',b)+(reason==='done'?'<button id="d-rematch" type="button" class="arena-primary">Rövanş yap</button>':'')+'<button id="d-new" type="button" class="arena-secondary">Arenaya dön</button>';
-          duelShow('d-result');if(reason!=='done')rtClose();else updateRematch();}
+          $d('d-result').innerHTML=(window.groveArt?.(a.ok,season)||'')+'<h2>'+title+'</h2><p>'+ (reason==='done'?'20 soruluk karşılaşma tamamlandı.':'Karşılaşma sona erdi.')+'</p><p class="grove-mini"><i class="grove-sprout" aria-hidden="true"></i> Ağacına '+a.ok+' yaprak eklendi</p>'+row(profile.name,a)+row(b.name||'Rakip',b)+(reason==='done'?'<button id="d-rematch" type="button" class="arena-primary">Rövanş yap</button>':'')+'<button id="d-new" type="button" class="arena-secondary">Arenaya dön</button>';
+          duelShow('d-result');window.groveSeason?.(season);if(reason!=='done')rtClose();else updateRematch();}
         function initDuel(){
           $d('btn-open-duel').addEventListener('click',duelOpen);
           $d('d-close').onclick=()=>{if(duel?.started&&!duel.finished&&!confirm('Düellodan ayrılmak istiyor musun?'))return;duelClose();};
           $d('d-host').onclick=duelHost;$d('d-join').onclick=duelJoin;
-          $d('d-copy').onclick=async()=>{try{await navigator.clipboard.writeText($d('d-code').textContent);$d('d-copy').textContent='Kopyalandı ✓';}catch{$d('d-wait-msg').textContent='Kodu elle paylaşabilirsin: '+$d('d-code').textContent;}};
-          $d('d-result').addEventListener('click',e=>{if(e.target.id==='d-new'){duelClose();duelOpen()}else if(e.target.id==='d-rematch'&&duel?.finished&&!duel.readyMe){duel.readyMe=true;rtBroadcast('rematch',{match:duel.match});updateRematch();if(duel.role==='host'&&duel.readyOpp)duelBegin();}});
+          $d('d-keyboard-ready').hidden=!iosKeyboard();$d('d-keyboard-ready').onclick=primeArenaKeyboard;
+          $d('d-copy').onclick=async()=>{if(iosKeyboard())primeArenaKeyboard();try{await navigator.clipboard.writeText($d('d-code').textContent);$d('d-copy').textContent='Kopyalandı ✓';}catch{$d('d-wait-msg').textContent='Kodu elle paylaşabilirsin: '+$d('d-code').textContent;}};
+          $d('d-result').addEventListener('click',e=>{if(e.target.id==='d-new'){duelClose();duelOpen()}else if(e.target.id==='d-rematch'&&duel?.finished&&!duel.readyMe){duel.readyMe=true;primeArenaKeyboard();rtBroadcast('rematch',{match:duel.match});updateRematch();if(duel.role==='host'&&duel.readyOpp)duelBegin();}});
           $d('d-code-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();duelJoin();}});
-          $d('d-form').addEventListener('submit',e=>{e.preventDefault();duelAnswer(duelInput.value,false);});
-          duelInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();duelAnswer(duelInput.value,false);}});
-          duelInput.addEventListener('beforeinput',e=>{if(!duel||duel.locked)e.preventDefault();});
-          $d('d-send').addEventListener('mousedown',e=>e.preventDefault());
-          $d('d-listen').onclick=()=>{if(!duel||duel.locked)return;const q=duel.deck[duel.i];if(q?.kind!=='listen')return;if(!('speechSynthesis'in window)){ $d('d-context').textContent=q.audio;return;}stopArenaAudio();const u=new SpeechSynthesisUtterance(q.audio);u.lang='en-GB';u.rate=.9;u.onerror=()=>{if(duel&&!duel.locked&&duel.deck[duel.i]===q)$d('d-context').textContent=q.audio;};speechSynthesis.speak(u);};
+          $d('d-form').addEventListener('submit',e=>{e.preventDefault();if(duel&&['word','text'].includes(duel.deck[duel.i]?.kind))duelAnswer(duelInput.value,false);});
+          duelInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();if(duel&&['word','text'].includes(duel.deck[duel.i]?.kind))duelAnswer(duelInput.value,false);}});
+          duelInput.addEventListener('beforeinput',e=>{if(!duel||duel.locked||!['word','text'].includes(duel.deck[duel.i]?.kind))e.preventDefault();});
+          ['pointerdown','mousedown'].forEach(type=>$d('d-send').addEventListener(type,e=>e.preventDefault()));
+          ['pointerdown','mousedown'].forEach(type=>$d('d-listen').addEventListener(type,e=>{if(iosKeyboard())e.preventDefault()}));$d('d-listen').onclick=()=>{if(!duel||duel.locked)return;if(iosKeyboard())refreshArenaFocus();const q=duel.deck[duel.i];if(q?.kind!=='listen')return;if(!('speechSynthesis'in window)){ $d('d-context').textContent=q.audio;return;}stopArenaAudio();const u=new SpeechSynthesisUtterance(q.audio);u.lang='en-GB';u.rate=.9;u.onerror=()=>{if(duel&&!duel.locked&&duel.deck[duel.i]===q)$d('d-context').textContent=q.audio;};speechSynthesis.speak(u);};
         }
 
         // Tema düğmesi
@@ -2425,19 +2496,19 @@ body.duel-open{overflow:hidden}
    const fb=el('div','text-sm mt-2 text-center');fb.setAttribute('aria-live','polite');
    const check=el('button','studio-primary','Cevabı kontrol et');check.type='submit';
    form.append(input,fb,check);c.append(form);
-   form.addEventListener('submit',e=>{e.preventDefault();if(answered){idx++;renderSentence();return}if(!input.value.trim())return;answered=true;input.setAttribute('aria-readonly','true');const ok=norm(input.value)===norm(q[1]);mark();if(ok)score++;fb.textContent=ok?'✓ Doğru!':'Doğru cevap: '+q[1];fb.classList.add(ok?'text-sage':'text-rust');check.textContent='Sonraki cümle →';});
+   form.addEventListener('submit',e=>{e.preventDefault();if(answered){idx++;renderSentence();return}if(!input.value.trim())return;answered=true;input.setAttribute('aria-readonly','true');const ok=norm(input.value)===norm(q[1]);mark();if(ok){score++;window.groveEarn?.();}fb.textContent=ok?'✓ Doğru!':'Doğru cevap: '+q[1];fb.classList.add(ok?'text-sage':'text-rust');check.textContent='Sonraki cümle →';});
    input.addEventListener('beforeinput',e=>{if(answered)e.preventDefault()});input.focus({preventScroll:true});
  }
  function startGrammar(){mode='grammar';items=[...grammar].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Dil Bilgisi','GRAMMAR · A1–A2');renderGrammar()}
- function renderGrammar(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Dil Bilgisi',score,items.length,startGrammar);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`Soru ${idx+1} / ${items.length}`));c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center py-7',q[0]));const fb=el('div','text-sm text-center mt-3 min-h-6');q[1].forEach(opt=>{const b=btn(opt,()=>{if(answered)return;answered=true;const ok=opt===q[2];mark();if(ok){score++}b.classList.add(ok?'correct':'wrong');q[1].forEach(v=>{const x=[...c.querySelectorAll('.studio-option')].find(z=>z.textContent===v);if(x){x.disabled=true;if(v===q[2])x.classList.add('correct')}});fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+q[2]}</strong>`;fb.append(el('div','studio-note',q[3]));c.append(btn('Sonraki soru →',()=>{idx++;renderGrammar()}))},'studio-option');c.append(b)});c.append(fb)}
+ function renderGrammar(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Dil Bilgisi',score,items.length,startGrammar);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`Soru ${idx+1} / ${items.length}`));c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center py-7',q[0]));const fb=el('div','text-sm text-center mt-3 min-h-6');q[1].forEach(opt=>{const b=btn(opt,()=>{if(answered)return;answered=true;const ok=opt===q[2];mark();if(ok){score++;window.groveEarn?.();}b.classList.add(ok?'correct':'wrong');q[1].forEach(v=>{const x=[...c.querySelectorAll('.studio-option')].find(z=>z.textContent===v);if(x){x.disabled=true;if(v===q[2])x.classList.add('correct')}});fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+q[2]}</strong>`;fb.append(el('div','studio-note',q[3]));c.append(btn('Sonraki soru →',()=>{idx++;renderGrammar()}))},'studio-option');c.append(b)});c.append(fb)}
  function startDialogue(){mode='dialogue';items=[...dialogues].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Günlük Konuşmalar','DİYALOG · A1–A2');renderDialogue()}
- function renderDialogue(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Günlük Konuşmalar',score,items.length,startDialogue);return}const d=items[idx];c.append(el('p','text-xs text-taupe mb-3',`${d.level} · ${d.name} · ${idx+1}/${items.length}`));d.lines.forEach(([who,line])=>{const box=el('div','rounded-2xl p-3 mb-2 '+(who==='You'?'bg-sageLight':'bg-parchment'));box.append(el('p','text-[11px] font-bold text-terracotta mb-1',who==='You'?'SEN':who.toLocaleUpperCase('tr')));box.append(el('p','text-sm text-espresso',line));c.append(box)});c.append(el('p','font-semibold text-espresso mt-5',d.q));const fb=el('div','text-sm text-center mt-3');shuffleArray(d.opts).forEach((o,i)=>c.append(btn(o,()=>{if(answered)return;answered=true;const ok=o===d.opts[d.a];c.querySelectorAll('.studio-option').forEach(x=>{x.disabled=true;if(x.textContent===d.opts[d.a])x.classList.add('correct');else if(x.textContent===o)x.classList.add('wrong')});mark();if(ok){score++}fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+d.opts[d.a]}</strong>`;fb.append(el('div','studio-note',d.tip));c.append(btn('Sonraki diyalog →',()=>{idx++;renderDialogue()}))},'studio-option')));c.append(fb)}
+ function renderDialogue(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Günlük Konuşmalar',score,items.length,startDialogue);return}const d=items[idx];c.append(el('p','text-xs text-taupe mb-3',`${d.level} · ${d.name} · ${idx+1}/${items.length}`));d.lines.forEach(([who,line])=>{const box=el('div','rounded-2xl p-3 mb-2 '+(who==='You'?'bg-sageLight':'bg-parchment'));box.append(el('p','text-[11px] font-bold text-terracotta mb-1',who==='You'?'SEN':who.toLocaleUpperCase('tr')));box.append(el('p','text-sm text-espresso',line));c.append(box)});c.append(el('p','font-semibold text-espresso mt-5',d.q));const fb=el('div','text-sm text-center mt-3');shuffleArray(d.opts).forEach((o,i)=>c.append(btn(o,()=>{if(answered)return;answered=true;const ok=o===d.opts[d.a];c.querySelectorAll('.studio-option').forEach(x=>{x.disabled=true;if(x.textContent===d.opts[d.a])x.classList.add('correct');else if(x.textContent===o)x.classList.add('wrong')});mark();if(ok){score++;window.groveEarn?.();}fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+d.opts[d.a]}</strong>`;fb.append(el('div','studio-note',d.tip));c.append(btn('Sonraki diyalog →',()=>{idx++;renderDialogue()}))},'studio-option')));c.append(fb)}
  function speak(text){if(!('speechSynthesis'in window)){alert('Bu tarayıcı seslendirmeyi desteklemiyor.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.82;speechSynthesis.speak(u)}
  function startListening(){mode='listening';items=[...listen].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Dinleme Odası','LISTENING · A1–A2');renderListening()}
- function renderListening(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Dinleme Odası',score,items.length,startListening);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`Dinleme ${idx+1} / ${items.length}`));c.append(el('div','text-center py-7', '🎧'));c.append(el('p','text-sm text-taupe text-center','Cümleyi dinle. İstersen tekrar dinleyebilirsin.'));c.append(btn('▶ İngilizceyi dinle',()=>speak(q[0]),'studio-primary'));const fb=el('div','text-sm text-center mt-4');shuffleArray(q[2]).forEach((o,i)=>c.append(btn(o,()=>{if(answered)return;answered=true;const ok=o===q[2][0];c.querySelectorAll('.studio-option').forEach(x=>{x.disabled=true;if(x.textContent===q[2][0])x.classList.add('correct');else if(x.textContent===o)x.classList.add('wrong')});mark();if(ok){score++}fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+q[2][0]}</strong>`;fb.append(el('div','studio-note',q[1]));c.append(btn('Sonraki dinleme →',()=>{idx++;renderListening()}))},'studio-option')));c.append(fb)}
+ function renderListening(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Dinleme Odası',score,items.length,startListening);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`Dinleme ${idx+1} / ${items.length}`));c.append(el('div','text-center py-7', '🎧'));c.append(el('p','text-sm text-taupe text-center','Cümleyi dinle. İstersen tekrar dinleyebilirsin.'));c.append(btn('▶ İngilizceyi dinle',()=>speak(q[0]),'studio-primary'));const fb=el('div','text-sm text-center mt-4');shuffleArray(q[2]).forEach((o,i)=>c.append(btn(o,()=>{if(answered)return;answered=true;const ok=o===q[2][0];c.querySelectorAll('.studio-option').forEach(x=>{x.disabled=true;if(x.textContent===q[2][0])x.classList.add('correct');else if(x.textContent===o)x.classList.add('wrong')});mark();if(ok){score++;window.groveEarn?.();}fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+q[2][0]}</strong>`;fb.append(el('div','studio-note',q[1]));c.append(btn('Sonraki dinleme →',()=>{idx++;renderListening()}))},'studio-option')));c.append(fb)}
  function startKitchen(){mode='kitchen';items=[...kitchen].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Mutfak İngilizcesi','PROFESSIONAL KITCHEN · A1–A2');renderKitchen()}
- function renderKitchen(){const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Mutfak İngilizcesi',score,items.length,startKitchen);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`İfade ${idx+1} / ${items.length}`));c.append(el('h4','font-serif text-2xl sm:text-3xl font-bold text-espresso text-center py-7',q[0]));c.append(btn('🔊 Telaffuz et',()=>speak(q[0]),'studio-primary'));const reveal=btn('Türkçesini göster',()=>{reveal.classList.add('hidden');c.append(el('div','studio-note text-center font-semibold',q[1]));score++;mark();c.append(btn('Sonraki ifade →',()=>{idx++;renderKitchen()}))},'studio-option');c.append(reveal)}
- function finish(name,sc,total,retry){const c=$('studio-content');c.innerHTML='';c.append(el('div','text-center py-5 text-4xl','🌟'));c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center',`${name} tamamlandı`));c.append(el('p','text-center text-taupe mt-2',name==='Mutfak İngilizcesi'?`${total} ifade çalışıldı.`:`${total} görevde ${sc} doğru cevap.`));c.append(btn('Tekrar çalış',retry));c.append(btn('Atölyeye dön',home,'studio-option'))}
+ function renderKitchen(){const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Mutfak İngilizcesi',score,items.length,startKitchen);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`İfade ${idx+1} / ${items.length}`));c.append(el('h4','font-serif text-2xl sm:text-3xl font-bold text-espresso text-center py-7',q[0]));c.append(btn('🔊 Telaffuz et',()=>speak(q[0]),'studio-primary'));const reveal=btn('Türkçesini göster',()=>{reveal.classList.add('hidden');c.append(el('div','studio-note text-center font-semibold',q[1]));score++;mark();window.groveEarn?.('kitchen:'+q[0]);c.append(btn('Sonraki ifade →',()=>{idx++;renderKitchen()}))},'studio-option');c.append(reveal)}
+ function finish(name,sc,total,retry){const c=$('studio-content');c.innerHTML='';const tree=el('div','text-center py-2');tree.innerHTML=window.groveArt?.(Math.max(1,sc))||'';c.append(tree);c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center',`${name} tamamlandı`));c.append(el('p','text-center text-taupe mt-2',name==='Mutfak İngilizcesi'?`${total} ifade çalışıldı.`:`${total} görevde ${sc} doğru cevap.`));c.append(btn('Tekrar çalış',retry));c.append(btn('Atölyeye dön',home,'studio-option'))}
  function syncDashboard(){
    const name=profile&&profile.name;
    $('nav-name').textContent=name||'Misafir';$('nav-avatar').textContent=(profile&&profile.avatar)||'🦊';
@@ -2463,6 +2534,37 @@ body.duel-open{overflow:hidden}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDaily()});
  updateDaily();
 })();
+</script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id), key='english_studio_grove_v1';
+ let state={leaves:0,initialized:false,revealed:[]};
+ try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Number.isFinite(saved.leaves))state={...state,...saved};}catch{}
+ const colors=['#82966d','#607d52','#a1ae76','#527455','#8ea879','#b7b67a'], autumn=['#b87b49','#c69258','#a96640','#d1aa69','#9f754d'];
+ const pos=[[50,17,-30],[38,23,-65],[62,23,30],[29,37,-80],[70,37,40],[49,36,-25],[19,49,-70],[81,49,38],[34,48,-40],[66,48,45],[50,8,35],[26,20,15],[74,22,75],[42,15,-70],[58,15,45],[20,32,-75],[80,32,50],[13,58,-58],[87,56,65],[32,59,-40],[68,59,35],[47,52,-20],[54,24,60],[43,31,14],[57,34,90],[33,33,-80],[67,32,35],[23,54,-40],[77,53,50],[40,61,-55],[59,61,25],[50,45,60],[12,42,-30],[88,42,50],[38,6,-60],[62,7,60]];
+ function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+ function art(count,season='',fresh=false){
+   const n=Math.min(pos.length,Math.max(0,season==='spring'?36:season==='autumn'?12:count)), palette=season==='autumn'?autumn:colors;
+   let html='<div class="grove-tree '+season+'" aria-hidden="true"><i class="grove-trunk"></i>';
+   [[26,32,-55],[26,32,55],[43,29,-42],[43,29,45],[57,26,-25],[57,26,24]].forEach(([b,h,r])=>{html+='<i class="grove-branch" style="--b:'+b+'%;--h:'+h+'%;--r:'+r+'deg"></i>'});
+   for(let i=0;i<n;i++){const [x,y,r]=pos[i];html+='<i class="grove-leaf '+(fresh&&i===n-1?'new':'')+'" style="--x:'+x+'%;--y:'+y+'%;--r:'+r+'deg;--s:'+(i%3===0?14:12)+'%;--c:'+palette[i%palette.length]+';--delay:'+i*.035+'s"></i>';}
+   if(season==='spring')[[24,29],[64,18],[72,48],[39,43],[51,10],[19,52]].forEach(([x,y],i)=>html+='<i class="grove-flower" style="--x:'+x+'%;--y:'+y+'%;--delay:'+(0.6+i*.12)+'s"></i>');
+   return html+'</div>';
+ }
+ let timer;
+ function stage(n){return n<10?['Fidan',10,0]:n<50?['Genç ağaç',50,10]:n<150?['Yeşeren ağaç',150,50]:n<400?['Gür ağaç',400,150]:['Bilgi ağacı',Math.floor(n/100+1)*100,Math.floor(n/100)*100];}
+ function render(fresh=false){const n=state.leaves,[name,next,base]=stage(n);
+   $('grove-art').innerHTML=art(n,'',fresh);$('grove-count').textContent=n+' yaprak';$('grove-stage').textContent=name;$('grove-next').textContent=(next-n)+' yaprak sonra yeni büyüme';$('grove-progress').style.width=Math.min(100,(n-base)/(next-base)*100)+'%';
+   ['grove-work-count','grove-word-count','grove-duel-count'].forEach(id=>$(id).textContent=n+' yaprak');
+   if(fresh){clearTimeout(timer);['grove-work','grove-word','grove-duel'].forEach(id=>{$(id).classList.remove('growing');void $(id).offsetWidth;$(id).classList.add('growing')});['grove-work-plus','grove-word-plus','grove-duel-plus'].forEach(id=>$(id).textContent='+1 yaprak');timer=setTimeout(()=>['grove-work-plus','grove-word-plus','grove-duel-plus'].forEach(id=>$(id).textContent=''),1250);}
+ }
+ window.groveEarn=(revealId)=>{if(revealId){if(state.revealed.includes(revealId))return;state.revealed.push(revealId)}state.leaves++;persist();render(true)};
+ window.groveArt=art;
+ window.groveSeason=season=>{const layer=$('arena-season');layer.className=season||'';layer.replaceChildren();if(!season)return;const palette=season==='spring'?['#78976a','#b6c18a','#e1b29d','#eccc87']:autumn;for(let i=0;i<20;i++){const e=document.createElement('i');e.className='season-particle';e.setAttribute('style','--x:'+((i*37+9)%100)+'%;--size:'+(7+i%5*2)+'px;--c:'+palette[i%palette.length]+';--time:'+(2.5+i%4*.35)+'s;--delay:'+(i%7*.15)+'s;--drift:'+((i%2?1:-1)*(25+i%6*12))+'px');layer.append(e)}};
+ window.addEventListener('DOMContentLoaded',()=>{if(!state.initialized){state.leaves+=countLearned();state.initialized=true;persist()}render()});
+ render();
+})();
+
 </script>
 <script>
 (()=>{const version=document.querySelector('meta[name="studio-version"]').content;let busy=false,last=0;const current=new URL(location.href);if(current.searchParams.has('_studio_check')){current.searchParams.delete('_studio_check');history.replaceState(null,'',current.href)}
