@@ -6,7 +6,7 @@
     <title>English Studio</title>
     <meta name="apple-mobile-web-app-title" content="English Studio">
     <meta name="application-name" content="English Studio">
-    <meta name="studio-version" content="2026-12-18-speaking-v5">
+    <meta name="studio-version" content="2026-12-18-friends-v6">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta name="description" content="English Studio: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
@@ -351,7 +351,27 @@ body.studio-keyboard #studio-content .practice-context{margin-bottom:7px;font-si
 body.studio-keyboard #studio-content .practice-tools{margin-top:5px}
 body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 9px}
 .arena-question .arena-kind{letter-spacing:.03em}
-</style><style>.natural-tree{display:flex;justify-content:center;align-items:flex-end;overflow:visible}.natural-tree>img{display:block;max-width:100%;max-height:100%;object-fit:contain;transform:scale(var(--tree-scale,1));transform-origin:50% 95%;filter:drop-shadow(0 2px 2px #49392825)}.natural-tree.spring>img{animation:tree-bloom .8s ease both}@keyframes tree-bloom{from{opacity:.4;transform:scale(.82)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.natural-tree.spring>img{animation:none}}.grove-card .grove-tree{width:118px;height:118px}@media(max-width:700px){.grove-card .grove-tree{width:98px;height:98px}}</style></head>
+</style><style>.natural-tree{display:flex;justify-content:center;align-items:flex-end;overflow:visible}.natural-tree>img{display:block;max-width:100%;max-height:100%;object-fit:contain;transform:scale(var(--tree-scale,1));transform-origin:50% 95%;filter:drop-shadow(0 2px 2px #49392825)}.natural-tree.spring>img{animation:tree-bloom .8s ease both}@keyframes tree-bloom{from{opacity:.4;transform:scale(.82)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.natural-tree.spring>img{animation:none}}.grove-card .grove-tree{width:118px;height:118px}@media(max-width:700px){.grove-card .grove-tree{width:98px;height:98px}}</style><style>#btn-open-lb{position:relative}
+.friend-dot{width:8px;height:8px;background:rgb(var(--terracotta));border-radius:50%;position:absolute;right:3px;top:5px}
+#lb-modal .friend-modal-card{width:min(100%,480px);max-height:min(88dvh,760px);overflow:hidden;display:flex;flex-direction:column}
+#lb-list{min-height:0;overscroll-behavior:contain}
+.friend-muted{color:rgb(var(--taupe));font-size:12px;line-height:1.5;margin:8px 0}
+.friend-code-box{padding:12px;background:rgb(var(--parchment));border:1px solid rgb(var(--sand));border-radius:15px;margin-bottom:12px}
+.friend-code-box strong{font-size:15px;letter-spacing:.07em;overflow-wrap:anywhere;color:rgb(var(--espresso));user-select:all}
+.friend-code-box .friend-btn{margin-top:8px}
+.friend-add-row{display:flex;gap:7px;margin:12px 0 5px}
+.friend-add-row input{min-width:0;flex:1;border:1px solid rgb(var(--sand));background:rgb(var(--parchment));border-radius:11px;font-size:16px;padding:10px;color:rgb(var(--espresso));text-transform:uppercase}
+.friend-btn{min-height:40px;border:1px solid rgb(var(--sand));border-radius:10px;padding:7px 10px;background:rgb(var(--parchment));color:rgb(var(--espresso));font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.friend-btn.friend-primary{background:#365341;color:#fff8e9;border-color:#365341}
+.friend-btn:disabled{opacity:.45;cursor:default}
+.friend-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid rgb(var(--sand));padding:9px 0}
+.friend-avatar{font-size:20px}.friend-row strong{min-width:0;flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.friend-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.friend-actions small{font-size:11px;color:rgb(var(--taupe))}
+.friend-section h3{font:600 17px Lora,Georgia,serif;color:rgb(var(--espresso));margin:16px 0 6px}
+#friend-msg{font-size:12px;color:rgb(var(--taupe));min-height:20px;line-height:1.4}
+#d-friends{margin-top:9px}
+@media(max-width:420px){#lb-modal{padding:8px}#lb-modal .friend-modal-card{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.friend-actions .friend-btn{padding:7px 8px}.friend-code-box strong{font-size:14px}}
+</style></head>
 <body class="studio-active font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
     <!-- Dekoratif Bohem Botanik Çizimler (Arka Plan Köşeleri) -->
@@ -381,7 +401,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
           <button id="nav-home" type="button" class="nav-item active">Atölye</button>
           <button id="btn-open-dict" type="button" class="nav-item">Sözlük</button>
           <button id="btn-open-duel" type="button" class="nav-item">Düello</button>
-          <button id="btn-open-lb" type="button" class="nav-item">Sıralama</button>
+          <button id="btn-open-lb" type="button" class="nav-item">Arkadaşlar<span id="friend-dot" class="friend-dot" hidden aria-label="Yeni davet veya istek"></span></button>
         </div>
         <div class="nav-actions">
           <button id="theme-toggle" type="button" class="nav-icon" aria-label="Koyu / açık tema">🌙</button>
@@ -394,14 +414,14 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
     <!-- Ana Uygulama Alanı -->
     <main id="legacy-game" class="hidden w-full max-w-xl mx-auto px-4 my-auto py-4">
         <section id="stats-card" class="boho-card rounded-3xl p-4 mb-4 flex items-center gap-4">
-            <div class="relative w-[76px] h-[76px] shrink-0">
+            <div class="hidden relative w-[76px] h-[76px] shrink-0">
                 <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90"><circle cx="18" cy="18" r="15.5" fill="none" stroke-width="3.2" style="stroke:rgb(var(--sand))"/><circle id="ring" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="97.39" stroke-dashoffset="97.39" style="stroke:rgb(var(--sage));transition:stroke-dashoffset .6s ease"/></svg>
                 <div class="absolute inset-0 flex items-center justify-center"><span id="ring-pct" class="font-serif font-bold text-base text-espresso">0%</span></div>
             </div>
             <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5"><span id="p-avatar" class="text-lg">🦊</span><span id="p-name" class="font-serif font-bold text-espresso truncate">Misafir</span><button id="edit-profile" type="button" class="text-[11px] text-taupe underline underline-offset-2 hover:text-terracotta ml-1">değiştir</button></div>
-                <div class="text-xs text-sage font-semibold mt-0.5"><span id="p-rank">Çaylak</span> · <span id="learned-count">0</span> / 897 öğrenildi</div>
-                <div id="p-next" class="text-[11px] text-taupe mt-0.5"></div>
+                <div class="text-xs text-sage font-semibold mt-0.5"><span id="p-rank" hidden></span><span id="learned-count">0</span> öğrenildi</div>
+                <div id="p-next" hidden class="text-[11px] text-taupe mt-0.5"></div>
                 <div class="mt-2 flex items-center gap-2">
                     <div class="flex-1 h-1.5 rounded-full bg-sand/70 overflow-hidden"><div id="daily-bar" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width:0%"></div></div>
                     <span id="p-daily" class="text-[11px] text-taupe whitespace-nowrap"></span>
@@ -421,7 +441,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
 
             <!-- İlerleme -->
             <div class="text-center">
-                <span id="progress-display" class="text-xs font-medium text-taupe bg-sand/40 px-3 py-1 rounded-full">1 / 665</span>
+                <span id="progress-display" class="text-xs font-medium text-taupe bg-sand/40 px-3 py-1 rounded-full">Pratik</span>
             </div>
 
             <!-- 3 Can Göstergesi -->
@@ -544,7 +564,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
           </button>
           <button type="button" data-mode="learn" class="destination learn-destination">
             <span class="destination-icon" aria-hidden="true">✳</span><span class="destination-kicker">KENDİ HIZINDA</span><strong>Öğren</strong><span class="destination-description">Dinle, sesli tekrar et, İngilizce cümle kur.</span>
-            <span class="destination-meta">6 çalışma alanı</span><span class="destination-cta">Pratiğe başla <span aria-hidden="true">→</span></span>
+            <span class="destination-meta">Kendi hızında geliş</span><span class="destination-cta">Pratiğe başla <span aria-hidden="true">→</span></span>
           </button>
         </div>
         <section class="grove-card" aria-label="Öğrenme ağacın"><div id="grove-art"></div><div><h2>Bilgi ağacın</h2><span id="grove-count" class="grove-count">0 yaprak</span><span id="grove-stage" class="grove-stage">Fidan</span><div class="grove-track"><i id="grove-progress"></i></div><p id="grove-next"></p><p>Her doğru cevapla bir yaprak büyür.</p></div></section>
@@ -556,7 +576,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
           <div class="daily-stats"><div><strong id="studio-learned">0</strong><small>Öğrenilen kelime</small></div><div><strong id="studio-streak">0</strong><small>Günlük seri</small></div></div>
         </aside>
         <div class="studio-section-head" id="learn-section"><h2>Öğrenme alanın</h2><span>Yolunu seç, pratiğe başla.</span></div>
-        <div class="study-grid"><button type="button" data-mode="review" class="study-tile"><span class="tile-top"><span class="tile-icon sand" aria-hidden="true">Aa</span><span class="tile-level">A1</span></span><span class="tile-title">Kelime Atölyesi</span><span class="tile-desc">Türkçeden İngilizceye hatırla, sesli söyle.</span><span class="tile-bottom"><span><span id="studio-word-count">897</span> kelime</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="sentences" class="study-tile"><span class="tile-top"><span class="tile-icon clay" aria-hidden="true">✎</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Cümle Kur</span><span class="tile-desc">Türkçesinden İngilizce cümle kur.</span><span class="tile-bottom"><span><span id="tile-sentence-count"></span> ifade</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="grammar" class="study-tile"><span class="tile-top"><span class="tile-icon sage" aria-hidden="true">Aa.</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Günlük Kalıplar</span><span class="tile-desc">Sık kullanılan konuşma kalıplarını hatırla.</span><span class="tile-bottom"><span><span id="tile-pattern-count"></span> kalıp</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="dialogue" class="study-tile"><span class="tile-top"><span class="tile-icon rose" aria-hidden="true">☏</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Konuşma Pratiği</span><span class="tile-desc">Kısa bir soruya İngilizce yanıt ver.</span><span class="tile-bottom"><span><span id="tile-dialogue-count"></span> yanıt</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="listening" class="study-tile"><span class="tile-top"><span class="tile-icon sage" aria-hidden="true">♫</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Dinle ve Tekrarla</span><span class="tile-desc">Kısa ifadeyi dinle, sesli tekrar et ve yaz.</span><span class="tile-bottom"><span><span id="tile-listen-count"></span> dinleme</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="kitchen" class="study-tile"><span class="tile-top"><span class="tile-icon sand" aria-hidden="true">♨</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Mutfak İngilizcesi</span><span class="tile-desc">Profesyonel mutfakta gereken ifadeleri öğren.</span><span class="tile-bottom"><span><span id="tile-kitchen-count"></span> ifade</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button></div>
+        <div class="study-grid"><button type="button" data-mode="review" class="study-tile"><span class="tile-top"><span class="tile-icon sand" aria-hidden="true">Aa</span><span class="tile-level">A1</span></span><span class="tile-title">Kelime Atölyesi</span><span class="tile-desc">Türkçeden İngilizceye hatırla, sesli söyle.</span><span class="tile-bottom"><span>Pratik yap</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="sentences" class="study-tile"><span class="tile-top"><span class="tile-icon clay" aria-hidden="true">✎</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Cümle Kur</span><span class="tile-desc">Türkçesinden İngilizce cümle kur.</span><span class="tile-bottom"><span>Pratik yap</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="grammar" class="study-tile"><span class="tile-top"><span class="tile-icon sage" aria-hidden="true">Aa.</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Günlük Kalıplar</span><span class="tile-desc">Sık kullanılan konuşma kalıplarını hatırla.</span><span class="tile-bottom"><span>Pratik yap</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="dialogue" class="study-tile"><span class="tile-top"><span class="tile-icon rose" aria-hidden="true">☏</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Konuşma Pratiği</span><span class="tile-desc">Kısa bir soruya İngilizce yanıt ver.</span><span class="tile-bottom"><span>Pratik yap</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="listening" class="study-tile"><span class="tile-top"><span class="tile-icon sage" aria-hidden="true">♫</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Dinle ve Tekrarla</span><span class="tile-desc">Kısa ifadeyi dinle, sesli tekrar et ve yaz.</span><span class="tile-bottom"><span>Pratik yap</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="kitchen" class="study-tile"><span class="tile-top"><span class="tile-icon sand" aria-hidden="true">♨</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Mutfak İngilizcesi</span><span class="tile-desc">Profesyonel mutfakta gereken ifadeleri öğren.</span><span class="tile-bottom"><span>Pratik yap</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button></div>
 
       </div>
       <div id="studio-workspace" class="hidden boho-card">
@@ -597,7 +617,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         <div id="d-lobby" class="arena-lobby">
           <div class="lobby-hero"><div aria-hidden="true" class="lobby-emblem">⚔</div><h2>Arkadaşına meydan oku.</h2><p>20 kısa pratik, her biri 20 saniye. İngilizceyi hatırla, söyle ve yaz. Hızlı doğru cevaplarla puan topla.</p></div>
           <div class="lobby-chips"><span>Kelime</span><span>Cümle</span><span>Kalıp</span><span>Konuşma</span><span>Dinleme</span><span>Mutfak</span></div>
-          <button id="d-host" type="button" class="arena-primary">Yeni oda oluştur</button>
+          <button id="d-host" type="button" class="arena-primary">Yeni oda oluştur</button><button id="d-friends" type="button" class="arena-secondary">Arkadaşıma düello daveti gönder</button>
           <div class="lobby-sep">veya arkadaşının odasına katıl</div>
           <div class="arena-join"><input id="d-code-input" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ODA KODU" aria-label="Oda kodu"><button id="d-join" type="button" class="arena-secondary">Katıl</button></div>
           <p id="d-lobby-msg" role="status"></p>
@@ -616,10 +636,10 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
       </div>
     </div>
 
-    <!-- Sıralama / Giriş Modalı -->
+    <!-- Özel arkadaşlık / giriş -->
     <div id="lb-modal" class="hidden fixed inset-0 z-[70] bg-espresso/40 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="boho-card rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden">
-            <div class="p-5 pb-3 flex items-center justify-between"><h2 class="font-serif text-xl font-bold text-espresso">🏆 Sıralama</h2><button id="lb-close" type="button" class="text-taupe hover:text-espresso text-2xl leading-none px-2" aria-label="Kapat">×</button></div>
+        <div class="boho-card rounded-3xl friend-modal-card">
+            <div class="p-5 pb-3 flex items-center justify-between"><h2 class="font-serif text-xl font-bold text-espresso">Arkadaşlar</h2><button id="lb-close" type="button" class="text-taupe hover:text-espresso text-2xl leading-none px-2" aria-label="Kapat">×</button></div>
             <div id="lb-account" class="px-5 pb-3"></div>
             <div id="lb-list" class="px-5 pb-5 overflow-y-auto"></div>
         </div>
@@ -630,8 +650,8 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         <div class="boho-card w-full max-w-2xl max-h-[82vh] rounded-3xl flex flex-col overflow-hidden">
             <div class="p-5 border-b border-sand flex items-center justify-between gap-3 bg-linen">
                 <div>
-                    <h3 class="font-serif text-xl font-bold text-espresso">Tüm Kelimeler</h3>
-                    <p class="text-xs text-taupe">Uygulamada sorulan tüm kelimeler ve kabul edilen tüm anlamları</p>
+                    <h3 class="font-serif text-xl font-bold text-espresso">Sözlük</h3>
+                    <p class="text-xs text-taupe">İngilizce veya Türkçe kelime ara.</p>
                 </div>
                 <button id="btn-close-dict" type="button" class="p-2 rounded-xl hover:bg-parchment text-taupe hover:text-espresso transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1707,7 +1727,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
             // Rastgele yön seç: Bir İngilizce->Türkçe, bir Türkçe->İngilizce karışık
             currentDirection = Math.random() < 0.5 ? "EN_TO_TR" : "TR_TO_EN";
 
-            progressDisplayEl.textContent = `${currentIndex + 1} / ${deck.length}`;
+            progressDisplayEl.textContent = "Pratik";
             quizCardEl.classList.remove("anim-correct", "anim-wrong");
 
             if (currentDirection === "EN_TO_TR") {
@@ -1888,11 +1908,11 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
 
             finalScoreEl.textContent = score;
             finalHighscoreEl.textContent = highScore;
-            document.getElementById("learned-summary").textContent = `Öğrenilen kelime: ${countLearned()} / ${ENGLISH_WORDS.length} · Rütben: ${rankFor(countLearned())}`;
+            document.getElementById("learned-summary").textContent = `Öğrenilen kelimeler: ${countLearned()}`;
 
             if (completedAll) {
                 endTitleEl.textContent = "Tebrikler! Turu Bitirdin!";
-                endSubtitleEl.textContent = `Bu turdaki ${deck.length} kelimenin tamamını başarıyla tamamladın.`;
+                endSubtitleEl.textContent = `Bu turdaki kelimeleri başarıyla tamamladın.`;
             } else {
                 endTitleEl.textContent = "3 Yanlış — Elendin!";
                 endSubtitleEl.textContent = "Her denemede kelimeler tamamen yeni ve karışık bir sırayla gelir.";
@@ -1997,8 +2017,8 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         const PROFILE_KEY = "oxford_a1_boho_profile";
         const DAILY_GOAL = 20;
         const AVATARS = ["🦊", "🐼", "🦉", "🐱", "🐢", "🦋", "🐙", "🦄"];
-        const RANKS = [[0, "Çaylak"], [30, "Kaşif"], [100, "Kelime Avcısı"], [250, "Usta"], [500, "Bilge"], [800, "İngilizce Efsanesi"]];
-        const BADGES = { first10: "İlk 10 kelime öğrenildi", learned100: "100 kelime öğrenildi", combo10: "10 doğru üst üste", daily: "İlk günlük hedef" };
+        
+        const BADGES = { first10: "İlk kelimeler öğrenildi", learned100: "Kelime dağarcığı gelişti", combo10: "Doğru cevap serisi", daily: "İlk günlük hedef" };
         let profile = null;
         let roundStreak = 0;
         let autoNextTimer = null;
@@ -2006,17 +2026,12 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         try { profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null"); } catch (e) { profile = null; }
         function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {} }
         function todayKey(offset = 0) { const d = new Date(); d.setDate(d.getDate() + offset); return d.toLocaleDateString("sv-SE"); }
-        function rankFor(n) { let r = RANKS[0][1]; for (const [min, name] of RANKS) { if (n >= min) r = name; } return r; }
         function currentStreak() { return profile && (profile.lastDay === todayKey() || profile.lastDay === todayKey(-1)) ? profile.streak : 0; }
         function dailyCount() { return profile && profile.dailyDate === todayKey() ? profile.dailyCount : 0; }
         function renderPlayer() {
-            const n = countLearned();
-            const next = RANKS.find(r => r[0] > n);
             const daily = Math.min(dailyCount(), DAILY_GOAL);
             document.getElementById("p-avatar").textContent = profile ? profile.avatar : "🦊";
             document.getElementById("p-name").textContent = profile ? profile.name : "Misafir";
-            document.getElementById("p-rank").textContent = rankFor(n);
-            document.getElementById("p-next").textContent = next ? `${next[1]} rütbesine ${next[0] - n} kelime kaldı` : "En yüksek rütbedesin 🎉";
             document.getElementById("daily-bar").style.width = (daily / DAILY_GOAL * 100) + "%";
             document.getElementById("p-daily").textContent = `Bugün ${daily}/${DAILY_GOAL}`;
             document.getElementById("p-streak").textContent = `🔥 ${currentStreak()}`;
@@ -2051,8 +2066,6 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
             const n = countLearned();
             if (n >= 10) giveBadge("first10");
             if (n >= 100) giveBadge("learned100");
-            const rank = rankFor(n);
-            if (profile.rank !== rank) { if (profile.rank) toast("🎉 Yeni rütbe: " + rank); profile.rank = rank; }
             saveProfile();
             renderPlayer();
         }
@@ -2218,7 +2231,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
             try {
                 const r = await sb(kind === "signup" ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password", { method: "POST", body: { email: emailFor(name), password: pw } });
                 if (!r || !r.access_token) throw new Error("CONFIRM");
-                saveSession(r);
+                saveSession(r);friendSnapshot=null;friendPanelEpoch++;setFriendBadge(null);
                 if (kind === "signup") {
                     if (!profile) profile = { badges: [], streak: 0, lastDay: "", dailyDate: "", dailyCount: 0, rank: "" };
                     profile.name = name; profile.avatar = profile.avatar || AVATARS[0];
@@ -2231,15 +2244,77 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
                 if (pendingArenaLogin && session && profile) { pendingArenaLogin=false; document.getElementById('lb-modal').classList.add('hidden'); duelOpen(); } else renderLb();
             } catch (e) { msg.textContent = authError(e.message); }
         }
+        // Private friends: only the authenticated participants can access the server RPCs.
+        let friendPanelBusy=false,friendActionBusy=false,friendSnapshot=null,friendPanelEpoch=0;
+        const fr=id=>document.getElementById(id);
+        const friendsVisible=()=>!fr('lb-modal').classList.contains('hidden')&&!!fr('friend-people');
+        async function friendRpc(name,args={}){
+            if(!session)throw new Error('Önce giriş yap.');
+            const token=await getToken();if(!token)throw new Error('Önce giriş yap.');
+            return sb('/rest/v1/rpc/'+name,{method:'POST',token,body:args});
+        }
+        const friendError=e=>/schema cache|PGRST202|could not find.*function|function.*does not exist/i.test(e?.message||'')?'Arkadaşlık altyapısı henüz etkin değil. Şimdilik oda koduyla düello yapabilirsin.':authError(e?.message||'Bağlantı kurulamadı.');
+        function friendNotice(msg){const n=fr('friend-msg');if(n)n.textContent=msg;}
+        function setFriendBadge(snapshot){const b=fr('friend-dot');if(b)b.hidden=!(snapshot?.invites?.length||snapshot?.friends?.some(f=>f.status==='pending'&&f.incoming));}
+        function friendRow(f,actions){return '<div class="friend-row"><span class="friend-avatar">'+esc(f.avatar||'🙂')+'</span><strong>'+esc(f.name||'Arkadaş')+'</strong><div class="friend-actions">'+actions+'</div></div>';}
+        const friendButton=(label,action,id,primary=false)=>'<button type="button" class="friend-btn '+(primary?'friend-primary':'')+'" data-friend-action="'+action+'" data-id="'+esc(id||'')+'">'+label+'</button>';
+        function paintFriends(s){
+            if(!friendsVisible())return;
+            fr('friend-code').textContent=s.code||'—';
+            const incoming=s.friends.filter(f=>f.status==='pending'&&f.incoming),outgoing=s.friends.filter(f=>f.status==='pending'&&!f.incoming),accepted=s.friends.filter(f=>f.status==='accepted');
+            fr('friend-invites').innerHTML=s.invites.length?'<h3>Düello davetleri</h3>'+s.invites.map(f=>friendRow(f,friendButton('Katıl','join',f.id,true)+friendButton('Reddet','declineDuel',f.id))).join(''):'';
+            fr('friend-requests').innerHTML=incoming.length||outgoing.length?'<h3>Arkadaşlık istekleri</h3>'+incoming.map(f=>friendRow(f,friendButton('Kabul et','accept',f.id,true)+friendButton('Reddet','decline',f.id))).join('')+outgoing.map(f=>friendRow(f,'<small>Bekliyor</small>'+friendButton('İptal','remove',f.id))).join(''):'';
+            fr('friend-people').innerHTML='<h3>Arkadaşların</h3>'+(accepted.length?accepted.map(f=>friendRow(f,friendButton('Düello','challenge',f.id,true)+friendButton('Kaldır','remove',f.id))).join(''):'<p class="friend-muted">Kodunu paylaş veya arkadaşının kodunu gir.</p>');
+            fr('friend-add').disabled=false;fr('friend-copy').disabled=!s.code;
+        }
+        async function refreshFriends(quiet=false){
+            if(!session||friendActionBusy||document.hidden||document.body.classList.contains('duel-open'))return;if(friendPanelBusy){if(!quiet)setTimeout(()=>refreshFriends(false),350);return;}
+            friendPanelBusy=true;const uid=session.user_id,epoch=friendPanelEpoch;
+            try{
+                const s=await friendRpc('studio_friend_panel');
+                if(!session||session.user_id!==uid||epoch!==friendPanelEpoch)return;
+                if(!s||!Array.isArray(s.friends)||!Array.isArray(s.invites))throw new Error('Arkadaş listesi alınamadı.');
+                friendSnapshot=s;setFriendBadge(s);if(friendsVisible()){paintFriends(s);if(!quiet||fr('friend-msg')?.textContent==='Yükleniyor...')friendNotice('');}
+            }catch(e){if(friendsVisible()&&session?.user_id===uid){friendNotice(friendError(e));fr('friend-add').disabled=true;fr('friend-copy').disabled=true;}}
+            finally{friendPanelBusy=false;}
+        }
+        function openFriends(){if(document.activeElement)document.activeElement.blur();fr('lb-modal').classList.remove('hidden');renderLb();}
+        async function doFriendAction(action,id){
+            if(friendActionBusy||!session)return;
+            if(action==='copy'){const code=friendSnapshot?.code;if(!code)return;try{await navigator.clipboard.writeText(code);friendNotice('Arkadaş kodun kopyalandı.');}catch{friendNotice('Kodu seçip paylaşabilirsin.');}return;}
+            if(action==='challenge'){if(!friendSnapshot?.friends.some(f=>f.id===id&&f.status==='accepted'))return;fr('lb-modal').classList.add('hidden');duelOpen();duelHost(id);return;}
+            if(action==='remove'&&friendSnapshot?.friends.some(f=>f.id===id&&f.status==='accepted')&&!confirm('Bu kişiyi arkadaşlarından kaldırmak istiyor musun?'))return;
+            friendActionBusy=true;const uid=session.user_id;let joinRoom=null;
+            try{
+                if(action==='add'){
+                    const code=fr('friend-input').value.replace(/[^a-f0-9]/gi,'').toUpperCase();
+                    if(!/^[A-F0-9]{16}$/.test(code)){friendNotice('Arkadaşının 16 karakterli kodunu gir.');return;}
+                    await friendRpc('studio_friend_request',{p_code:code});fr('friend-input').value='';friendNotice('Arkadaşlık isteği gönderildi.');
+                }else if(action==='accept'||action==='decline'){await friendRpc('studio_friend_reply',{p_id:id,p_accept:action==='accept'});friendNotice(action==='accept'?'Arkadaşın eklendi.':'İstek reddedildi.');}
+                else if(action==='remove'){await friendRpc('studio_friend_remove',{p_id:id});friendNotice('Kaldırıldı.');}
+                else if(action==='join'||action==='declineDuel'){const code=await friendRpc('studio_duel_reply',{p_id:id,p_accept:action==='join'});if(action==='join'&&typeof code==='string'&&/^[A-Z]{4}$/.test(code))joinRoom=code;else friendNotice('Davet kapatıldı.');}
+            }catch(e){friendNotice(friendError(e));}
+            finally{friendActionBusy=false;if(session?.user_id===uid){if(joinRoom){fr('lb-modal').classList.add('hidden');duelOpen();duelJoin(joinRoom);}else refreshFriends(true);}}
+        }
+        async function sendFriendDuel(target){
+            const room=target.code;
+            try{
+                const id=await friendRpc('studio_duel_invite',{p_friendship:target.friendTarget,p_room:room});
+                if(duel!==target||target.finished||target.peer){if(id)friendRpc('studio_duel_cancel',{p_id:id}).catch(()=>{});return;}
+                target.friendInvite=id;fr('d-wait-msg').textContent='Arkadaşına özel davet gönderildi. Katılmasını bekliyoruz.';
+            }catch(e){if(duel===target)fr('d-wait-msg').textContent='Davet gönderilemedi. Oda kodunu paylaşabilirsin.';}
+        }
+        function cancelFriendDuel(target){if(target?.friendInvite)friendRpc('studio_duel_cancel',{p_id:target.friendInvite}).catch(()=>{});}
         async function renderLb() {
+            friendPanelEpoch++;
             const acc = document.getElementById("lb-account"), list = document.getElementById("lb-list");
             if (!ONLINE) { acc.innerHTML = ""; list.innerHTML = `<p class="text-sm text-taupe py-4">Online özellikler henüz bağlanmadı.</p>`; return; }
             const inp = "w-full px-4 py-2.5 mb-2 bg-parchment/70 border-2 border-sand rounded-xl text-espresso focus:outline-none focus:border-terracotta";
             if (session && profile) {
                 acc.innerHTML = `<div class="flex items-center justify-between text-sm text-taupe"><span>Giriş yapıldı: <strong class="text-espresso">${esc(profile.avatar)} ${esc(profile.name)}</strong></span><button id="auth-logout" type="button" class="underline underline-offset-2 hover:text-rust">Çıkış</button></div>`;
-                document.getElementById("auth-logout").addEventListener("click", () => { session = null; try { localStorage.removeItem(SESSION_KEY); } catch (e) {} renderLb(); });
+                document.getElementById("auth-logout").addEventListener("click", () => { session = null; friendSnapshot=null;friendPanelEpoch++;setFriendBadge(null);try { localStorage.removeItem(SESSION_KEY); } catch (e) {} renderLb(); });
             } else {
-                acc.innerHTML = `<p class="text-sm text-taupe mb-2">Sıralamada yer almak ve ilerlemeni her cihazda görmek için giriş yap ya da kayıt ol.</p>`
+                acc.innerHTML = `<p class="text-sm text-taupe mb-2">Arkadaş eklemek, özel düello davetleri göndermek ve ilerlemeni korumak için giriş yap.</p>`
                     + `<input id="auth-name" maxlength="16" autocomplete="username" placeholder="Kullanıcı adı" class="${inp}">`
                     + `<input id="auth-pass" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)" class="${inp}">`
                     + `<div class="flex gap-2"><button id="auth-login" type="button" class="flex-1 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-linen font-semibold text-sm">Giriş yap</button><button id="auth-signup" type="button" class="flex-1 py-2.5 rounded-xl border-2 border-sand text-espresso font-semibold text-sm hover:border-terracotta/50">Kayıt ol</button></div>`
@@ -2251,24 +2326,23 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
                     if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); doAuth("login"); }
                 }));
             }
-            list.innerHTML = `<p class="text-sm text-taupe py-4">Yükleniyor...</p>`;
-            try {
-                const rows = await sb("/rest/v1/profiles?select=name,avatar,learned_count,best_score&order=learned_count.desc,best_score.desc&limit=30");
-                list.innerHTML = rows.length ? rows.map((r, i) => {
-                    const me = profile && r.name === profile.name;
-                    return `<div class="flex items-center gap-3 py-2 px-2 rounded-xl ${me ? "bg-sageLight" : ""}"><span class="w-6 text-center font-bold text-taupe">${["🥇", "🥈", "🥉"][i] || (i + 1)}</span><span class="text-xl">${esc(r.avatar || "🙂")}</span><span class="flex-1 min-w-0 truncate font-semibold text-espresso">${esc(r.name)}</span><span class="text-xs text-taupe text-right"><strong class="text-sage">${r.learned_count}</strong> öğrenildi · rekor ${r.best_score}</span></div>`;
-                }).join("") : `<p class="text-sm text-taupe py-4">Henüz kimse yok. İlk sen ol!</p>`;
-            } catch (e) { list.innerHTML = `<p class="text-sm text-rust py-4">Sıralama yüklenemedi: ${esc(authError(e.message))}</p>`; }
+            if(!session||!profile){list.innerHTML='<p class="friend-muted">Arkadaş listeni ve davetlerini yalnızca sen görebilirsin.</p>';return;}
+            list.innerHTML='<div class="friend-code-box"><p class="friend-muted">Kişisel arkadaş kodun</p><strong id="friend-code">—</strong><br><button type="button" id="friend-copy" class="friend-btn" data-friend-action="copy" disabled>Kodu kopyala</button><p class="friend-muted">Yalnızca eklemek istediğin kişilerle paylaş.</p></div><form id="friend-form" class="friend-add-row"><input id="friend-input" aria-label="Arkadaş kodu" maxlength="19" autocomplete="off" autocapitalize="characters" placeholder="Arkadaş kodu"><button id="friend-add" class="friend-btn friend-primary" type="submit" disabled>Ekle</button></form><p id="friend-msg" role="status">Yükleniyor...</p><div id="friend-invites" class="friend-section"></div><div id="friend-requests" class="friend-section"></div><div id="friend-people" class="friend-section"></div>';
+            fr('friend-form').addEventListener('submit',e=>{e.preventDefault();doFriendAction('add');});
+            if(friendSnapshot)paintFriends(friendSnapshot);
+            refreshFriends();
         }
         function initOnline() {
             const modal = document.getElementById("lb-modal");
-            document.getElementById("btn-open-lb").addEventListener("click", () => { modal.classList.remove("hidden"); renderLb(); });
+            document.getElementById("btn-open-lb").addEventListener("click", openFriends);
+            document.getElementById("lb-list").addEventListener("click",e=>{const b=e.target.closest("[data-friend-action]");if(b)doFriendAction(b.dataset.friendAction,b.dataset.id);});
+            setInterval(()=>refreshFriends(true),12000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFriends(true)});
             document.getElementById("lb-close").addEventListener("click", () => { pendingArenaLogin=false; modal.classList.add("hidden"); });
             modal.addEventListener("click", (e) => { if (e.target === modal) { pendingArenaLogin=false; modal.classList.add("hidden"); } });
             const wl = document.getElementById("welcome-login");
             if (ONLINE) wl.classList.remove("hidden");
             wl.addEventListener("click", () => { modal.classList.remove("hidden"); renderLb(); });
-            if (ONLINE && session) pullAndMerge().then(pushAll).then(renderPlayer).catch(e => console.warn("Senkron hatası:", e.message));
+            if (ONLINE && session) pullAndMerge().then(pushAll).then(renderPlayer).then(()=>refreshFriends(true)).catch(e => console.warn("Senkron hatası:", e.message));
         }
 
         // Klavye ve görünür alan (telefonda yerleşim sabit kalsın)
@@ -2342,7 +2416,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
             rtSend('phx_join',payload);RT.hb=setInterval(()=>rtSend('heartbeat',{},'phoenix'),20000);
           };
           ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch{return}if(!duel||RT.ws!==ws)return;
-            if(m.event==='phx_reply'&&m.topic===RT.topic){if(m.payload?.status==='error')return duelFail('Bağlantı kurulamadı. Tekrar giriş yap.');if(m.payload?.status==='ok'&&!duel.joined){duel.joined=true;clearTimeout(duel.connectTimer);if(duel.role==='guest')rtBroadcast('join',{name:profile.name,avatar:profile.avatar});else $d('d-wait-msg').textContent='Oda hazır. Arkadaşın katılabilir.';}}
+            if(m.event==='phx_reply'&&m.topic===RT.topic){if(m.payload?.status==='error')return duelFail('Bağlantı kurulamadı. Tekrar giriş yap.');if(m.payload?.status==='ok'&&!duel.joined){duel.joined=true;clearTimeout(duel.connectTimer);if(duel.role==='guest')rtBroadcast('join',{name:profile.name,avatar:profile.avatar});else { $d('d-wait-msg').textContent='Oda hazır. Arkadaşın katılabilir.';if(duel.friendTarget)sendFriendDuel(duel); }}}
             if(m.event==='broadcast'&&m.payload)onRt(m.payload.event,m.payload.payload||{});
           };
           ws.onerror=()=>{if(duel&&RT.ws===ws&&!duel.finished)duelFail('Bağlantı kurulamadı. İnternetini kontrol et.');};
@@ -2355,7 +2429,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         function stopArenaAudio(){if('speechSynthesis'in window)speechSynthesis.cancel();}
         function duelClose(){
           if(duel&&duel.peer)rtBroadcast('final',{reason:'left',match:duel.match});
-          duelStopTimers();rtClose();stopArenaAudio();duel=null;
+          cancelFriendDuel(duel);duelStopTimers();rtClose();stopArenaAudio();duel=null;
           duelInput.blur();$d('d-copy').textContent='Kodu kopyala';$d('duel-modal').classList.add('hidden');document.body.classList.remove('duel-open');document.documentElement.classList.remove('arena-screen');window.scrollTo(0,arenaScroll);window.groveSeason?.('');
         }
         function duelOpen(){
@@ -2366,10 +2440,10 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         const freshPlayer=()=>({points:0,ok:0,combo:0,best:0,ms:0,rounds:0});
         function duelNew(role,code){duelStopTimers();rtClose();duel={role,code,client:randomId(),peer:null,me:freshPlayer(),opp:{...freshPlayer(),name:'',avatar:''},deck:[],i:-1,oppAns:{},oppDone:-1,locked:true,joined:false,started:false,finished:false,match:null};$d('d-code').textContent=code;}
         function duelFail(msg){
-          if(!duel)return;duelStopTimers();rtClose();stopArenaAudio();duelInput.blur();duel=null;duelShow('d-lobby');$d('d-lobby-msg').textContent=msg;
+          if(!duel)return;cancelFriendDuel(duel);duelStopTimers();rtClose();stopArenaAudio();duelInput.blur();duel=null;duelShow('d-lobby');$d('d-lobby-msg').textContent=msg;
         }
-        function duelHost(){const L='ABCDEFGHJKLMNPRSTUVYZ';const code=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>L[x%L.length]).join('');duelNew('host',code);duelShow('d-wait');primeArenaKeyboard();$d('d-wait-msg').textContent='Oda hazırlanıyor...';rtConnect(code);}
-        function duelJoin(){const code=$d('d-code-input').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(code)){$d('d-lobby-msg').textContent='4 harfli oda kodunu yaz.';return}duelNew('guest',code);duelShow('d-wait');primeArenaKeyboard();$d('d-wait-msg').textContent='Odaya bağlanıyor...';rtConnect(code);duel.joinTimer=setTimeout(()=>{if(duel&&!duel.peer)duelFail('Oda bulunamadı. İkinizin de güncel sürümde olduğunu kontrol et.');},15000);}
+        function duelHost(friendId){const L='ABCDEFGHJKLMNPRSTUVYZ';const code=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>L[x%L.length]).join('');duelNew('host',code);if(typeof friendId==='string')duel.friendTarget=friendId;duelShow('d-wait');primeArenaKeyboard();$d('d-wait-msg').textContent='Oda hazırlanıyor...';rtConnect(code);}
+        function duelJoin(invitedCode){const code=(typeof invitedCode==='string'?invitedCode:$d('d-code-input').value).trim().toUpperCase();if(!/^[A-Z]{4}$/.test(code)){$d('d-lobby-msg').textContent='4 harfli oda kodunu yaz.';return}duelNew('guest',code);duelShow('d-wait');primeArenaKeyboard();$d('d-wait-msg').textContent='Odaya bağlanıyor...';rtConnect(code);duel.joinTimer=setTimeout(()=>{if(duel&&!duel.peer)duelFail('Oda bulunamadı. İkinizin de güncel sürümde olduğunu kontrol et.');},15000);}
         function renderArenaScore(){if(!duel)return;for(const who of ['me','opp']){const p=duel[who];$d('d-'+who+'-score').textContent=p.points;$d('d-'+who+'-combo').textContent=p.ok+' doğru'+(p.combo>=2?' · 🔥 '+p.combo:'');$d('d-'+who+'-hp').style.width=(p.ok/DUEL_Q*100)+'%';}}
         function applyArenaAnswer(p,q,a){
           const ok=!a.timeout&&arenaJudge(q,a.raw);const ms=Math.min(DUEL_SEC*1000,Math.max(0,Number(a.ms)||0));p.rounds++;p.ms+=ms;
@@ -2383,7 +2457,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         function duelBegin(){if(!duel||duel.role!=='host')return;const deck=window.makeArenaDeck();if(!validDeck(deck))return duelFail('Soru havuzu yüklenemedi. Sayfayı yenile.');const match=randomId();resetMatch(match,deck);rtBroadcast('start',{match,deck});duel.advance=setTimeout(()=>duelNext(0),1800);}
         function onRt(ev,d){
           if(!duel||typeof d.from!=='string'||d.from===duel.client||(d.to&&d.to!==duel.client))return;
-          if(ev==='join'&&duel.role==='host'&&!duel.peer){duel.peer=d.from;duel.opp.name=String(d.name||'Rakip').slice(0,16);duel.opp.avatar=String(d.avatar||'🙂').slice(0,12);rtBroadcast('hello',{name:profile.name,avatar:profile.avatar});duelBegin();return;}
+          if(ev==='join'&&duel.role==='host'&&!duel.peer){cancelFriendDuel(duel);duel.peer=d.from;duel.opp.name=String(d.name||'Rakip').slice(0,16);duel.opp.avatar=String(d.avatar||'🙂').slice(0,12);rtBroadcast('hello',{name:profile.name,avatar:profile.avatar});duelBegin();return;}
           if(ev==='hello'&&duel.role==='guest'&&!duel.peer){duel.peer=d.from;clearTimeout(duel.joinTimer);duel.opp.name=String(d.name||'Rakip').slice(0,16);duel.opp.avatar=String(d.avatar||'🙂').slice(0,12);$d('d-wait-msg').textContent='Rakip hazır!';duel.guard=setTimeout(()=>{if(duel&&!duel.started)duelFail('Oyun başlamadı. Tekrar katıl.');},12000);return;}
           if(d.from!==duel.peer)return;
           if(ev==='start'&&duel.role==='guest'&&(!duel.started||duel.finished)&&validDeck(d.deck)&&typeof d.match==='string'){resetMatch(d.match,d.deck);duel.guard=setTimeout(()=>{if(duel&&duel.i<0)duelFail('Rakipten soru gelmedi.');},10000);return}
@@ -2430,7 +2504,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         function initDuel(){
           $d('btn-open-duel').addEventListener('click',duelOpen);
           $d('d-close').onclick=()=>{if(duel?.started&&!duel.finished&&!confirm('Düellodan ayrılmak istiyor musun?'))return;duelClose();};
-          $d('d-host').onclick=duelHost;$d('d-join').onclick=duelJoin;
+          $d('d-host').onclick=()=>duelHost();$d('d-join').onclick=()=>duelJoin();$d('d-friends').onclick=()=>{duelClose();openFriends()};
           $d('d-keyboard-ready').hidden=!iosKeyboard();$d('d-keyboard-ready').onclick=primeArenaKeyboard;
           $d('d-copy').onclick=async()=>{if(iosKeyboard())primeArenaKeyboard();try{await navigator.clipboard.writeText($d('d-code').textContent);$d('d-copy').textContent='Kopyalandı ✓';}catch{$d('d-wait-msg').textContent='Kodu elle paylaşabilirsin: '+$d('d-code').textContent;}};
           $d('d-result').addEventListener('click',e=>{if(e.target.id==='d-new'){duelClose();duelOpen()}else if(e.target.id==='d-rematch'&&duel?.finished&&!duel.readyMe){duel.readyMe=true;primeArenaKeyboard();rtBroadcast('rematch',{match:duel.match});updateRematch();if(duel.role==='host'&&duel.readyOpp)duelBegin();}});
@@ -2758,8 +2832,8 @@ Yüzeyi dezenfekte et.|Sanitize the surface.|Sanitise the surface.
  };
  const btn=(label,fn,cls='studio-primary')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b};
  const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
- let mode='',idx=0,items=[],score=0,answered=false,rec=null,current=null,ui=null,changed=false,failed=false;
- const stopVoice=()=>{if(rec){try{rec.abort()}catch{}rec=null}if('speechSynthesis' in window)speechSynthesis.cancel()};
+ let mode='',idx=0,items=[],score=0,answered=false,current=null,ui=null,changed=false,failed=false;
+ const stopVoice=()=>{if('speechSynthesis' in window)speechSynthesis.cancel()};
  function speak(text){if(!('speechSynthesis'in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);return true}catch{return false}}
  const home=()=>{stopVoice();if(document.activeElement?.classList.contains('studio-input'))document.activeElement.blur();$('studio-home').classList.remove('hidden');$('studio-workspace').classList.add('hidden');updateDaily();window.scrollTo(0,0)};
  const workspace=(title,kicker='A1–A2')=>{$('studio-home').classList.add('hidden');$('studio-workspace').classList.remove('hidden');$('studio-title').textContent=title;$('studio-kicker').textContent=kicker;window.scrollTo(0,0)};
@@ -2780,10 +2854,9 @@ Yüzeyi dezenfekte et.|Sanitize the surface.|Sanitise the surface.
    const tools=el('div','practice-tools');
    const hint=btn('Örneği göster',()=>showModel(false),'practice-tool');
    const skip=btn('Atla',()=>{if(!answered)rememberPractice(current,true);idx++;renderPractice()},'practice-tool');const audio=btn('▶ Örneği dinle',()=>{if(!speak(model(current)))feedbackText('Ses oynatılamadı. Cümleyi sesli okumayı dene.');},'practice-tool');
-   const mic=btn('Mikrofonla söyle',()=>listenMic(),'practice-tool');mic.hidden=!(window.SpeechRecognition||window.webkitSpeechRecognition);
    const check=el('button','studio-primary','Kontrol et');check.type='submit';
-   tools.append(hint,audio,mic,skip);form.append(input,feedback,check,tools);c.append(progress,cue,context,cueAudio,form);
-   ui={progress,cue,context,cueAudio,form,input,feedback,hint,audio,mic,check};
+   tools.append(hint,audio,skip);form.append(input,feedback,check,tools);c.append(progress,cue,context,cueAudio,form);
+   ui={progress,cue,context,cueAudio,form,input,feedback,hint,audio,check};
    form.addEventListener('submit',e=>{e.preventDefault();if(answered){idx++;renderPractice();return}if(!input.value.trim()){input.focus({preventScroll:true});return}const ok=arenaJudge(current,input.value);if(!ok){failed=true;feedbackText('Bir daha dene. Örnek: '+model(current));ui.audio.hidden=false;ui.check.textContent='Tekrar dene';return}answered=true;score++;mark();rememberPractice(current,failed);if(current.kind==='word'&&!failed&&typeof recordResult==='function')recordResult(current.word,true);if(typeof onCorrect==='function')onCorrect();window.groveEarn?.();feedbackText('Güzel! Şimdi sesli tekrar et: '+model(current));ui.audio.hidden=false;ui.hint.hidden=true;ui.check.textContent='Sonraki pratik →';});
    input.addEventListener('beforeinput',e=>{if(answered)e.preventDefault()});
    ['pointerdown','mousedown'].forEach(type=>check.addEventListener(type,e=>e.preventDefault()));
@@ -2792,27 +2865,17 @@ Yüzeyi dezenfekte et.|Sanitize the surface.|Sanitise the surface.
  function showModel(earned){if(!current||answered)return;failed=true;feedbackText('Örnek: '+model(current)+' · Sesli söyle, ardından yaz.');ui.audio.hidden=false;ui.input.focus({preventScroll:true})}
  function renderPractice(){
    stopVoice();if(idx>=items.length){finish();return}current=items[idx];answered=false;changed=false;failed=false;
-   ui.progress.textContent=(idx+1)+' / '+items.length+' · '+current.label;ui.cue.textContent=practicePrompt(current);
+   ui.progress.textContent=current.label+' · Pratik';ui.cue.textContent=practicePrompt(current);
    ui.context.textContent=current.kind==='word'?'İngilizcesini hatırla ve sesli söyle.':current.context;
    ui.cueAudio.hidden=!current.audio;ui.cueAudio.textContent=current.dictation?'▶ Cümleyi dinle':'▶ Soruyu dinle';
-   ui.input.value='';ui.feedback.textContent='';ui.feedback.classList.remove('practice-success');ui.audio.hidden=true;ui.hint.hidden=false;ui.check.textContent='Kontrol et';ui.mic.disabled=false;ui.mic.textContent='Mikrofonla söyle';ui.input.focus({preventScroll:true});
- }
- function listenMic(){
-   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition||answered||!current)return;stopVoice();const q=current;
-   try{const recognition=new Recognition();rec=recognition;recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=1;
-     ui.mic.disabled=true;ui.mic.textContent='Dinliyorum…';
-     recognition.onresult=e=>{if(rec!==recognition||q!==current)return;ui.input.value=e.results[0][0].transcript;feedbackText('Duyulan ifadeyi kontrol et ve onayla.');};
-     recognition.onerror=()=>{if(rec===recognition)feedbackText('Mikrofon kullanılamıyor; cevabını yazabilirsin.')};
-     recognition.onend=()=>{if(rec===recognition){rec=null;ui.mic.disabled=false;ui.mic.textContent='Mikrofonla söyle'}};
-     recognition.start();
-   }catch{rec=null;ui.mic.disabled=false;ui.mic.textContent='Mikrofonla söyle';feedbackText('Mikrofon kullanılamıyor; cevabını yazabilirsin.')}
+   ui.input.value='';ui.feedback.textContent='';ui.feedback.classList.remove('practice-success');ui.audio.hidden=true;ui.hint.hidden=false;ui.check.textContent='Kontrol et';ui.input.focus({preventScroll:true});
  }
  function finish(){stopVoice();ui.input.blur();const c=$('studio-content');c.innerHTML='';const tree=el('div','text-center py-2');tree.innerHTML=window.groveArt?.(score)||'';c.append(tree,el('h4','font-serif text-2xl font-bold text-espresso text-center','Biraz daha İngilizce!'),el('p','text-center text-taupe mt-2',score+' ifade çalıştın · '+score+' yeni yaprak'),btn('Yeni pratik',()=>startMode(mode)),btn('Atölyeye dön',home,'studio-option'))}
  function syncDashboard(){
    const name=profile&&profile.name;
    $('nav-name').textContent=name||'Misafir';$('nav-avatar').textContent=(profile&&profile.avatar)||'🦊';
    const greeting=$('studio-greeting');greeting.textContent=name?'Merhaba, '+name+'!':'Merhaba!';
-   $('studio-word-count').textContent=ENGLISH_WORDS.length;$('tile-sentence-count').textContent=allSentences.length;$('tile-pattern-count').textContent=allPhrases.length;$('tile-dialogue-count').textContent=dialogues.length;$('tile-listen-count').textContent=listening.length;$('tile-kitchen-count').textContent=kitchen.length;$('studio-learned').textContent=countLearned();$('studio-streak').textContent=currentStreak();
+   $('studio-learned').textContent=countLearned();$('studio-streak').textContent=currentStreak();
  }
  function openStudio(){
    if(document.activeElement===answerInputEl)answerInputEl.blur();
