@@ -2,6 +2,9 @@
 -- Apply in the existing project's Supabase SQL Editor as database owner.
 -- Idempotent; does not delete profiles, progress or authentication accounts.
 begin;
+create schema if not exists studio_private;
+revoke all on schema studio_private from public,anon,authenticated;
+grant usage on schema studio_private to authenticated;
 create table if not exists public.studio_friend_codes (
  user_id uuid primary key references auth.users(id) on delete cascade,
  code text not null unique default upper(substr(replace(gen_random_uuid()::text,'-',''),1,16)),
@@ -41,13 +44,14 @@ revoke all on public.studio_friend_codes,public.studio_friendships,public.studio
 alter table public.profiles enable row level security;
 revoke select on public.profiles from public,anon;
 grant select on public.profiles to authenticated;
+drop policy if exists "siralamayi herkes gorur" on public.profiles;
 drop policy if exists studio_profile_owner_guard on public.profiles;
 create policy studio_profile_owner_guard on public.profiles as restrictive for select to authenticated using (auth.uid()=id);
 drop policy if exists studio_profile_owner_read on public.profiles;
 create policy studio_profile_owner_read on public.profiles for select to authenticated using(auth.uid()=id);
 
-create or replace function public.studio_friend_panel() returns jsonb
-language plpgsql security definer set search_path=pg_catalog,public as $$
+create or replace function studio_private.studio_friend_panel() returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $$
 declare u uuid:=auth.uid(); c text; friends jsonb; invites jsonb;
 begin
  if u is null then raise exception 'Authentication required'; end if;
@@ -66,8 +70,8 @@ begin
  return jsonb_build_object('code',c,'friends',friends,'invites',invites);
 end $$;
 
-create or replace function public.studio_friend_request(p_code text) returns void
-language plpgsql security definer set search_path=pg_catalog,public as $$
+create or replace function studio_private.studio_friend_request(p_code text) returns void
+language plpgsql security definer set search_path=pg_catalog as $$
 declare u uuid:=auth.uid(); other uuid;
 begin
  if u is null then raise exception 'Authentication required'; end if;
@@ -78,8 +82,8 @@ begin
  insert into public.studio_friendships(requester,recipient) values(u,other) on conflict do nothing;
 end $$;
 
-create or replace function public.studio_friend_reply(p_id uuid,p_accept boolean) returns void
-language plpgsql security definer set search_path=pg_catalog,public as $$
+create or replace function studio_private.studio_friend_reply(p_id uuid,p_accept boolean) returns void
+language plpgsql security definer set search_path=pg_catalog as $$
 declare u uuid:=auth.uid();
 begin
  if u is null then raise exception 'Authentication required'; end if;
@@ -88,8 +92,8 @@ begin
  if not found then raise exception 'İstek artık mevcut değil'; end if;
 end $$;
 
-create or replace function public.studio_friend_remove(p_id uuid) returns void
-language plpgsql security definer set search_path=pg_catalog,public as $$
+create or replace function studio_private.studio_friend_remove(p_id uuid) returns void
+language plpgsql security definer set search_path=pg_catalog as $$
 declare u uuid:=auth.uid();
 begin
  if u is null then raise exception 'Authentication required'; end if;
@@ -97,8 +101,8 @@ begin
  if not found then raise exception 'Arkadaşlık mevcut değil'; end if;
 end $$;
 
-create or replace function public.studio_duel_invite(p_friendship uuid,p_room text) returns uuid
-language plpgsql security definer set search_path=pg_catalog,public as $$
+create or replace function studio_private.studio_duel_invite(p_friendship uuid,p_room text) returns uuid
+language plpgsql security definer set search_path=pg_catalog as $$
 declare u uuid:=auth.uid(); other uuid; invite_id uuid;
 begin
  if u is null then raise exception 'Authentication required'; end if;
@@ -111,8 +115,8 @@ begin
  return invite_id;
 end $$;
 
-create or replace function public.studio_duel_reply(p_id uuid,p_accept boolean) returns text
-language plpgsql security definer set search_path=pg_catalog,public as $$
+create or replace function studio_private.studio_duel_reply(p_id uuid,p_accept boolean) returns text
+language plpgsql security definer set search_path=pg_catalog as $$
 declare u uuid:=auth.uid(); c text;
 begin
  if u is null then raise exception 'Authentication required'; end if;
@@ -124,13 +128,29 @@ begin
  return case when p_accept then c else null end;
 end $$;
 
-create or replace function public.studio_duel_cancel(p_id uuid) returns void
-language plpgsql security definer set search_path=pg_catalog,public as $$
+create or replace function studio_private.studio_duel_cancel(p_id uuid) returns void
+language plpgsql security definer set search_path=pg_catalog as $$
 begin
  if auth.uid() is null then raise exception 'Authentication required'; end if;
  update public.studio_duel_invites set status='cancelled' where id=p_id and sender=auth.uid() and status='pending';
 end $$;
--- Explicitly revoke default PUBLIC EXECUTE on SECURITY DEFINER functions.
+-- Privileged functions live in a non-exposed schema; public RPCs only delegate.
+create or replace function public.studio_friend_panel() returns jsonb
+language sql security invoker set search_path=pg_catalog as $$ select studio_private.studio_friend_panel() $$;
+create or replace function public.studio_friend_request(p_code text) returns void
+language sql security invoker set search_path=pg_catalog as $$ select studio_private.studio_friend_request(p_code) $$;
+create or replace function public.studio_friend_reply(p_id uuid,p_accept boolean) returns void
+language sql security invoker set search_path=pg_catalog as $$ select studio_private.studio_friend_reply(p_id,p_accept) $$;
+create or replace function public.studio_friend_remove(p_id uuid) returns void
+language sql security invoker set search_path=pg_catalog as $$ select studio_private.studio_friend_remove(p_id) $$;
+create or replace function public.studio_duel_invite(p_friendship uuid,p_room text) returns uuid
+language sql security invoker set search_path=pg_catalog as $$ select studio_private.studio_duel_invite(p_friendship,p_room) $$;
+create or replace function public.studio_duel_reply(p_id uuid,p_accept boolean) returns text
+language sql security invoker set search_path=pg_catalog as $$ select studio_private.studio_duel_reply(p_id,p_accept) $$;
+create or replace function public.studio_duel_cancel(p_id uuid) returns void
+language sql security invoker set search_path=pg_catalog as $$ select studio_private.studio_duel_cancel(p_id) $$;
+revoke all on function studio_private.studio_friend_panel(),studio_private.studio_friend_request(text),studio_private.studio_friend_reply(uuid,boolean),studio_private.studio_friend_remove(uuid),studio_private.studio_duel_invite(uuid,text),studio_private.studio_duel_reply(uuid,boolean),studio_private.studio_duel_cancel(uuid) from public,anon,authenticated;
+grant execute on function studio_private.studio_friend_panel(),studio_private.studio_friend_request(text),studio_private.studio_friend_reply(uuid,boolean),studio_private.studio_friend_remove(uuid),studio_private.studio_duel_invite(uuid,text),studio_private.studio_duel_reply(uuid,boolean),studio_private.studio_duel_cancel(uuid) to authenticated;
 revoke all on function public.studio_friend_panel(),public.studio_friend_request(text),public.studio_friend_reply(uuid,boolean),public.studio_friend_remove(uuid),public.studio_duel_invite(uuid,text),public.studio_duel_reply(uuid,boolean),public.studio_duel_cancel(uuid) from public,anon,authenticated;
 grant execute on function public.studio_friend_panel(),public.studio_friend_request(text),public.studio_friend_reply(uuid,boolean),public.studio_friend_remove(uuid),public.studio_duel_invite(uuid,text),public.studio_duel_reply(uuid,boolean),public.studio_duel_cancel(uuid) to authenticated;
 commit;
