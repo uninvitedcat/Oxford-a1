@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Oxford A1 — Bohem Kelime Atölyesi</title>
+    <title>English Studio — Bohem İngilizce Atölyesi</title>
     <meta name="claude:search" content="Oxford A1 kelime listesindeki 897 kelimeyi yazarak test eden bir kelime ezberleme oyunu. Üç can, skor ve rekor tutar, öğrenilen kelimeleri hatırlar, isteğe bağlı hesapla ortak sıralama ve iki kişilik canlı düello sunar, oyuncuya rütbe ve günlük seri verir, açık ve yeşil tonlu koyu tema sunar; İngilizceden Türkçeye ve Türkçeden İngilizceye karışık sorular sorar. Sıcak toprak tonlarında, bohem bir tasarımı vardır."> 
     <style>body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
     <!-- Tailwind CSS -->
@@ -121,8 +121,108 @@
         .hp-track.hp-flash-g{box-shadow:0 0 12px 2px #2fa356}
         .hp-track.hp-flash-r{box-shadow:0 0 12px 2px #e5484d}
     </style>
+<style>
+#learning-studio .studio-option{display:block;width:100%;text-align:left;padding:13px 15px;border:1px solid rgb(var(--sand));border-radius:15px;background:rgb(var(--parchment)/.65);color:rgb(var(--espresso));margin-top:9px;transition:.18s}
+#learning-studio .studio-option:hover{border-color:rgb(var(--terracotta));transform:translateY(-1px)}
+#learning-studio .studio-option:disabled{cursor:default;transform:none;opacity:.8}
+#learning-studio .studio-option.correct{border-color:rgb(var(--sage));background:rgb(var(--sageLight))}
+#learning-studio .studio-option.wrong{border-color:rgb(var(--rust));background:rgb(var(--rustLight))}
+#learning-studio .studio-input{width:100%;padding:14px 16px;border:2px solid rgb(var(--sand));border-radius:15px;background:rgb(var(--parchment)/.7);color:rgb(var(--espresso));text-align:center;font-size:18px;outline:none}
+#learning-studio .studio-input:focus{border-color:rgb(var(--terracotta))}
+#learning-studio .studio-primary{width:100%;padding:13px 16px;border-radius:15px;background:rgb(var(--terracotta));color:white;font-weight:700;margin-top:14px}
+#learning-studio .studio-note{border-radius:15px;padding:13px;background:rgb(var(--sageLight));color:rgb(var(--espresso));font-size:14px;margin-top:14px}
+</style>
+<style>
+/* The studio uses the original palette, with a calmer editorial dashboard. */
+:root { --studio-deep:#324d3d; --studio-accent:#ad6048; --studio-cream:#faf7f1; }
+*{box-sizing:border-box}
+html.dark{--studio-deep:#2c4336;--studio-accent:#e08a6c;--studio-cream:#1e2c24}
+body.studio-active{display:block;min-height:100vh}
+.hidden,[hidden]{display:none!important}
+#studio-header{width:100%;border-bottom:1px solid rgb(var(--sand)/.85);background:rgb(var(--linen)/.80);backdrop-filter:blur(12px)}
+.studio-nav{max-width:1176px;margin:auto;min-height:76px;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.studio-brand{border:0;background:none;color:rgb(var(--espresso));display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;flex:none}
+.brand-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#365341;color:#f8e8d7;font-size:27px;line-height:1}
+.brand-type{display:flex;flex-direction:column;gap:2px}
+.brand-type strong{font-family:Lora,Georgia,serif;font-size:21px;line-height:1.13;letter-spacing:-.8px}
+.brand-type small{font-size:10px;letter-spacing:.02em;color:rgb(var(--taupe))}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav-item,.nav-icon,.profile-button{border:0;background:transparent;color:rgb(var(--taupe));cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+.nav-item{padding:11px 14px;border-radius:12px;white-space:nowrap}
+.nav-item:hover,.nav-item.active{background:rgb(var(--sageLight));color:rgb(var(--sage))}
+.nav-actions{display:flex;align-items:center;gap:10px;min-width:0}
+.nav-icon{border:1px solid rgb(var(--sand));background:rgb(var(--linen));width:42px;height:42px;border-radius:13px;font-size:17px;flex:none}
+.profile-button{display:flex;align-items:center;gap:8px;border:1px solid rgb(var(--sand));padding:7px 12px;border-radius:15px;background:rgb(var(--linen));max-width:145px}
+#nav-avatar{font-size:22px;line-height:1.2}
+#nav-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgb(var(--espresso));max-width:94px}
+#learning-studio{max-width:1176px;width:100%;margin:0 auto;padding:32px 28px 40px;color:rgb(var(--espresso));font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.studio-dashboard{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(240px,1fr);gap:18px;align-items:stretch}
+.studio-hero{min-height:252px;position:relative;isolation:isolate;overflow:hidden;padding:31px 34px;border-radius:26px;background:#354f3e;color:#fff9ed;display:flex;align-items:center;box-shadow:0 12px 36px #243b2c1a}
+.hero-copy{position:relative;z-index:2;max-width:65%}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;color:#e8c69c}
+.hero-copy h1{font-family:Lora,Georgia,serif;font-size:clamp(26px,3.1vw,40px);font-weight:600;line-height:1.18;letter-spacing:-.045em;margin:10px 0 11px;overflow-wrap:anywhere}
+.hero-copy p{font-size:14px;line-height:1.6;color:#e4e9de;margin:0 0 23px;max-width:380px}
+.hero-cta{display:inline-flex;align-items:center;gap:16px;padding:12px 17px;border:0;border-radius:12px;background:#f1d3af;color:#334a3b;font-weight:750;font-size:13px;cursor:pointer}
+.hero-cta:hover{background:#fae0c0}
+.hero-cta span{font-size:18px;line-height:1}
+.hero-art{position:absolute;right:4%;top:50%;width:225px;height:225px;transform:translateY(-50%);z-index:1;pointer-events:none}
+.art-orbit{position:absolute;inset:18px 0 0 0;border:1px solid #b5c9a83b;border-radius:50%;transform:rotate(-25deg)}
+.paper-back,.paper-front{position:absolute;top:35px;left:58px;width:132px;height:165px;border-radius:8px;background:#bd7458;transform:rotate(16deg);box-shadow:0 9px 25px #172a2540}
+.paper-front{top:25px;left:38px;background:#f7e8cb;transform:rotate(-13deg);padding:19px 13px 12px;display:flex;flex-direction:column;color:#3e5644}
+.paper-small{font-size:8px;letter-spacing:.14em;font-weight:800;color:#98614d}
+.paper-front strong{font:600 27px/1.2 Lora,Georgia,serif;margin-top:13px;letter-spacing:-1.5px}
+.paper-front em{font:italic 13px/1.5 Lora,Georgia,serif}
+.paper-line{height:1px;background:#a99b7c70;width:85%;margin-top:14px}
+.paper-line.short{width:58%;margin-top:7px}
+.art-star{position:absolute;right:0;top:10px;color:#e3be87;font-size:37px;transform:rotate(12deg)}
+.art-spark{position:absolute;left:0;bottom:12px;color:#d5c7a3;font-size:24px}
+.daily-panel{border:1px solid rgb(var(--sand));background:rgb(var(--linen));border-radius:26px;padding:23px;display:flex;flex-direction:column;box-shadow:0 10px 30px #45382a08}
+.daily-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:14px;font-weight:700}
+.goal-icon{display:grid;place-items:center;background:rgb(var(--sageLight));color:rgb(var(--sage));width:36px;height:36px;border-radius:50%;font-size:21px}
+.daily-value{font-family:Lora,Georgia,serif;display:flex;gap:5px;align-items:baseline;margin:7px 0 9px}
+.daily-value strong{font-size:43px;line-height:1;font-weight:600;letter-spacing:-3px}
+.daily-value span{font-size:18px;color:rgb(var(--taupe))}
+.daily-progress{height:8px;overflow:hidden;border-radius:20px;background:rgb(var(--sand)/.70)}
+#studio-daily-bar{height:100%;width:0;background:rgb(var(--sage));border-radius:20px;transition:width .35s ease}
+.daily-panel p{margin:9px 0 15px;font-size:12px;color:rgb(var(--taupe))}
+.daily-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgb(var(--sand));padding-top:16px;gap:10px;margin-top:auto}
+.daily-stats div+div{border-left:1px solid rgb(var(--sand));padding-left:13px}
+.daily-stats strong{font:600 23px Lora,Georgia,serif;display:block;color:rgb(var(--sage))}
+.daily-stats small{font-size:11px;color:rgb(var(--taupe));display:block;line-height:1.4}
+.studio-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 14px}
+.studio-section-head h2,.arena-copy h2{font:600 25px/1.2 Lora,Georgia,serif;letter-spacing:-.65px;margin:0}
+.studio-section-head>span{font-size:12px;color:rgb(var(--taupe))}
+.study-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.study-tile{display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:192px;text-align:left;border:1px solid rgb(var(--sand));border-radius:22px;background:rgb(var(--linen));color:rgb(var(--espresso));padding:18px 19px 15px;cursor:pointer;box-shadow:0 4px 16px #49372406;transition:transform .18s,box-shadow .18s,border-color .18s}
+.study-tile:hover{transform:translateY(-3px);border-color:rgb(var(--sage));box-shadow:0 11px 24px #49372412}
+.tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.tile-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;font-family:Georgia,serif;font-weight:600;font-size:23px;line-height:1}
+.tile-icon.sand{background:#f0e6d3;color:#795b36}.tile-icon.clay{background:#f3ded3;color:#a35d42}.tile-icon.sage{background:#dce8dc;color:#426849}.tile-icon.rose{background:#f2e0de;color:#9c5556}
+html.dark .tile-icon.sand{background:#55462f;color:#eacda5}html.dark .tile-icon.clay{background:#604131;color:#f0b497}html.dark .tile-icon.sage{background:#354e3b;color:#bde5c2}html.dark .tile-icon.rose{background:#523a39;color:#f1c4bf}
+.tile-level{font-size:10px;font-weight:700;color:rgb(var(--taupe));padding:5px 9px;border:1px solid rgb(var(--sand));border-radius:20px;white-space:nowrap}
+.tile-title{font:600 19px/1.25 Lora,Georgia,serif;letter-spacing:-.4px}
+.tile-desc{margin-top:6px;font-size:12px;line-height:1.55;color:rgb(var(--taupe));min-height:37px}
+.tile-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;font-size:11px;font-weight:650;color:rgb(var(--sage))}
+.tile-arrow{font-size:20px;line-height:1;color:rgb(var(--taupe))}
+.arena-card{display:flex;align-items:center;gap:17px;margin-top:18px;padding:18px 22px;background:rgb(var(--sageLight));border:1px solid rgb(var(--sage)/.25);border-radius:22px}
+.arena-symbol{width:50px;height:50px;background:rgb(var(--linen));border-radius:15px;display:grid;place-items:center;font-size:25px;color:rgb(var(--sage));flex:none}
+.arena-copy{flex:1}
+.arena-copy h2{font-size:20px}.arena-copy p{font-size:12px;color:rgb(var(--taupe));margin:5px 0 0;line-height:1.5}
+.arena-btn{display:flex;align-items:center;gap:12px;white-space:nowrap;background:#365341;color:#fff9ed;border:0;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}
+#studio-workspace{max-width:720px;margin:0 auto;border-radius:26px;padding:26px 28px}
+.workspace-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.back-btn{background:rgb(var(--parchment));border:1px solid rgb(var(--sand));border-radius:12px;padding:9px 13px;color:rgb(var(--taupe));font-size:13px;cursor:pointer;white-space:nowrap}
+#learning-studio .studio-primary{cursor:pointer;background:#a8553c;color:#fff}
+#learning-studio .studio-option{cursor:pointer}
+#learning-studio button:focus-visible,#studio-header button:focus-visible{outline:3px solid rgb(var(--terracotta));outline-offset:3px}
+@media(max-width:950px){.studio-nav{gap:12px;padding:12px 22px}.nav-item{padding:10px 9px}.brand-type strong{font-size:18px}.hero-art{right:1%;transform:translateY(-50%) scale(.82);transform-origin:right center}.hero-copy{max-width:72%}.studio-hero{padding:26px}.study-tile{padding:16px}}
+@media(max-width:700px){.studio-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 16px 9px}.nav-links{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:4px}.nav-item{flex:1;text-align:center;font-size:12px;padding:9px 5px}.brand-mark{width:36px;height:36px;font-size:24px;border-radius:11px}.brand-type strong{font-size:18px}.brand-type small{font-size:9px}.profile-button{padding:7px 8px}.nav-icon{width:37px;height:37px}.nav-actions{gap:6px}#nav-name{max-width:70px}#learning-studio{padding:19px 16px 28px}.studio-dashboard{grid-template-columns:1fr;gap:12px}.studio-hero{min-height:225px;padding:22px 20px;border-radius:21px}.hero-copy{max-width:70%}.hero-copy h1{font-size:27px}.hero-copy p{font-size:12px;margin-bottom:16px}.hero-art{right:0;transform:translateY(-50%) scale(.67)}.hero-cta{font-size:12px;padding:11px 12px}.daily-panel{padding:17px;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}.daily-heading{grid-column:1/-1}.daily-value{grid-column:1;margin:3px 0 9px}.daily-value strong{font-size:34px}.daily-progress{grid-column:1}.daily-panel p{grid-column:1;margin:6px 0 0;font-size:11px}.daily-stats{grid-column:2;grid-row:2/5;border-top:0;border-left:1px solid rgb(var(--sand));padding:0 0 0 12px;margin:0;align-self:center;gap:6px}.daily-stats div+div{padding-left:8px}.daily-stats strong{font-size:20px}.daily-stats small{font-size:10px}.studio-section-head{margin:23px 0 12px}.studio-section-head h2{font-size:22px}.studio-section-head>span{display:none}.study-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.study-tile{min-height:184px;padding:13px;border-radius:17px}.tile-icon{width:37px;height:37px;font-size:20px}.tile-level{font-size:9px;padding:4px 7px}.tile-title{font-size:16px}.tile-desc{font-size:11px;min-height:44px}.tile-bottom{font-size:10px}.arena-card{padding:15px;gap:10px;flex-wrap:wrap;border-radius:18px}.arena-copy{flex:1;min-width:0}.arena-copy h2{font-size:18px}.arena-btn{width:100%;justify-content:center}.arena-symbol{width:42px;height:42px}.arena-copy p{font-size:11px}#studio-workspace{padding:19px 16px;border-radius:20px}}
+@media(max-width:360px){.brand-type small{display:none}#nav-name{display:none}.hero-copy{max-width:100%}.hero-art{opacity:.22;right:0}.study-tile{padding:11px}.tile-title{font-size:15px}.tile-desc{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.study-tile,#studio-daily-bar{transition:none}.study-tile:hover{transform:none}}
+
+</style>
 </head>
-<body class="font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
+<body class="studio-active font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
     <!-- Dekoratif Bohem Botanik Çizimler (Arka Plan Köşeleri) -->
     <svg class="fixed top-0 left-0 w-44 h-44 sm:w-64 sm:h-64 text-terracotta/15 pointer-events-none -z-10" viewBox="0 0 200 200" fill="none">
@@ -141,45 +241,28 @@
         <circle cx="85" cy="165" r="24" stroke="currentColor" stroke-width="1"/>
     </svg>
 
-    <!-- Üst Bilgi Çubuğu (Header) -->
-    <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-2 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-terracotta/15 border border-terracotta/30 flex items-center justify-center text-terracotta">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                </svg>
-            </div>
-            <div>
-                <h1 class="font-serif font-semibold text-lg sm:text-xl tracking-tight text-espresso leading-none">Oxford A1</h1>
-                <span id="total-vocab-count" class="hidden"></span>
-            </div>
+    <header id="studio-header">
+      <div class="studio-nav">
+        <button id="btn-learning-studio" class="studio-brand" type="button" aria-label="Ana sayfa">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span class="brand-type"><strong>English Studio</strong><small>A1–A2 İngilizce Atölyesi</small></span>
+        </button>
+        <div class="nav-links">
+          <button id="nav-home" type="button" class="nav-item active">Atölye</button>
+          <button id="btn-open-dict" type="button" class="nav-item">Sözlük</button>
+          <button id="btn-open-duel" type="button" class="nav-item">Düello</button>
+          <button id="btn-open-lb" type="button" class="nav-item">Sıralama</button>
         </div>
-
-        <div class="flex items-center gap-2 sm:gap-3">
-            <button id="theme-toggle" type="button" aria-label="Koyu / açık tema" class="px-3 py-1.5 rounded-xl text-base bg-linen border border-sand hover:border-terracotta/50 transition shadow-sm">🌙</button>
-
-            <button id="btn-open-lb" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm"><span>🏆</span><span>Sıralama</span></button>
-
-            <button id="btn-open-duel" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm"><span>⚔️</span><span>Düello</span></button>
-
-            <!-- Sözlük İncele Butonu -->
-            <button id="btn-open-dict" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-linen border border-sand text-taupe hover:text-espresso hover:border-terracotta/50 transition flex items-center gap-1.5 shadow-sm">
-                <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
-                <span>Tüm Liste</span>
-            </button>
-
-            <!-- En Yüksek Skor -->
-            <div class="px-3 py-1.5 rounded-xl bg-linen border border-sand text-xs text-taupe flex items-center gap-1.5" title="En Yüksek Skor">
-                <span>Rekor:</span>
-                <strong id="high-score-display" class="text-espresso font-bold">0</strong>
-            </div>
+        <div class="nav-actions">
+          <button id="theme-toggle" type="button" class="nav-icon" aria-label="Koyu / açık tema">🌙</button>
+          <button id="nav-profile" type="button" class="profile-button" aria-label="Profili düzenle"><span id="nav-avatar">🦊</span><span id="nav-name">Misafir</span></button>
         </div>
+      </div>
+      <span id="total-vocab-count" class="hidden"></span><span id="high-score-display" class="hidden">0</span>
     </header>
 
     <!-- Ana Uygulama Alanı -->
-    <main class="w-full max-w-xl mx-auto px-4 my-auto py-4">
+    <main id="legacy-game" class="hidden w-full max-w-xl mx-auto px-4 my-auto py-4">
         <section id="stats-card" class="boho-card rounded-3xl p-4 mb-4 flex items-center gap-4">
             <div class="relative w-[76px] h-[76px] shrink-0">
                 <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90"><circle cx="18" cy="18" r="15.5" fill="none" stroke-width="3.2" style="stroke:rgb(var(--sand))"/><circle id="ring" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="97.39" stroke-dashoffset="97.39" style="stroke:rgb(var(--sage));transition:stroke-dashoffset .6s ease"/></svg>
@@ -320,10 +403,42 @@
 
     </main>
 
+    <!-- Yeni A1-A2 Öğrenme Atölyesi -->
+    <section id="learning-studio" aria-label="Öğrenme Atölyesi">
+      <div id="studio-home">
+        <div class="studio-dashboard">
+          <div class="studio-hero">
+            <div class="hero-copy">
+              <span class="hero-eyebrow">GÜNLÜK İNGİLİZCE · A1–A2</span>
+              <h1 id="studio-greeting">Merhaba!<br>İngilizceye zaman ayır.</h1>
+              <p>Her gün bir adım daha. Kelimelerden gerçek hayattaki konuşmalara geç.</p>
+              <button type="button" class="hero-cta" data-mode="sentences">Cümle pratiğine başla <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="art-orbit"></div><div class="paper-back"></div><div class="paper-front"><span class="paper-small">ENGLISH</span><strong>Hello,</strong><em>little steps.</em><span class="paper-line"></span><span class="paper-line short"></span></div><span class="art-star">✳</span><span class="art-spark">✦</span></div>
+          </div>
+          <aside class="daily-panel">
+            <div class="daily-heading"><span>Günlük hedef</span><span class="goal-icon" aria-hidden="true">✳</span></div>
+            <div class="daily-value"><strong id="studio-done">0</strong><span> / 10</span></div>
+            <div class="daily-progress" role="progressbar" aria-label="Günlük atölye hedefi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="studio-daily-bar"></div></div>
+            <p id="daily-message">10 pratik tamamla.</p>
+            <div class="daily-stats"><div><strong id="studio-learned">0</strong><small>Öğrenilen kelime</small></div><div><strong id="studio-streak">0</strong><small>Günlük seri</small></div></div>
+          </aside>
+        </div>
+        <div class="studio-section-head"><h2>Öğrenme alanın</h2><span>Yolunu seç, pratiğe başla.</span></div>
+        <div class="study-grid"><button type="button" data-mode="review" class="study-tile"><span class="tile-top"><span class="tile-icon sand" aria-hidden="true">Aa</span><span class="tile-level">A1</span></span><span class="tile-title">Kelime Atölyesi</span><span class="tile-desc">İngilizce ve Türkçe kelimelerle hafızanı güçlendir.</span><span class="tile-bottom"><span><span id="studio-word-count">897</span> kelime</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="sentences" class="study-tile"><span class="tile-top"><span class="tile-icon clay" aria-hidden="true">✎</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Cümle Atölyesi</span><span class="tile-desc">Eksik kelimeyi tamamla, cümle içinde öğren.</span><span class="tile-bottom"><span>16 alıştırma</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="grammar" class="study-tile"><span class="tile-top"><span class="tile-icon sage" aria-hidden="true">Aa.</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Dil Bilgisi</span><span class="tile-desc">Doğru yapıları seç, nedenini öğren.</span><span class="tile-bottom"><span>10 soru</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="dialogue" class="study-tile"><span class="tile-top"><span class="tile-icon rose" aria-hidden="true">☏</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Günlük Konuşmalar</span><span class="tile-desc">Gerçek hayattan kısa diyalogları keşfet.</span><span class="tile-bottom"><span>4 senaryo</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="listening" class="study-tile"><span class="tile-top"><span class="tile-icon sage" aria-hidden="true">♫</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Dinleme Odası</span><span class="tile-desc">İngilizce cümleleri dinle ve anlamını bul.</span><span class="tile-bottom"><span>5 dinleme</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button><button type="button" data-mode="kitchen" class="study-tile"><span class="tile-top"><span class="tile-icon sand" aria-hidden="true">♨</span><span class="tile-level">A1–A2</span></span><span class="tile-title">Mutfak İngilizcesi</span><span class="tile-desc">Profesyonel mutfakta gereken ifadeleri öğren.</span><span class="tile-bottom"><span>12 ifade</span><span class="tile-arrow" aria-hidden="true">↗</span></span></button></div>
+        <div class="arena-card"><div class="arena-symbol" aria-hidden="true">⚔</div><div class="arena-copy"><h2>Arkadaş Arenası</h2><p>Oda oluştur, kodu paylaş ve arkadaşınla canlı kelime düellosu yap.</p></div><button data-mode="duel" type="button" class="arena-btn">Düelloya gir <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div id="studio-workspace" class="hidden boho-card">
+        <div class="workspace-heading"><div><p id="studio-kicker" class="text-xs uppercase tracking-widest text-terracotta font-semibold">A1–A2</p><h3 id="studio-title" class="font-serif text-2xl font-bold text-espresso">Pratik</h3></div><button id="studio-home-btn" type="button" class="back-btn">← Atölye</button></div>
+        <div id="studio-content" aria-live="polite"></div>
+      </div>
+      <button id="studio-back-game" type="button" hidden>Kelime oyunu</button>
+    </section>
+
     <div id="welcome-modal" class="hidden fixed inset-0 z-[60] bg-parchment flex items-center justify-center p-4">
         <div class="boho-card rounded-3xl p-7 w-full max-w-sm text-center">
-            <h2 class="font-serif text-2xl font-bold text-espresso mb-1">Hoş geldin!</h2>
-            <p class="text-sm text-taupe mb-5">Kelime yolculuğun için bir arkadaş ve bir isim seç.</p>
+            <div class="flex items-center justify-between mb-2"><h2 class="font-serif text-2xl font-bold text-espresso">Profilin</h2><button type="button" id="profile-close" aria-label="Profili kapat" class="text-2xl text-taupe px-2">×</button></div>
+            <p class="text-sm text-taupe mb-5">İngilizce yolculuğun için bir avatar ve isim seç.</p>
             <div id="avatar-grid" class="grid grid-cols-4 gap-2 mb-4"></div>
             <input id="name-input" maxlength="16" placeholder="Adın..." autocomplete="off" class="w-full px-4 py-3 text-center text-lg bg-parchment/70 border-2 border-sand rounded-2xl text-espresso focus:outline-none focus:border-terracotta mb-4">
             <button id="welcome-start" type="button" class="w-full py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-linen font-semibold shadow-md shadow-terracotta/20 transition">Başla</button>
@@ -332,7 +447,7 @@
     </div>
 
     <!-- Alt Bilgi -->
-    <footer class="w-full max-w-3xl mx-auto px-4 py-4 text-center text-xs text-taupe/80">
+    <footer class="hidden w-full max-w-3xl mx-auto px-4 py-4 text-center text-xs text-taupe/80">
         <div class="mt-3 flex items-center justify-center gap-4 flex-wrap">
             <label class="flex items-center gap-1.5 cursor-pointer"><input id="include-learned" type="checkbox" class="accent-terracotta"> Öğrendiklerimi de sor</label>
             <button id="reset-progress" type="button" class="underline underline-offset-2 hover:text-rust transition">İlerlemeyi sıfırla</button>
@@ -1497,8 +1612,10 @@
             submitBtnEl.classList.remove("hidden");
             nextBtnEl.classList.add("hidden");
 
-            answerInputEl.focus();
-            setTimeout(() => answerInputEl.focus(), 50);
+            if (!document.body.classList.contains("studio-active")) {
+                answerInputEl.focus();
+                setTimeout(() => { if (!document.body.classList.contains("studio-active")) answerInputEl.focus(); }, 50);
+            }
             updateSpeakBtn(item);
         }
 
@@ -1703,7 +1820,7 @@
 
         // Cevap verildikten sonra Enter tuşuna tekrar basınca sonraki soruya geç
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" && isAnswered && dictModalEl.classList.contains("hidden") && !quizCardEl.classList.contains("hidden")) {
+            if (!document.body.classList.contains("studio-active") && e.key === "Enter" && isAnswered && dictModalEl.classList.contains("hidden") && !quizCardEl.classList.contains("hidden")) {
                 e.preventDefault();
                 goToNextQuestion();
             }
@@ -1724,7 +1841,7 @@
 
         btnCloseDictEl.addEventListener("click", () => {
             dictModalEl.classList.add("hidden");
-            if (!isAnswered) answerInputEl.focus();
+            if (!document.body.classList.contains("studio-active") && !isAnswered) answerInputEl.focus();
         });
 
         dictModalEl.addEventListener("click", (e) => {
@@ -1850,7 +1967,7 @@
             saveProfile();
             document.getElementById("welcome-modal").classList.add("hidden");
             renderPlayer();
-            if (!isAnswered && !quizCardEl.classList.contains("hidden")) answerInputEl.focus();
+            if (!document.body.classList.contains("studio-active") && !isAnswered && !quizCardEl.classList.contains("hidden")) answerInputEl.focus();
         }
         function initProfile() {
             document.getElementById("welcome-start").addEventListener("click", submitWelcome);
@@ -1858,7 +1975,7 @@
                 if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); submitWelcome(); }
             });
             document.getElementById("edit-profile").addEventListener("click", openWelcome);
-            if (!profile) openWelcome(); else renderPlayer();
+            renderPlayer();
         }
 
         // Telaffuz (tarayıcının kendi sesi)
@@ -2044,6 +2161,7 @@
             let lastFocusAt = 0;
             answerInputEl.addEventListener("focus", () => { lastFocusAt = performance.now(); });
             document.addEventListener("click", (e) => {
+                if (document.body.classList.contains("studio-active")) return;
                 if (performance.now() - lastFocusAt < 600) return;   // odaklanan dokunuşun kendi tıklaması sayılmaz
                 if (e.target.closest("button, a, input, label, textarea, select")) return;
                 if (document.body.classList.contains("duel-open") || quizCardEl.classList.contains("hidden")) return;
@@ -2305,5 +2423,73 @@
             try { initDuel(); } catch (e) { console.error(e); }
         });
     </script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), studio=$('learning-studio'), gameMain=document.querySelector('body > main'), footer=document.querySelector('body > footer');
+ const STORE='oxford_a1_studio_v1';
+ let state={};try{state=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){}
+ const today=()=>new Date().toLocaleDateString("sv-SE");
+ if(state.day!==today()){state.day=today();state.done=0;}
+ const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){};updateDaily()};
+ const updateDaily=()=>{if(state.day!==today()){state.day=today();state.done=0;}const n=Math.min(state.done||0,10);$('studio-done').textContent=n;$('studio-daily-bar').style.width=n*10+'%';document.querySelector('.daily-progress').setAttribute('aria-valuenow',n);$('daily-message').textContent=n>=10?'Günlük hedef tamamlandı!':(10-n)+' pratik kaldı.'};
+ const mark=()=>{if(state.day!==today()){state.day=today();state.done=0;}state.done=Math.min(10,(state.done||0)+1);save()};
+ const norm=s=>(s||'').toLocaleLowerCase('en').replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+ const sentences=[
+  ['I ___ to work every day.','go','Her gün işe giderim.','A1','go'],['She ___ breakfast at seven.','has','O saat yedide kahvaltı yapar.','A1','has'],['They ___ in a small hotel.','work','Küçük bir otelde çalışırlar.','A1','work'],['There ___ two apples on the table.','are','Masanın üzerinde iki elma var.','A1','are'],['I ___ speak English, but I am learning.','can','İngilizce konuşabilirim ama öğreniyorum.','A1','can'],['We ___ watching a film now.','are','Şu an film izliyoruz.','A1','are'],['He ___ like coffee.','doesn’t','Kahve sevmez.','A1','doesn’t'],['I ___ to London last year.','went','Geçen yıl Londra’ya gittim.','A2','went'],['You should ___ more water.','drink','Daha fazla su içmelisin.','A2','drink'],['If it rains, we ___ stay at home.','will','Yağmur yağarsa evde kalacağız.','A2','will'],['I have ___ finished my homework.','just','Ödevimi henüz/tam şimdi bitirdim.','A2','just'],['This bag is ___ than that one.','cheaper','Bu çanta diğerinden daha ucuz.','A2','cheaper'],['How long ___ you lived here?','have','Ne zamandır burada yaşıyorsun?','A2','have'],['She was cooking when I ___.','called','Ben aradığımda yemek yapıyordu.','A2','called'],['There isn’t ___ milk left.','any','Hiç süt kalmadı.','A2','any'],['I’m interested ___ learning languages.','in','Dil öğrenmekle ilgileniyorum.','A2','in']
+ ];
+ const grammar=[
+  ['I ___ a chef.',['am','is','are'],'am','I ile am kullanılır.'],['___ she work here?',['Do','Does','Is'],'Does','He / she / it ile geniş zamanda does kullanılır.'],['They ___ at home yesterday.',['was','were','are'],'were','They çoğul olduğu için were kullanılır.'],['There ___ some bread on the table.',['is','are','be'],'is','Bread sayılamayan isimdir; tekil fiil alır.'],['I have lived here ___ 2022.',['for','since','during'],'since','Başlangıç noktası için since kullanılır.'],['You ___ wear a uniform at work.',['must','mustn’t','couldn’t'],'must','Zorunluluk bildirmek için must kullanılır.'],['She is ___ than her brother.',['tall','taller','tallest'],'taller','Than ile karşılaştırma biçimi kullanılır.'],['We ___ dinner when he arrived.',['had','were having','have'],'were having','Geçmişte devam eden eylem: was/were + -ing.'],['I don’t have ___ eggs.',['some','any','a'],'any','Olumsuz cümlelerde genellikle any kullanılır.'],['Have you ever ___ sushi?',['eat','ate','eaten'],'eaten','Present perfect yapısında fiilin üçüncü hâli kullanılır.']
+ ];
+ const dialogues=[
+  {name:'Restoranda sipariş',level:'A1',lines:[['Waiter','Good evening. Are you ready to order?'],['You','Yes, I’d like the chicken, please.'],['Waiter','Would you like anything to drink?'],['You','Just water, please.']],q:'“I’d like the chicken, please.” ne demektir?',opts:['Tavuğu alabilir miyim, lütfen?','Tavuğu sevmiyorum.','Tavuk nerede?'],a:0,tip:'I’d like = I would like. Kibar sipariş vermek için kullanılır.'},
+  {name:'Otel resepsiyonu',level:'A1',lines:[['Receptionist','Good afternoon. Do you have a reservation?'],['You','Yes, under the name Brown.'],['Receptionist','Could I see your passport, please?'],['You','Of course. Here you are.']],q:'“Under the name Brown” ne anlama gelir?',opts:['Brown adına yapılmış','Brown otelinde','Brown ile birlikte'],a:0,tip:'Rezervasyonun hangi isim üzerine olduğunu belirtir.'},
+  {name:'Yol tarifi',level:'A2',lines:[['You','Excuse me, how can I get to the station?'],['Local','Go straight and turn left at the bank.'],['You','Is it far from here?'],['Local','No, it’s about five minutes on foot.']],q:'“Go straight” ne demektir?',opts:['Düz devam et','Geri dön','Sağa dön'],a:0,tip:'Go straight = düz devam et.'},
+  {name:'İş görüşmesi',level:'A2',lines:[['Manager','Can you tell me about your experience?'],['You','I have worked in professional kitchens for six years.'],['Manager','What are your main strengths?'],['You','I work well under pressure and I am a team player.']],q:'“Under pressure” ne demektir?',opts:['Baskı altında','İş dışında','Yönetici olarak'],a:0,tip:'Work well under pressure = baskı altında iyi çalışmak.'}
+ ];
+ const kitchen=[['Chop the onions.','Soğanları doğra.'],['Preheat the oven to 180 degrees.','Fırını 180 dereceye önceden ısıt.'],['The sauce is too salty.','Sos çok tuzlu.'],['We are running out of flour.','Unumuz tükeniyor.'],['Behind you!','Arkanda! / Arkandan geçiyorum!'],['Could you prepare the vegetables?','Sebzeleri hazırlayabilir misin?'],['The chicken is fully cooked.','Tavuk tamamen pişti.'],['Keep the kitchen clean.','Mutfağı temiz tut.'],['We need more clean plates.','Daha fazla temiz tabağa ihtiyacımız var.'],['The order is ready.','Sipariş hazır.'],['Please label and date the containers.','Kapları lütfen etiketle ve tarih yaz.'],['This knife is very sharp.','Bu bıçak çok keskin.']];
+ const listen=[['Could I have a glass of water, please?','Bir bardak su alabilir miyim, lütfen?',['Bir bardak su alabilir miyim?','Bir şişe süt istiyorum.','Su nerede?']],['The restaurant closes at ten o’clock.','Restoran saat onda kapanır.',['Restoran saat onda kapanır.','Restoran saat onu geçe açılır.','Restoran her gün açıktır.']],['I usually take the bus to work.','Genellikle işe otobüsle giderim.',['Genellikle işe otobüsle giderim.','İşe yürüyerek giderim.','Otobüsle eve dönerim.']],['Please put the vegetables in the fridge.','Sebzeleri lütfen buzdolabına koy.',['Sebzeleri lütfen buzdolabına koy.','Sebzeleri fırına koy.','Sebzeleri yıka.']],['I have never been to Manchester.','Manchester’da hiç bulunmadım.',['Manchester’da hiç bulunmadım.','Manchester’da yaşıyorum.','Manchester’a yarın gideceğim.']]];
+ let mode='',idx=0,items=[],score=0,answered=false;
+ const home=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();$('studio-home').classList.remove('hidden');$('studio-workspace').classList.add('hidden');updateDaily();window.scrollTo(0,0);};
+ const workspace=(title,kicker='A1–A2')=>{$('studio-home').classList.add('hidden');$('studio-workspace').classList.remove('hidden');$('studio-title').textContent=title;$('studio-kicker').textContent=kicker;window.scrollTo(0,0);};
+ const btn=(label,fn,cls='studio-primary')=>{const b=document.createElement('button');b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b};
+ const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
+ function startSentence(){mode='sentences';items=[...sentences].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Cümle Atölyesi','CÜMLE KURMA · A1–A2');renderSentence()}
+ function renderSentence(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Cümle Atölyesi',score,items.length,startSentence);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-2',`Soru ${idx+1} / ${items.length} · ${q[3]}`));c.append(el('h4','font-serif text-2xl sm:text-3xl font-bold text-espresso text-center py-7',q[0]));c.append(el('p','text-sm text-taupe text-center mb-4',`Türkçesi: ${q[2]}`));const input=el('input','studio-input');input.placeholder='Eksik kelimeyi yaz...';input.autocomplete='off';c.append(input);const fb=el('div','text-sm mt-3 text-center min-h-6');c.append(fb);const check=btn('Cevabı kontrol et',()=>{if(answered)return;if(!input.value.trim())return;answered=true;input.disabled=true;const ok=norm(input.value)===norm(q[1]);mark();if(ok){score++;fb.innerHTML='<span class="text-sage font-bold">✓ Doğru!</span>'}else fb.innerHTML=`<span class="text-rust font-bold">Doğru cevap: ${q[1]}</span>`;fb.append(el('div','studio-note',`İpucu: ${q[2]}`));check.classList.add('hidden');c.append(btn('Sonraki cümle →',()=>{idx++;renderSentence()}))});c.append(check);input.addEventListener('keydown',e=>{if(e.key==='Enter')check.click()});input.focus()}
+ function startGrammar(){mode='grammar';items=[...grammar].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Dil Bilgisi','GRAMMAR · A1–A2');renderGrammar()}
+ function renderGrammar(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Dil Bilgisi',score,items.length,startGrammar);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`Soru ${idx+1} / ${items.length}`));c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center py-7',q[0]));const fb=el('div','text-sm text-center mt-3 min-h-6');q[1].forEach(opt=>{const b=btn(opt,()=>{if(answered)return;answered=true;const ok=opt===q[2];mark();if(ok){score++}b.classList.add(ok?'correct':'wrong');q[1].forEach(v=>{const x=[...c.querySelectorAll('.studio-option')].find(z=>z.textContent===v);if(x){x.disabled=true;if(v===q[2])x.classList.add('correct')}});fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+q[2]}</strong>`;fb.append(el('div','studio-note',q[3]));c.append(btn('Sonraki soru →',()=>{idx++;renderGrammar()}))},'studio-option');c.append(b)});c.append(fb)}
+ function startDialogue(){mode='dialogue';items=[...dialogues].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Günlük Konuşmalar','DİYALOG · A1–A2');renderDialogue()}
+ function renderDialogue(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Günlük Konuşmalar',score,items.length,startDialogue);return}const d=items[idx];c.append(el('p','text-xs text-taupe mb-3',`${d.level} · ${d.name} · ${idx+1}/${items.length}`));d.lines.forEach(([who,line])=>{const box=el('div','rounded-2xl p-3 mb-2 '+(who==='You'?'bg-sageLight':'bg-parchment'));box.append(el('p','text-[11px] font-bold text-terracotta mb-1',who==='You'?'SEN':who.toLocaleUpperCase('tr')));box.append(el('p','text-sm text-espresso',line));c.append(box)});c.append(el('p','font-semibold text-espresso mt-5',d.q));const fb=el('div','text-sm text-center mt-3');shuffleArray(d.opts).forEach((o,i)=>c.append(btn(o,()=>{if(answered)return;answered=true;const ok=o===d.opts[d.a];c.querySelectorAll('.studio-option').forEach(x=>{x.disabled=true;if(x.textContent===d.opts[d.a])x.classList.add('correct');else if(x.textContent===o)x.classList.add('wrong')});mark();if(ok){score++}fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+d.opts[d.a]}</strong>`;fb.append(el('div','studio-note',d.tip));c.append(btn('Sonraki diyalog →',()=>{idx++;renderDialogue()}))},'studio-option')));c.append(fb)}
+ function speak(text){if(!('speechSynthesis'in window)){alert('Bu tarayıcı seslendirmeyi desteklemiyor.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.82;speechSynthesis.speak(u)}
+ function startListening(){mode='listening';items=[...listen].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Dinleme Odası','LISTENING · A1–A2');renderListening()}
+ function renderListening(){answered=false;const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Dinleme Odası',score,items.length,startListening);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`Dinleme ${idx+1} / ${items.length}`));c.append(el('div','text-center py-7', '🎧'));c.append(el('p','text-sm text-taupe text-center','Cümleyi dinle. İstersen tekrar dinleyebilirsin.'));c.append(btn('▶ İngilizceyi dinle',()=>speak(q[0]),'studio-primary'));const fb=el('div','text-sm text-center mt-4');shuffleArray(q[2]).forEach((o,i)=>c.append(btn(o,()=>{if(answered)return;answered=true;const ok=o===q[2][0];c.querySelectorAll('.studio-option').forEach(x=>{x.disabled=true;if(x.textContent===q[2][0])x.classList.add('correct');else if(x.textContent===o)x.classList.add('wrong')});mark();if(ok){score++}fb.innerHTML=`<strong class="${ok?'text-sage':'text-rust'}">${ok?'Doğru!':'Doğru cevap: '+q[2][0]}</strong>`;fb.append(el('div','studio-note',q[1]));c.append(btn('Sonraki dinleme →',()=>{idx++;renderListening()}))},'studio-option')));c.append(fb)}
+ function startKitchen(){mode='kitchen';items=[...kitchen].sort(()=>Math.random()-.5);idx=0;score=0;workspace('Mutfak İngilizcesi','PROFESSIONAL KITCHEN · A1–A2');renderKitchen()}
+ function renderKitchen(){const c=$('studio-content');c.innerHTML='';if(idx>=items.length){finish('Mutfak İngilizcesi',score,items.length,startKitchen);return}const q=items[idx];c.append(el('p','text-xs text-taupe mb-3',`İfade ${idx+1} / ${items.length}`));c.append(el('h4','font-serif text-2xl sm:text-3xl font-bold text-espresso text-center py-7',q[0]));c.append(btn('🔊 Telaffuz et',()=>speak(q[0]),'studio-primary'));const reveal=btn('Türkçesini göster',()=>{reveal.classList.add('hidden');c.append(el('div','studio-note text-center font-semibold',q[1]));score++;mark();c.append(btn('Sonraki ifade →',()=>{idx++;renderKitchen()}))},'studio-option');c.append(reveal)}
+ function finish(name,sc,total,retry){const c=$('studio-content');c.innerHTML='';c.append(el('div','text-center py-5 text-4xl','🌟'));c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center',`${name} tamamlandı`));c.append(el('p','text-center text-taupe mt-2',name==='Mutfak İngilizcesi'?`${total} ifade çalışıldı.`:`${total} görevde ${sc} doğru cevap.`));c.append(btn('Tekrar çalış',retry));c.append(btn('Atölyeye dön',home,'studio-option'))}
+ function syncDashboard(){
+   const name=profile&&profile.name;
+   $('nav-name').textContent=name||'Misafir';$('nav-avatar').textContent=(profile&&profile.avatar)||'🦊';
+   const greeting=$('studio-greeting');greeting.replaceChildren(document.createTextNode(name?'Merhaba, '+name+'!':'Merhaba!'),document.createElement('br'),document.createTextNode('İngilizceye zaman ayır.'));
+   $('studio-word-count').textContent=OXFORD_A1_WORDS.length;$('studio-learned').textContent=countLearned();$('studio-streak').textContent=currentStreak();
+ }
+ function openStudio(){
+   if(document.activeElement===answerInputEl)answerInputEl.blur();
+   document.body.classList.remove('kb-open');document.body.classList.add('studio-active');
+   studio.classList.remove('hidden');gameMain.classList.add('hidden');footer.classList.add('hidden');
+   $('nav-home').classList.add('active');clearTimeout(autoNextTimer);syncDashboard();home();
+ }
+ function closeStudio(){
+   if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('studio-active');
+   studio.classList.add('hidden');gameMain.classList.remove('hidden');footer.classList.remove('hidden');$('nav-home').classList.remove('active');window.scrollTo(0,0);
+ }
+ $('btn-learning-studio').addEventListener('click',openStudio);$('nav-home').addEventListener('click',openStudio);
+ $('studio-back-game').addEventListener('click',closeStudio);$('studio-home-btn').addEventListener('click',home);
+ $('nav-profile').addEventListener('click',openWelcome);$('profile-close').addEventListener('click',()=>$('welcome-modal').classList.add('hidden'));
+ $('studio-home').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;switch(b.dataset.mode){case'sentences':startSentence();break;case'grammar':startGrammar();break;case'dialogue':startDialogue();break;case'listening':startListening();break;case'kitchen':startKitchen();break;case'review':closeStudio();break;case'duel':$('btn-open-duel').click();break;}});
+ const observer=new MutationObserver(syncDashboard);['p-name','p-avatar','learned-count','p-streak'].forEach(id=>observer.observe($(id),{childList:true,characterData:true,subtree:true}));
+ window.addEventListener('DOMContentLoaded',()=>{syncDashboard();updateDaily()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDaily()});
+ updateDaily();
+})();
+</script>
 </body>
 </html>
