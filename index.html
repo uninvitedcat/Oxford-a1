@@ -6,7 +6,7 @@
     <title>English Studio</title>
     <meta name="apple-mobile-web-app-title" content="English Studio">
     <meta name="application-name" content="English Studio">
-    <meta name="studio-version" content="2026-12-18-snow-v8">
+    <meta name="studio-version" content="2026-12-18-quick-duel-v9">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta name="description" content="English Studio: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
@@ -660,7 +660,7 @@ body.studio-keyboard .holiday-snow-screen i:nth-child(n+15),body.arena-compact .
         <div class="home-intro"><div><h1 id="studio-greeting">Merhaba!</h1><p class="ordinary-greeting">Bugün nasıl pratik yapmak istersin?</p><p class="holiday-greeting holiday-only"><b>Happy New Year!</b> · Yeni yılda İngilizcen yeşersin.</p></div><span class="home-level">A1–A2</span></div>
         <div class="home-destinations">
           <button type="button" data-mode="duel" class="destination arena-destination"><span class="holiday-ornaments holiday-only" aria-hidden="true"><i style="--x:17%;--drop:30px;--ball:18px;--a:#e5c78a;--b:#aa7943"></i><i style="--x:52%;--drop:57px;--ball:25px;--a:#d6b375;--b:#90683c"></i><i style="--x:85%;--drop:22px;--ball:16px;--a:#e7b7a1;--b:#a85254"></i></span>
-            <span class="destination-icon" aria-hidden="true">⚔</span><span class="destination-kicker">ARKADAŞLARLA</span><strong>Düello</strong><span class="destination-description">Canlı yarış, kelime ve konuşma kalıpları.</span>
+            <span class="destination-icon" aria-hidden="true">⚔</span><span class="destination-kicker">ARKADAŞLARLA</span><strong>Düello</strong><span class="destination-description">Hızlı kelime yarışı ve kısa konuşma pratikleri.</span>
             <span class="destination-meta">20 soru · 20 sn</span><span class="destination-cta">Arenaya gir <span aria-hidden="true">→</span></span>
           </button>
           <button type="button" data-mode="learn" class="destination learn-destination"><span class="holiday-ornaments holiday-only" aria-hidden="true"><i style="--x:17%;--drop:30px;--ball:18px;--a:#e5c78a;--b:#aa7943"></i><i style="--x:52%;--drop:57px;--ball:25px;--a:#d6b375;--b:#90683c"></i><i style="--x:85%;--drop:22px;--ball:16px;--a:#e7b7a1;--b:#a85254"></i></span>
@@ -716,8 +716,8 @@ body.studio-keyboard .holiday-snow-screen i:nth-child(n+15),body.arena-compact .
           <div class="arena-time-track"><div id="d-timebar"></div></div>
         </div>
         <div id="d-lobby" class="arena-lobby">
-          <div class="lobby-hero"><div aria-hidden="true" class="lobby-emblem">⚔</div><p class="holiday-lobby-note holiday-only">Happy New Year!</p><h2>Arkadaşına meydan oku.</h2><p>20 kısa pratik, her biri 20 saniye. İngilizceyi hatırla, söyle ve yaz. Hızlı doğru cevaplarla puan topla.</p></div>
-          <div class="lobby-chips"><span>Kelime</span><span>Cümle</span><span>Kalıp</span><span>Konuşma</span><span>Dinleme</span><span>Mutfak</span></div>
+          <div class="lobby-hero"><div aria-hidden="true" class="lobby-emblem">⚔</div><p class="holiday-lobby-note holiday-only">Happy New Year!</p><h2>Arkadaşına meydan oku.</h2><p>15 günlük kelime, 5 kısa konuşma pratiği. Her soru 20 saniye; hızlı ve doğru cevaplarla puan topla.</p></div>
+          <div class="lobby-chips"><span>15 kelime</span><span>5 kısa pratik</span><span>20 sn / soru</span></div>
           <button id="d-host" type="button" class="arena-primary">Yeni oda oluştur</button><button id="d-friends" type="button" class="arena-secondary">Arkadaşıma düello daveti gönder</button>
           <div class="lobby-sep">veya arkadaşının odasına katıl</div>
           <div class="arena-join"><input id="d-code-input" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ODA KODU" aria-label="Oda kodu"><button id="d-join" type="button" class="arena-secondary">Katıl</button></div>
@@ -2505,7 +2505,7 @@ body.studio-keyboard .holiday-snow-screen i:nth-child(n+15),body.arena-compact .
           $d('d-word').textContent=q.kind==='word'?(q.dir===0?w.en:w.tr):q.prompt;
           $d('d-context').textContent=q.hideContext?'':(q.context||'');$d('d-listen').classList.toggle('hidden',!q.audio);
           $d('d-listen').textContent=q.dialogue?'▶ Soruyu dinle':'▶ Cümleyi dinle';$d('d-fb').textContent='';$d('d-fb').className='arena-feedback';$d('d-opp-st').textContent='Rakip düşünüyor…';
-          const typed=q.kind==='word'||q.kind==='text';if(typed||iosKeyboard())parkArenaForm(!typed);else $d('d-form').classList.add('hidden');duelInput.value='';duelInput.removeAttribute('aria-readonly');$d('d-send').disabled=false;
+          const typed=q.kind==='word'||q.kind==='text';if(typed||iosKeyboard())parkArenaForm(!typed);else $d('d-form').classList.add('hidden');duelInput.value='';const turkish=q.kind==='word'&&q.dir===0;duelInput.placeholder=turkish?'Türkçesini yaz…':'İngilizcesini yaz…';duelInput.setAttribute('aria-label',turkish?'Türkçe cevabın':'İngilizce cevabın');duelInput.removeAttribute('aria-readonly');$d('d-send').disabled=false;
           const options=$d('d-options');options.replaceChildren();
           if(typed){duelInput.focus({preventScroll:true});}else{if(!iosKeyboard())duelInput.blur();q.options.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='arena-choice';b.textContent=o;['pointerdown','mousedown'].forEach(type=>b.addEventListener(type,e=>{if(iosKeyboard())e.preventDefault()}));b.onclick=()=>{if(iosKeyboard())refreshArenaFocus();duelAnswer(o,false)};options.append(b);});}
           duel.t0=performance.now();$d('d-game').scrollTop=0;duel.tick=setInterval(duelTick,100);duelTick();if(duel.oppAns[i])duelOppAnswer(duel.oppAns[i]);
@@ -2845,6 +2845,79 @@ Yüzeyi dezenfekte et.|Sanitize the surface.|Sanitise the surface.
   listening:()=>listening.map(makeListen),
   kitchen:()=>kitchen.map(q=>makeText(q,'Mutfak'))
  };
+ // Duel-only beginner pool: the learning area's full vocabulary and exercises stay unchanged.
+ const quickWords=new Set(`apple banana orange bread milk water coffee tea sugar salt egg cheese rice meat chicken fish potato tomato onion carrot fruit vegetable food drink breakfast lunch dinner soup salad sandwich cake ice chocolate butter table chair door window room kitchen bathroom bedroom house home garden hotel school shop market hospital station airport bus train car taxi bicycle bike plane street road city town country village beach park sea river mountain tree flower snow rain sun weather dog cat bird horse animal book pen pencil paper bag phone computer television radio picture camera clock watch key money ticket card box bottle cup glass shoe shirt dress coat jacket trousers hat ball game football music film movie song friend family mother father brother sister son daughter baby child boy girl man woman person people teacher doctor nurse student cook waiter driver job work day week month year today tomorrow yesterday morning evening night hour minute time summer winter spring autumn monday tuesday wednesday thursday friday saturday sunday one two three four five six seven eight nine ten red blue green yellow black white brown pink grey happy sad tired hungry thirsty cold hot warm cool easy hard big small long short new old young fast slow good bad clean dirty open full beautiful nice cheap expensive busy free ready early late tall light dark left right near far here there outside up down first last always never sometimes often again now soon yes no please thanks hello sorry ask answer read write speak listen hear see look eat sleep wake walk run sit stand come go buy sell pay make take give bring get put find help call start stop finish like love want need know think learn study teach play live visit travel wait stay close wash cut try use sing dance laugh swim drive ride carry move meet remember forget understand choose change turn check send show tell say wear break fall hope agree enjoy`.split(' '));
+ const quickSentences=parsePairs(`
+Yemek hazır.|Dinner is ready.|The food is ready.|Food is ready.
+Çok açım.|I'm very hungry.|I am very hungry.
+Çok yorgunum.|I'm very tired.|I am very tired.
+Evdeyim.|I'm at home.|I am at home.
+İngilizce konuşuyorum.|I speak English.
+Kahve içiyorum.|I'm drinking coffee.|I am drinking coffee.
+Ben aşçıyım.|I'm a chef.|I am a chef.|I'm a cook.
+Bugün çalışıyorum.|I'm working today.|I work today.
+Seni seviyorum.|I love you.
+Bir köpeğim var.|I have a dog.
+Bir kedim var.|I have a cat.
+O benim arkadaşım.|He's my friend.|She's my friend.
+Bu çok güzel.|This is very nice.|It's very nice.
+Hava soğuk.|It's cold.|It is cold.
+Çok sıcak.|It's very hot.|It is very hot.
+Süt istiyorum.|I want milk.
+Suya ihtiyacım var.|I need water.
+Ben hazırım.|I'm ready.|I am ready.
+O nerede?|Where is he?|Where is she?|Where is it?
+Beni bekle.|Wait for me.
+Beni ara.|Call me.
+Kapıyı aç.|Open the door.
+Pencereyi kapat.|Close the window.
+Futbol severim.|I like football.|I love football.
+O çok hızlı.|He's very fast.|She's very fast.|It is very fast.
+Bu benim kitabım.|This is my book.
+Bu benim çantam.|This is my bag.
+Saat kaç?|What time is it?
+Nerede yaşıyorsun?|Where do you live?
+Burada yaşıyorum.|I live here.
+İşe gidiyorum.|I'm going to work.|I go to work.
+Çayı severim.|I like tea.|I love tea.
+Bugün mutluyum.|I'm happy today.|I am happy today.
+Bugün yağmur yağıyor.|It's raining today.|It is raining today.
+Bir biletim var.|I have a ticket.
+Burası çok güzel.|It's very nice here.
+Hazır mısın?|Are you ready?
+Yardım edebilir misin?|Can you help?|Can you help me?
+Ne istiyorsun?|What do you want?
+`);
+ const quickKitchen=parsePairs(`
+Ellerini yıka.|Wash your hands.
+Tavayı ısıt.|Heat the pan.
+Kapıyı kapat.|Close the door.
+Suyu kaynat.|Boil the water.
+Ekmeği kes.|Cut the bread.|Slice the bread.
+Eti kes.|Cut the meat.|Slice the meat.
+Tuzu ekle.|Add the salt.|Add salt.
+Şekeri ekle.|Add the sugar.|Add sugar.
+Sütü ekle.|Add the milk.|Add milk.
+Peyniri ekle.|Add the cheese.|Add cheese.
+Fırını aç.|Turn on the oven.
+Fırını kapat.|Turn off the oven.
+Masayı temizle.|Clean the table.
+Yemeği kontrol et.|Check the food.
+Çorbayı karıştır.|Stir the soup.
+Çorbanın tadına bak.|Taste the soup.
+Patatesleri yıka.|Wash the potatoes.
+Domatesleri kes.|Cut the tomatoes.|Slice the tomatoes.
+Soğanları doğra.|Chop the onions.|Cut the onions.
+Bana su getir.|Bring me water.
+Yemek hazır.|The food is ready.|Dinner is ready.
+Dikkat et!|Be careful!
+Bu çok sıcak.|It's very hot.|This is very hot.
+Bir tabak getir.|Bring a plate.
+Bana yardım et.|Help me.
+`);
+ const quickLength=q=>q.en.trim().split(/\s+/).length<=4;
+ const quickPool=()=>ENGLISH_WORDS.filter(w=>quickWords.has(w.en.toLowerCase())).map(w=>makeWord(w));
+
  const historyKey='english_studio_arena_recent_v5';
  let history=[];try{const a=JSON.parse(localStorage.getItem(historyKey)||'[]');if(Array.isArray(a))history=a.filter(Array.isArray).slice(0,6)}catch{}
  const qid=q=>q.id||(q.kind==='word'?'word:'+q.word:'en:'+arenaNorm(q.answer));
@@ -2852,12 +2925,12 @@ Yüzeyi dezenfekte et.|Sanitize the surface.|Sanitise the surface.
  window.makeArenaDeck=()=>{
    const picked=new Set();const recent=new Map();history.forEach((ids,i)=>ids.forEach(id=>{if(!recent.has(id))recent.set(id,i)}));
    const take=(pool,n)=>{const candidates=mix([...new Map(pool.map(q=>[qid(q),q])).values()]).filter(q=>!picked.has(qid(q)));candidates.sort((a,b)=>(recent.get(b.id)??99)-(recent.get(a.id)??99));const out=candidates.slice(0,n);out.forEach(q=>picked.add(qid(q)));return out};
-   const vocab=take(groups.review(),5);
-   const sentence=take(allSentences.filter(q=>q.en.split(' ').length<=7).map(makeOrder),3);
-   const kalip=take(groups.grammar().filter(q=>q.answer.split(' ').length<=7),3);
-   const dialog=take(groups.dialogue(),3);
-   const listen=take(groups.listening(),3);
-   const cook=take(groups.kitchen(),3);
+   const vocab=take(quickPool(),15).map((q,i)=>({...q,dir:i<10?1:0}));
+   const sentence=take(quickSentences.filter(quickLength).map(makeOrder),1);
+   const kalip=take(patterns.filter(quickLength).map(q=>makeText(q,'Kalıp')),1);
+   const dialog=take(dialogues.filter(q=>quickLength(q)&&q.cue.split(/\s+/).length<=6).map(makeDialogue),1);
+   const listen=take(uniquePairs([...quickSentences,...patterns]).filter(quickLength).map(makeListen),1);
+   const cook=take(quickKitchen.filter(quickLength).map(q=>makeText(q,'Mutfak')),1);
    return mix([...vocab,...sentence,...kalip,...dialog,...listen,...cook]);
  };
  const btn=(label,fn,cls='studio-primary')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b};
