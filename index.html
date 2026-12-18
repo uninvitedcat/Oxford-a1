@@ -6,7 +6,7 @@
     <title>English Studio</title>
     <meta name="apple-mobile-web-app-title" content="English Studio">
     <meta name="application-name" content="English Studio">
-    <meta name="studio-version" content="2026-12-18-friends-v6">
+    <meta name="studio-version" content="2026-12-18-holiday-v7">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta name="description" content="English Studio: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
@@ -99,7 +99,7 @@
         html.dark{color-scheme:dark;--parchment:17 26 21;--linen:25 37 31;--sand:48 68 57;--terracotta:224 138 108;--terracottaDark:201 115 90;--sage:143 191 159;--sageLight:30 56 42;--rust:226 125 108;--rustLight:58 36 32;--espresso:232 239 230;--taupe:157 176 163}
         html.dark body{background-color:rgb(var(--parchment));background-image:radial-gradient(at 10% 10%,rgba(143,191,159,.10) 0,transparent 50%),radial-gradient(at 90% 90%,rgba(91,140,110,.12) 0,transparent 50%);color:rgb(var(--espresso))}
         html.dark .boho-card{background-color:rgb(var(--linen));border-color:rgb(var(--sand));box-shadow:0 18px 40px -15px rgba(0,0,0,.55),0 4px 12px -2px rgba(0,0,0,.3)}
-        html.dark #dict-modal,html.dark #lb-modal{background-color:rgba(5,10,7,.65)}
+        html.dark #lb-modal{background-color:rgba(5,10,7,.65)}
         html.dark ::-webkit-scrollbar-track{background:rgb(var(--parchment))}
         html.dark ::-webkit-scrollbar-thumb{background:rgb(var(--sand))}
         html,body{overflow-x:hidden}
@@ -371,7 +371,78 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
 #friend-msg{font-size:12px;color:rgb(var(--taupe));min-height:20px;line-height:1.4}
 #d-friends{margin-top:9px}
 @media(max-width:420px){#lb-modal{padding:8px}#lb-modal .friend-modal-card{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.friend-actions .friend-btn{padding:7px 8px}.friend-code-box strong{font-size:14px}}
-</style></head>
+</style>
+<style>
+/* Seasonal appearance: one date-controlled class. No game or session changes. */
+.holiday-only{display:none}
+html.holiday{--parchment:247 242 231;--linen:255 252 245;--sand:224 210 189;--terracotta:151 58 66;--terracottaDark:119 43 53;--sage:58 99 75;--sageLight:230 239 225;--espresso:48 39 35;--taupe:111 94 78;--holiday-gold:#c7a46a;--holiday-green:#244c38;--holiday-wine:#813e43}
+html.holiday.dark{--parchment:18 31 26;--linen:28 43 34;--sand:66 83 66;--terracotta:218 137 137;--terracottaDark:186 98 102;--sage:158 196 158;--sageLight:40 67 48;--espresso:245 237 221;--taupe:181 185 162;--holiday-gold:#dfbc80}
+html.holiday body{background-color:rgb(var(--parchment));background-image:radial-gradient(ellipse at 0 10%,#b1bfa62b,transparent 40%),radial-gradient(ellipse at 95% 90%,#9e505012,transparent 50%);color:rgb(var(--espresso))}
+html.holiday.dark body{background-image:radial-gradient(ellipse at 0 10%,#9ebc9b12,transparent 40%),radial-gradient(ellipse at 95% 90%,#9e50501c,transparent 50%)}
+html.holiday #studio-header{background:rgb(var(--linen)/.95);border-color:rgb(var(--sand))}
+html.holiday .brand-mark{background:linear-gradient(145deg,#183c2c,#426349);color:#f4d6a0;box-shadow:inset 0 0 0 1px #ffffff20}
+html.holiday .nav-item.active{color:rgb(var(--sage));background:rgb(var(--sageLight))}
+html.holiday .holiday-garland{display:block;height:8px;width:100%;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 3px 4px at 8px 4px,#d6ad68 90%,transparent),radial-gradient(ellipse 3px 4px at 22px 4px,#a04c50 90%,transparent),radial-gradient(ellipse 3px 4px at 36px 4px,#769578 90%,transparent);background-size:44px 8px;opacity:.8}
+html.holiday .home-intro{position:relative;background:linear-gradient(110deg,rgb(var(--linen)),rgb(var(--sageLight)/.65));border:1px solid rgb(var(--sand));border-radius:19px;padding:16px 20px;overflow:hidden}
+html.holiday .home-intro .home-level{align-self:flex-start;flex:none;background:rgb(var(--linen)/.72)}
+html.holiday .ordinary-greeting{display:none}
+html.holiday .holiday-greeting{display:block;color:rgb(var(--taupe));font:500 13px/1.5 "Plus Jakarta Sans",sans-serif;margin-top:5px}
+html.holiday .holiday-greeting b{font:600 15px/1.4 Lora,Georgia,serif;color:rgb(var(--sage))}
+html.holiday .destination{border:1px solid #dfb97b55;box-shadow:0 7px 20px #36443117}
+html.holiday .arena-destination{background:linear-gradient(145deg,#183f2c,#3a6247);color:#fff8e8}
+html.holiday .learn-destination{background:linear-gradient(145deg,#75383d,#a35755);color:#fff4e2}
+html.holiday .destination-icon{background:#fff8e31f;border:1px solid #efd3a144;color:#ffe1a8}
+html.holiday .destination:after{content:none}
+html.holiday .destination:before,html.holiday #d-lobby:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle at 12% 17%,#fff9e5b0 0 1px,transparent 2px),radial-gradient(circle at 85% 24%,#fff9e57a 0 1px,transparent 2px),radial-gradient(circle at 57% 81%,#fff9e557 0 1.5px,transparent 2.5px),radial-gradient(circle at 32% 65%,#f6dfaa80 0 1px,transparent 2px);background-size:115px 103px,141px 129px,164px 145px,191px 173px;opacity:.65;animation:holiday-snow 12s linear infinite}
+@keyframes holiday-snow{0%{background-position:0 0,0 0,0 0,0 0}100%{background-position:0 103px,0 129px,0 145px,0 173px}}
+html.holiday .holiday-ornaments{display:block;position:absolute;right:16px;top:0;width:104px;height:98px;pointer-events:none;opacity:.92}
+.holiday-ornaments i{position:absolute;top:0;left:var(--x);height:var(--drop);width:1px;background:#efcf9a91}
+.holiday-ornaments i:after{content:"";position:absolute;left:50%;bottom:calc(var(--ball) * -.8);transform:translateX(-50%);width:var(--ball);height:var(--ball);border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff6d0a0 0 8%,transparent 28%),linear-gradient(135deg,var(--a),var(--b));border:1px solid #ffedbf70;box-shadow:0 2px 8px #1a29192b}
+.holiday-ornaments i:before{content:"";position:absolute;left:-3px;bottom:-3px;width:7px;height:5px;background:#cfaa70;border-radius:2px}
+html.holiday .grove-card,html.holiday .daily-panel,html.holiday .study-tile,html.holiday .boho-card,html.holiday .arena-panel,html.holiday .arena-lobby,html.holiday .arena-scoreboard{background-color:rgb(var(--linen));border-color:rgb(var(--sand))}
+html.holiday .grove-card{background-image:radial-gradient(ellipse at 3% 60%,rgb(var(--sageLight)),transparent 47%);border-color:var(--holiday-gold)}
+html.holiday .grove-tree:after{content:"";position:absolute;inset:5% -4% 9%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 23% 24%,#efce86 0 2px,transparent 6px),radial-gradient(circle at 71% 21%,#fff0be 0 2px,transparent 6px),radial-gradient(circle at 80% 54%,#d99a72 0 2px,transparent 6px),radial-gradient(circle at 15% 62%,#f0cf88 0 2px,transparent 6px),radial-gradient(circle at 48% 11%,#f3d087 0 1.5px,transparent 5px);opacity:.9}
+html.holiday .grove-track i,html.holiday #studio-daily-bar{background:linear-gradient(90deg,#527d5a,#b9a05e)}
+html.holiday .tile-icon.sand{background:#f2e6c9;color:#775933}html.holiday .tile-icon.clay{background:#efd9d4;color:#893d43}html.holiday .tile-icon.sage{background:#dfebda;color:#365b41}html.holiday .tile-icon.rose{background:#f1d9d7;color:#893e46}
+html.holiday.dark .tile-icon.sand{background:#514830;color:#f1d59b}html.holiday.dark .tile-icon.clay,html.holiday.dark .tile-icon.rose{background:#54383b;color:#f0b8ac}html.holiday.dark .tile-icon.sage{background:#354e3b;color:#c2dfb7}
+html.holiday #learning-studio .studio-primary,html.holiday .arena-primary,html.holiday .friend-btn.friend-primary{background:#31553c;color:#fff8e9;border-color:#31553c}
+html.holiday #studio-workspace,html.holiday .friend-modal-card{border-top:3px solid var(--holiday-gold)}
+html.holiday #duel-modal{background:radial-gradient(ellipse at 10% 0%,rgb(var(--sageLight)),transparent 54%),rgb(var(--parchment))}
+html.holiday .arena-top strong{color:rgb(var(--sage))}
+html.holiday .arena-top strong:after{content:" ✧";color:var(--holiday-gold)}
+html.holiday #d-lobby{position:relative;isolation:isolate;overflow:auto;background-image:linear-gradient(160deg,rgb(var(--sageLight)/.9),transparent 46%)}
+html.holiday #d-lobby:before{background-image:radial-gradient(circle at 10% 20%,#c7a46a80 0 1px,transparent 2px),radial-gradient(circle at 70% 55%,#b6855e65 0 1px,transparent 2px);opacity:.55}
+html.holiday .lobby-emblem{background:linear-gradient(135deg,#244c38,#426b4d);color:#ffe7ac;border:1px solid #d3b477}
+html.holiday .holiday-lobby-note{display:block;margin:0 0 9px;font:600 15px Lora,Georgia,serif;color:rgb(var(--sage))}
+html.holiday .arena-question{border-top:3px solid var(--holiday-gold)}
+html.holiday .arena-scoreboard{border-color:var(--holiday-gold)}
+html.holiday .arena-clock{background:rgb(var(--sageLight))}
+html.holiday .arena-clock.urgent{background:rgb(var(--rustLight));color:rgb(var(--rust))}
+html.holiday .arena-time-track #d-timebar{background:linear-gradient(90deg,#b79a61,#b54f55)}
+html.holiday #arena-season.spring .season-particle:nth-child(3n){background:#e8c47b;box-shadow:3px 0 #e8c47b,-3px 0 #e8c47b,0 3px #e8c47b,0 -3px #e8c47b}
+@media(max-width:700px){html.holiday .home-intro{padding:12px 13px;gap:8px}html.holiday .holiday-greeting{font-size:11px}html.holiday .holiday-greeting b{font-size:13px}html.holiday .holiday-ornaments{right:3px;top:0;transform:scale(.62);transform-origin:top right;opacity:.8}html.holiday .destination-description{max-width:100%}html.holiday .home-intro .home-level{padding:5px 8px;font-size:10px}}
+@media(max-width:360px){html.holiday .holiday-ornaments{transform:scale(.47)}}
+@media(prefers-reduced-motion:reduce){html.holiday .destination:before,html.holiday #d-lobby:before{animation:none}}
+</style>
+<script>
+/* Seasonal theme ends on 8 January 2027 at 00:00 Turkey time. Set enabled=false to end sooner. */
+(function(){
+ const enabled=true, start=Date.parse('2026-12-18T00:00:00+03:00'), end=Date.parse('2027-01-08T00:00:00+03:00');
+ const root=document.documentElement;
+ function syncHoliday(){
+   const now=Date.now(), active=enabled&&now>=start&&now<end;
+   root.classList.toggle('holiday',active);
+   const meta=document.querySelector('meta[name="theme-color"]');
+   if(meta)meta.setAttribute('content',root.classList.contains('dark')?(active?'#121f1a':'#111a15'):(active?'#f7f2e7':'#f7f3eb'));
+ }
+ syncHoliday();
+ window.addEventListener('pageshow',syncHoliday);
+ document.addEventListener('visibilitychange',syncHoliday);
+ document.addEventListener('DOMContentLoaded',()=>{const btn=document.getElementById('theme-toggle');if(btn)btn.addEventListener('click',()=>setTimeout(syncHoliday,0));});
+ setInterval(syncHoliday,60000);
+})();
+</script>
+</head>
 <body class="studio-active font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
     <!-- Dekoratif Bohem Botanik Çizimler (Arka Plan Köşeleri) -->
@@ -399,7 +470,6 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         </button>
         <div class="nav-links">
           <button id="nav-home" type="button" class="nav-item active">Atölye</button>
-          <button id="btn-open-dict" type="button" class="nav-item">Sözlük</button>
           <button id="btn-open-duel" type="button" class="nav-item">Düello</button>
           <button id="btn-open-lb" type="button" class="nav-item">Arkadaşlar<span id="friend-dot" class="friend-dot" hidden aria-label="Yeni davet veya istek"></span></button>
         </div>
@@ -408,6 +478,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
           <button id="nav-profile" type="button" class="profile-button" aria-label="Profili düzenle"><span id="nav-avatar">🦊</span><span id="nav-name">Misafir</span></button>
         </div>
       </div>
+      <div class="holiday-garland holiday-only" aria-hidden="true"></div>
       <span id="total-vocab-count" class="hidden"></span><span id="high-score-display" class="hidden">0</span>
     </header>
 
@@ -556,13 +627,13 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
     <!-- Yeni A1-A2 Öğrenme Atölyesi -->
     <section id="learning-studio" aria-label="Öğrenme Atölyesi">
       <div id="studio-home">
-        <div class="home-intro"><div><h1 id="studio-greeting">Merhaba!</h1><p>Bugün nasıl pratik yapmak istersin?</p></div><span class="home-level">A1–A2</span></div>
+        <div class="home-intro"><div><h1 id="studio-greeting">Merhaba!</h1><p class="ordinary-greeting">Bugün nasıl pratik yapmak istersin?</p><p class="holiday-greeting holiday-only"><b>Happy New Year!</b> · Yeni yılda İngilizcen yeşersin.</p></div><span class="home-level">A1–A2</span></div>
         <div class="home-destinations">
-          <button type="button" data-mode="duel" class="destination arena-destination">
+          <button type="button" data-mode="duel" class="destination arena-destination"><span class="holiday-ornaments holiday-only" aria-hidden="true"><i style="--x:17%;--drop:30px;--ball:18px;--a:#e5c78a;--b:#aa7943"></i><i style="--x:52%;--drop:57px;--ball:25px;--a:#d6b375;--b:#90683c"></i><i style="--x:85%;--drop:22px;--ball:16px;--a:#e7b7a1;--b:#a85254"></i></span>
             <span class="destination-icon" aria-hidden="true">⚔</span><span class="destination-kicker">ARKADAŞLARLA</span><strong>Düello</strong><span class="destination-description">Canlı yarış, kelime ve konuşma kalıpları.</span>
             <span class="destination-meta">20 soru · 20 sn</span><span class="destination-cta">Arenaya gir <span aria-hidden="true">→</span></span>
           </button>
-          <button type="button" data-mode="learn" class="destination learn-destination">
+          <button type="button" data-mode="learn" class="destination learn-destination"><span class="holiday-ornaments holiday-only" aria-hidden="true"><i style="--x:17%;--drop:30px;--ball:18px;--a:#e5c78a;--b:#aa7943"></i><i style="--x:52%;--drop:57px;--ball:25px;--a:#d6b375;--b:#90683c"></i><i style="--x:85%;--drop:22px;--ball:16px;--a:#e7b7a1;--b:#a85254"></i></span>
             <span class="destination-icon" aria-hidden="true">✳</span><span class="destination-kicker">KENDİ HIZINDA</span><strong>Öğren</strong><span class="destination-description">Dinle, sesli tekrar et, İngilizce cümle kur.</span>
             <span class="destination-meta">Kendi hızında geliş</span><span class="destination-cta">Pratiğe başla <span aria-hidden="true">→</span></span>
           </button>
@@ -615,7 +686,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
           <div class="arena-time-track"><div id="d-timebar"></div></div>
         </div>
         <div id="d-lobby" class="arena-lobby">
-          <div class="lobby-hero"><div aria-hidden="true" class="lobby-emblem">⚔</div><h2>Arkadaşına meydan oku.</h2><p>20 kısa pratik, her biri 20 saniye. İngilizceyi hatırla, söyle ve yaz. Hızlı doğru cevaplarla puan topla.</p></div>
+          <div class="lobby-hero"><div aria-hidden="true" class="lobby-emblem">⚔</div><p class="holiday-lobby-note holiday-only">Happy New Year!</p><h2>Arkadaşına meydan oku.</h2><p>20 kısa pratik, her biri 20 saniye. İngilizceyi hatırla, söyle ve yaz. Hızlı doğru cevaplarla puan topla.</p></div>
           <div class="lobby-chips"><span>Kelime</span><span>Cümle</span><span>Kalıp</span><span>Konuşma</span><span>Dinleme</span><span>Mutfak</span></div>
           <button id="d-host" type="button" class="arena-primary">Yeni oda oluştur</button><button id="d-friends" type="button" class="arena-secondary">Arkadaşıma düello daveti gönder</button>
           <div class="lobby-sep">veya arkadaşının odasına katıl</div>
@@ -642,29 +713,6 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
             <div class="p-5 pb-3 flex items-center justify-between"><h2 class="font-serif text-xl font-bold text-espresso">Arkadaşlar</h2><button id="lb-close" type="button" class="text-taupe hover:text-espresso text-2xl leading-none px-2" aria-label="Kapat">×</button></div>
             <div id="lb-account" class="px-5 pb-3"></div>
             <div id="lb-list" class="px-5 pb-5 overflow-y-auto"></div>
-        </div>
-    </div>
-
-    <!-- Tüm Kelime Listesi Modalı -->
-    <div id="dict-modal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="boho-card w-full max-w-2xl max-h-[82vh] rounded-3xl flex flex-col overflow-hidden">
-            <div class="p-5 border-b border-sand flex items-center justify-between gap-3 bg-linen">
-                <div>
-                    <h3 class="font-serif text-xl font-bold text-espresso">Sözlük</h3>
-                    <p class="text-xs text-taupe">İngilizce veya Türkçe kelime ara.</p>
-                </div>
-                <button id="btn-close-dict" type="button" class="p-2 rounded-xl hover:bg-parchment text-taupe hover:text-espresso transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-            <div class="p-4 bg-parchment/50 border-b border-sand">
-                <input type="text" id="dict-search" placeholder="İngilizce veya Türkçe kelime ara..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-sand text-sm focus:outline-none focus:border-terracotta">
-            </div>
-            <div id="dict-list-container" class="p-4 overflow-y-auto divide-y divide-sand/60 text-sm">
-                <!-- Kelimeler JS ile listelenecek -->
-            </div>
         </div>
     </div>
 
@@ -1639,13 +1687,6 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         const mistakesSummaryEl = document.getElementById("mistakes-summary");
         const mistakesListEl = document.getElementById("mistakes-list");
 
-        // Sözlük Modal Elemanları
-        const dictModalEl = document.getElementById("dict-modal");
-        const btnOpenDictEl = document.getElementById("btn-open-dict");
-        const btnCloseDictEl = document.getElementById("btn-close-dict");
-        const dictSearchEl = document.getElementById("dict-search");
-        const dictListContainerEl = document.getElementById("dict-list-container");
-
         // Fisher-Yates Karıştırma Algoritması (Her açılışta ve her oyunda tamamen rastgele sıra)
         function shuffleArray(array) {
             const arr = [...array];
@@ -1931,24 +1972,6 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
             }
         }
 
-        // Tam Sözlük Listesini Render Et
-        function renderDictionary(filter = "") {
-            const q = normTR(filter);
-            const filtered = ENGLISH_WORDS.filter(w => normTR(w.en).includes(q) || normTR(w.m.join(" ")).includes(q));
-
-            if (filtered.length === 0) {
-                dictListContainerEl.innerHTML = `<p class="text-center text-taupe py-6">Aramana uygun kelime bulunamadı.</p>`;
-                return;
-            }
-
-            dictListContainerEl.innerHTML = filtered.map((w, idx) => `
-                <div class="py-2.5 px-2 flex items-center justify-between hover:bg-parchment/60 rounded-lg transition">
-                    <span class="font-serif font-semibold text-espresso text-base">${w.en}${isLearned(w.en) ? ' <span class="text-sage text-sm">✓</span>' : ''}</span>
-                    <span class="text-taupe font-medium text-right text-sm max-w-[65%]">${esc(w.m.join(" · "))}</span>
-                </div>
-            `).join("");
-        }
-
         // Olay Dinleyicileri (Event Listeners)
         answerFormEl.addEventListener("submit", (e) => {
             e.preventDefault();
@@ -1961,7 +1984,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
 
         // Cevap verildikten sonra Enter tuşuna tekrar basınca sonraki soruya geç
         document.addEventListener("keydown", (e) => {
-            if (!document.body.classList.contains("studio-active") && !document.body.classList.contains("duel-open") && e.key === "Enter" && !e.isComposing && isAnswered && e.target === answerInputEl && !quizCardEl.classList.contains("hidden") && !document.querySelector("#welcome-modal:not(.hidden), #dict-modal:not(.hidden), #lb-modal:not(.hidden)")) {
+            if (!document.body.classList.contains("studio-active") && !document.body.classList.contains("duel-open") && e.key === "Enter" && !e.isComposing && isAnswered && e.target === answerInputEl && !quizCardEl.classList.contains("hidden") && !document.querySelector("#welcome-modal:not(.hidden), #lb-modal:not(.hidden)")) {
                 e.preventDefault();
                 goToNextQuestion();
             }
@@ -1970,29 +1993,6 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
         restartBtnEl.addEventListener("click", () => {
             nextBtnEl.textContent = "Sonraki Kelime →";
             startNewGame();
-        });
-
-        // Sözlük Modal Kontrolleri
-        btnOpenDictEl.addEventListener("click", () => {
-            renderDictionary();
-            dictSearchEl.value = "";
-            dictModalEl.classList.remove("hidden");
-            setTimeout(() => dictSearchEl.focus(), 50);
-        });
-
-        btnCloseDictEl.addEventListener("click", () => {
-            dictModalEl.classList.add("hidden");
-            if (!document.body.classList.contains("studio-active") && !isAnswered) answerInputEl.focus();
-        });
-
-        dictModalEl.addEventListener("click", (e) => {
-            if (e.target === dictModalEl) {
-                dictModalEl.classList.add("hidden");
-            }
-        });
-
-        dictSearchEl.addEventListener("input", (e) => {
-            renderDictionary(e.target.value);
         });
 
         // Başlangıçta oyunu başlat
@@ -2360,7 +2360,7 @@ body.studio-keyboard #studio-content .practice-tool{min-height:34px;padding:6px 
                 if (performance.now() - lastFocusAt < 600) return;   // odaklanan dokunuşun kendi tıklaması sayılmaz
                 if (e.target.closest("button, a, input, label, textarea, select")) return;
                 if (document.body.classList.contains("duel-open") || quizCardEl.classList.contains("hidden")) return;
-                if (document.querySelector("#welcome-modal:not(.hidden), #dict-modal:not(.hidden), #lb-modal:not(.hidden)")) return;
+                if (document.querySelector("#welcome-modal:not(.hidden), #lb-modal:not(.hidden)")) return;
                 if (coarse && document.activeElement === answerInputEl) answerInputEl.blur();   // dokununca diğer bölümler geri gelir
                 else answerInputEl.focus();
             });
@@ -2934,7 +2934,7 @@ Yüzeyi dezenfekte et.|Sanitize the surface.|Sanitise the surface.
 (()=>{const version=document.querySelector('meta[name="studio-version"]').content;let busy=false,last=0;const current=new URL(location.href);if(current.searchParams.has('_studio_check')){current.searchParams.delete('_studio_check');history.replaceState(null,'',current.href)}
 async function refreshCheck(){if(busy||document.hidden||Date.now()-last<15000)return;last=Date.now();busy=true;
  try{const u=new URL(location.href);u.searchParams.set('_studio_check',String(Date.now()));const response=await fetch(u,{cache:'no-store'});if(!response.ok)return;const html=await response.text();const match=html.match(/<meta name="studio-version" content="([^"]+)"/);if(!match||match[1]===version)return;
- const idle=document.body.classList.contains('studio-active')&&!document.getElementById('studio-home').classList.contains('hidden')&&!document.querySelector('#duel-modal:not(.hidden),#welcome-modal:not(.hidden),#lb-modal:not(.hidden),#dict-modal:not(.hidden)');
+ const idle=document.body.classList.contains('studio-active')&&!document.getElementById('studio-home').classList.contains('hidden')&&!document.querySelector('#duel-modal:not(.hidden),#welcome-modal:not(.hidden),#lb-modal:not(.hidden)');
  if(idle){location.replace(u.href);return;}
  if(!document.getElementById('studio-update')){const b=document.createElement('button');b.id='studio-update';b.textContent='Yeni sürüm hazır · yenile';b.onclick=()=>{if(document.body.classList.contains('duel-open')){toast('Düello bitince güncelleyebilirsin.');return;}location.replace(u.href)};document.body.append(b);}
  }catch{}finally{busy=false;}}
