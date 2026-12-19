@@ -6,7 +6,7 @@
     <title>VocabTree</title>
     <meta name="apple-mobile-web-app-title" content="VocabTree">
     <meta name="application-name" content="VocabTree">
-    <meta name="studio-version" content="2026-12-19-mobile-v12">
+    <meta name="studio-version" content="2026-12-19-mobile-v13">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta name="description" content="VocabTree: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
@@ -427,7 +427,7 @@ html.holiday #arena-season.spring .season-particle:nth-child(3n){background:#e8c
 <script>
 /* Seasonal theme ends on 8 January 2027 at 00:00 Turkey time. Set enabled=false to end sooner. */
 (function(){
- const enabled=true, start=Date.parse('2026-12-18T00:00:00+03:00'), end=Date.parse('2027-01-08T00:00:00+03:00');
+ const enabled=false, start=Date.parse('2026-12-18T00:00:00+03:00'), end=Date.parse('2027-01-08T00:00:00+03:00');
  const root=document.documentElement;
  function syncHoliday(){
    const now=Date.now(), active=enabled&&now>=start&&now<end;
@@ -562,7 +562,7 @@ body.arena-compact #duel-modal .arena-question{padding:8px}body.arena-compact .a
 .home-intro{margin-bottom:12px;padding-bottom:12px}.home-intro h1{font-size:30px}.home-destinations .destination{min-height:155px;padding:17px}.destination>strong{font-size:31px}.destination-meta{margin:3px 0 8px}.destination-cta{margin-top:auto}.vt-progress-grid{margin-top:12px}.study-tile{min-height:100px;position:relative;gap:9px}.tile-bottom{border:0;padding:0;position:absolute;bottom:12px;right:12px}.tile-title{padding-right:15px}.tile-level{font-size:9px}.vt-tree-art{width:100%;height:100%;max-width:180px}.grove-tree:before{display:none}.grove-card #grove-art{background:transparent}.grove-card .grove-tree{width:130px;height:130px}.arena-result .grove-tree{width:125px;height:125px}.nav-item svg{width:21px;height:21px}.nav-item{display:flex;align-items:center;justify-content:center;gap:6px}.vt-invite{display:flex;align-items:center;gap:8px;background:rgb(var(--linen));border:1px solid rgb(var(--sage));border-radius:13px;padding:12px;margin-bottom:9px}.vt-invite>div{flex:1;min-width:0}.vt-invite strong,.vt-invite small{display:block;overflow-wrap:anywhere}.vt-invite small{font-size:12px;color:rgb(var(--taupe))}.vt-invite .friend-btn{min-height:42px}.vt-invite .friend-btn:last-child{font-size:20px;min-width:42px}.vt-invite .friend-primary{background:#244b3b;color:#fff8e8}#vt-home-notice:not([hidden]){padding:9px;font-size:13px}#vt-home-invites[hidden],#vt-home-notice[hidden]{display:none!important}.lobby-chips{grid-template-columns:1fr 1fr}.lobby-hero h2{margin-bottom:8px}.lobby-emblem{width:40px;height:40px}.lobby-sep{font-size:12px}.friend-code-box{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.friend-code-box p{grid-column:1/-1;margin:0}.friend-code-box br{display:none}.friend-code-box .friend-btn{margin:0}.friend-code-box strong{font-size:12px;letter-spacing:0}.friend-row .friend-btn{min-height:40px}.friend-row .friend-btn[data-friend-action=remove]{font-size:20px}.friend-section h3{font-size:13px}.arena-question #d-context:empty,.arena-feedback:empty{display:none}.arena-game{gap:6px}#d-form{flex-shrink:0}#d-input{min-width:0}#d-send{white-space:nowrap}.practice-context:empty{display:none}button,input{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
 @media(max-width:700px){body.studio-active:not(.studio-keyboard):not(.duel-open){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}.studio-nav{display:flex;justify-content:space-between;min-height:60px}.nav-links{position:fixed;bottom:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));background:rgb(var(--linen));border-top:1px solid rgb(var(--sand))}.nav-item{flex-direction:column;gap:3px;min-height:51px;font-size:10px;border-radius:10px}.nav-item.active{box-shadow:none}.nav-item svg{width:23px;height:23px}.friend-dot{top:5px;right:25%}#learning-studio{padding:16px 14px 18px}.home-intro h1{font-size:25px}.home-intro{padding-bottom:10px}.home-destinations .destination{min-height:146px;padding:13px}.destination>strong{font-size:27px}.destination-icon{margin-bottom:5px}.destination-meta{font-size:10px}.destination-cta{min-height:34px}.grove-card .grove-tree{width:105px;height:105px}.grove-card,html.holiday .grove-card{grid-template-columns:105px 1fr}.study-tile{min-height:105px;padding:12px}.tile-title{font-size:14px}.tile-icon{width:33px;height:33px}.studio-section-head{margin:17px 0 9px}.studio-section-head h2{font-size:20px}#lb-modal{padding:0!important;align-items:flex-end}#lb-modal .friend-modal-card{width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px));border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}.arena-top{margin-bottom:6px}.arena-question,html.holiday .arena-question{padding:12px}.arena-question h2{font-size:24px}.arena-kind{margin-bottom:5px}.arena-scoreboard{margin-bottom:5px}.arena-player>strong{font-size:23px}.arena-clock strong{font-size:23px}.arena-result .grove-tree{width:100px;height:100px}body.studio-keyboard .nav-links,body.duel-open .nav-links{display:none!important}body.studio-keyboard #studio-workspace{padding:8px}body.studio-keyboard .practice-cue{font-size:21px}}
 @media(max-height:500px){.arena-question,html.holiday .arena-question{padding:7px}.arena-question h2{font-size:19px}.arena-scoreboard{padding:5px 8px 9px}.arena-player>strong{font-size:18px}.arena-clock strong{font-size:19px}#d-form{margin:0}.arena-game{gap:3px}}
-</style></head>
+</style><style>.holiday-snow-screen{display:none!important}#avatar-grid button,#p-avatar,#nav-avatar,#d-me-av,#d-opp-av,.vt-wait-avatar{font-family:Georgia,serif;color:rgb(var(--sage));background:rgb(var(--sageLight));font-variant-emoji:text}#avatar-grid button{min-height:48px;border-radius:12px}#friend-code{font-size:22px;letter-spacing:.13em}#friend-input{font-size:16px}#d-input,#answer-input,.studio-input{font-size:16px!important}#duel-modal{overscroll-behavior:contain}#d-options button{touch-action:manipulation;min-height:44px} @media(max-height:500px){#d-options button{min-height:32px;padding-block:4px}} </style></head>
 <body class="studio-active font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
     <!-- Dekoratif Bohem Botanik Çizimler (Arka Plan Köşeleri) -->
@@ -2137,7 +2137,7 @@ body.arena-compact #duel-modal .arena-question{padding:8px}body.arena-compact .a
         // Oyuncu profili, rütbe, günlük hedef, rozet
         const PROFILE_KEY = "oxford_a1_boho_profile";
         const DAILY_GOAL = 20;
-        const AVATARS = ["🦊", "🐼", "🦉", "🐱", "🐢", "🦋", "🐙", "🦄"];
+        const AVATARS = ["❋", "☘", "✦", "☾", "◈", "❧", "✺", "☀"];
         
         const BADGES = { first10: "İlk kelimeler öğrenildi", learned100: "Kelime dağarcığı gelişti", combo10: "Doğru cevap serisi", daily: "İlk günlük hedef" };
         let profile = null;
@@ -2381,7 +2381,7 @@ body.arena-compact #duel-modal .arena-question{padding:8px}body.arena-compact .a
         const friendButton=(label,action,id,primary=false)=>'<button type="button" class="friend-btn '+(primary?'friend-primary':'')+'" data-friend-action="'+action+'" data-id="'+esc(id||'')+'">'+label+'</button>';
         function paintFriends(s){
             if(!friendsVisible())return;
-            fr('friend-code').textContent=s.code||'—';
+            fr('friend-code').textContent=s.code?.slice(0,8)||'—';
             const incoming=s.friends.filter(f=>f.status==='pending'&&f.incoming),outgoing=s.friends.filter(f=>f.status==='pending'&&!f.incoming),accepted=s.friends.filter(f=>f.status==='accepted');
             fr('friend-invites').innerHTML=s.invites.length?'<h3>Düello davetleri</h3>'+s.invites.map(f=>friendRow(f,friendButton('Katıl','join',f.id,true)+friendButton('Reddet','declineDuel',f.id))).join(''):'';
             fr('friend-requests').innerHTML=incoming.length||outgoing.length?'<h3>Arkadaşlık istekleri</h3>'+incoming.map(f=>friendRow(f,friendButton('Kabul et','accept',f.id,true)+friendButton('Reddet','decline',f.id))).join('')+outgoing.map(f=>friendRow(f,'<small>Bekliyor</small>'+friendButton('İptal','remove',f.id))).join(''):'';
@@ -2402,14 +2402,14 @@ body.arena-compact #duel-modal .arena-question{padding:8px}body.arena-compact .a
         function openFriends(){if(document.activeElement)document.activeElement.blur();fr('lb-modal').classList.remove('hidden');renderLb();}
         async function doFriendAction(action,id){
             if(friendActionBusy||!session)return;
-            if(action==='copy'){const code=friendSnapshot?.code;if(!code)return;try{await navigator.clipboard.writeText(code);friendNotice('Arkadaş kodun kopyalandı.');}catch{friendNotice('Kodu seçip paylaşabilirsin.');}return;}
+            if(action==='copy'){const code=friendSnapshot?.code?.slice(0,8);if(!code)return;try{await navigator.clipboard.writeText(code);friendNotice('Arkadaş kodun kopyalandı.');}catch{friendNotice('Kodu seçip paylaşabilirsin.');}return;}
             if(action==='challenge'){if(!friendSnapshot?.friends.some(f=>f.id===id&&f.status==='accepted'))return;fr('lb-modal').classList.add('hidden');duelOpen();duelHost(id);return;}
             if(action==='remove'&&friendSnapshot?.friends.some(f=>f.id===id&&f.status==='accepted')&&!confirm('Bu kişiyi arkadaşlarından kaldırmak istiyor musun?'))return;
             friendActionBusy=true;const uid=session.user_id;let joinRoom=null;
             try{
                 if(action==='add'){
                     const code=fr('friend-input').value.replace(/[^a-f0-9]/gi,'').toUpperCase();
-                    if(!/^[A-F0-9]{16}$/.test(code)){friendNotice('Arkadaşının 16 karakterli kodunu gir.');return;}
+                    if(!/^(?:[A-F0-9]{8}|[A-F0-9]{16})$/.test(code)){friendNotice('8 karakterli arkadaş kodunu gir.');return;}
                     await friendRpc('studio_friend_request',{p_code:code});fr('friend-input').value='';friendNotice('Arkadaşlık isteği gönderildi.');
                 }else if(action==='accept'||action==='decline'){await friendRpc('studio_friend_reply',{p_id:id,p_accept:action==='accept'});friendNotice(action==='accept'?'Arkadaşın eklendi.':'İstek reddedildi.');}
                 else if(action==='remove'){await friendRpc('studio_friend_remove',{p_id:id});friendNotice('Kaldırıldı.');}
