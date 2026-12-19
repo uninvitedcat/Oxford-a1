@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>English Studio</title>
-    <meta name="apple-mobile-web-app-title" content="English Studio">
-    <meta name="application-name" content="English Studio">
-    <meta name="studio-version" content="2026-12-18-quick-duel-v9">
+    <title>VocabTree</title>
+    <meta name="apple-mobile-web-app-title" content="VocabTree">
+    <meta name="application-name" content="VocabTree">
+    <meta name="studio-version" content="2026-12-19-brand-v10">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-    <meta name="description" content="English Studio: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
+    <meta name="description" content="VocabTree: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
     <style>body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -471,6 +471,34 @@ html.holiday .arena-result .grove-tree.spring .holiday-tree-image{animation:holi
 body.studio-keyboard .holiday-snow-screen i:nth-child(n+15),body.arena-compact .holiday-snow-screen i:nth-child(n+15){display:none}
 @media(prefers-reduced-motion:reduce){.holiday-snow-screen{display:none!important}html.holiday .arena-result .grove-tree.spring .holiday-tree-image{animation:none}}
 </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23244b3b%22%2F%3E%3Cpath%20d%3D%22M24%2038V19m0%209C12%2028%2010%2020%2011%2013c8%200%2013%205%2013%2015Zm0-5C24%2013%2030%209%2038%209c1%209-5%2015-14%2014Z%22%20stroke%3D%22%23f3e7cc%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M17%2038h14%22%20stroke%3D%22%23d6b47b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"><style id="vocabtree-design">
+/* VocabTree design system — presentation only, game logic unchanged */
+:root{--vt-radius:16px;--vt-shadow:0 8px 28px #263a2910}
+body{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.012em}
+button,input{font-family:inherit}button:focus-visible,input:focus-visible{outline:3px solid #b28a50;outline-offset:3px}
+#studio-header{border-bottom:1px solid rgb(var(--sand));box-shadow:none}
+.studio-nav{max-width:1080px;min-height:70px}
+.studio-brand .brand-mark{background:none;border:0;box-shadow:none;width:44px;height:44px;padding:0;display:block}
+.brand-mark svg{width:100%;height:100%}.brand-type strong{font:700 23px/1.1 Lora,Georgia,serif;letter-spacing:-.055em}.brand-type small{font-size:10px;letter-spacing:.04em}
+.nav-item{border-radius:9px;font-weight:600;min-height:44px}.nav-item.active{background:rgb(var(--sageLight));color:rgb(var(--espresso))}
+#learning-studio{max-width:1080px;margin-inline:auto}
+.home-intro{margin-bottom:22px}.home-intro h1{font-weight:600;letter-spacing:-.045em}.home-intro p{line-height:1.6}
+.home-destinations{gap:16px}.destination{border-radius:var(--vt-radius);padding:26px;min-height:250px;box-shadow:var(--vt-shadow);text-align:left}
+.destination>strong{letter-spacing:-.045em;font-weight:600}.destination-description{line-height:1.55;max-width:30ch}.destination-kicker{letter-spacing:.13em;font-size:10px}.destination-icon{border-radius:10px}.destination-cta{border-radius:8px;min-height:40px;font-weight:700}.destination-meta{opacity:.85}
+.grove-card{border-radius:var(--vt-radius);padding:20px;gap:22px;box-shadow:var(--vt-shadow)}.grove-card h2{letter-spacing:-.035em}.grove-track,.daily-progress{height:5px;border-radius:4px}
+.daily-panel,.study-tile,.boho-card{border-radius:var(--vt-radius);box-shadow:var(--vt-shadow)}
+.study-grid{gap:12px}.study-tile{min-height:174px;padding:20px;transition:border-color .18s,transform .18s}.tile-icon{border-radius:9px}.tile-title{font-weight:700;letter-spacing:-.025em}.tile-desc{line-height:1.55}.tile-bottom{border-top:1px solid rgb(var(--sand));padding-top:12px}.studio-section-head{margin-top:30px}.studio-section-head h2{letter-spacing:-.035em}
+#studio-workspace{max-width:680px;margin-inline:auto}.workspace-heading{border-bottom:1px solid rgb(var(--sand));padding-bottom:16px}.studio-input,#answer-input,#d-input,#d-code-input{border-radius:10px;font-size:16px}.studio-primary,.back-btn,.friend-btn{border-radius:10px;min-height:44px}
+#duel-modal .arena-shell{width:min(100%,620px);padding-inline:22px}.arena-top{border-bottom:1px solid rgb(var(--sand));margin-bottom:14px}.arena-top strong{font:600 19px Lora,Georgia,serif;letter-spacing:-.03em}.arena-top button{border-radius:10px}
+.arena-lobby,.arena-panel,.arena-scoreboard{border-radius:var(--vt-radius);box-shadow:var(--vt-shadow)}
+.arena-lobby{padding:24px}.lobby-hero{text-align:left}.lobby-hero h2{font:600 clamp(26px,5vw,36px)/1.18 Lora,Georgia,serif;letter-spacing:-.045em}.lobby-hero p{line-height:1.55}.lobby-emblem{margin:0 0 14px;border-radius:12px}.lobby-chips{justify-content:flex-start}.lobby-chips span{border-radius:6px;font-size:11px}.arena-primary,.arena-secondary{border-radius:10px;min-height:48px;box-shadow:none}.arena-primary{background:#284b3b;color:#fff8e9}.arena-secondary{border:1px solid rgb(var(--sand))}.arena-join{gap:8px}.arena-join input{letter-spacing:.14em}
+.arena-scoreboard{padding:15px 14px 19px;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr)}.arena-player>strong{font-variant-numeric:tabular-nums}.arena-clock{border-radius:50%;aspect-ratio:1;align-self:center;border:1px solid rgb(var(--sand))}.arena-clock strong{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700}.arena-meter{height:4px}.arena-time-track{height:3px}
+.arena-question{border-radius:var(--vt-radius);padding:24px 16px}.arena-question h2{letter-spacing:-.035em;line-height:1.2}.arena-kind{font-size:10px;letter-spacing:.12em}.arena-feedback{border-radius:10px}.arena-result{padding:20px}.result-player{padding:12px 0}.arena-wait #d-code{font-variant-numeric:tabular-nums;letter-spacing:.18em}.friend-modal-card{border-radius:18px}.friend-row{border-radius:10px}.friend-code-box{border-radius:12px}
+@media(max-width:700px){.studio-nav{padding:10px 16px 8px;gap:8px}.studio-brand .brand-mark{width:38px;height:38px}.brand-type strong{font-size:21px}.brand-type small{font-size:9px}.nav-item{font-size:12px}.home-destinations{gap:10px}.destination{padding:16px 13px;min-height:215px}.destination-description{font-size:12px}.destination>strong{font-size:29px}.destination-cta{font-size:11px;padding:8px}.grove-card{padding:12px;gap:12px}.study-tile{padding:14px;min-height:158px}.tile-desc{font-size:12px}.study-grid{gap:9px}#duel-modal .arena-shell{padding-inline:14px}.arena-lobby{padding:18px}.arena-question{padding:16px 12px}.arena-top{margin-bottom:10px}.arena-scoreboard{padding:10px 10px 15px}.arena-primary,.arena-secondary{min-height:44px}}
+@media(max-height:500px){#duel-modal .arena-top{margin-bottom:4px}.arena-scoreboard{padding:5px 8px 9px}.arena-clock{aspect-ratio:auto;border-radius:10px}.arena-question{padding:8px}.arena-primary,.arena-secondary{min-height:36px}.arena-question h2{font-size:19px}}
+body.arena-compact #duel-modal .arena-top{margin-bottom:4px}body.arena-compact .arena-question{padding:8px}body.arena-compact .arena-clock{aspect-ratio:auto;border-radius:10px}body.arena-compact #d-send{min-height:36px}
+@media(prefers-reduced-motion:reduce){.destination,.study-tile{transition:none}}
+</style>
 </head>
 <body class="studio-active font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
@@ -495,8 +523,8 @@ body.studio-keyboard .holiday-snow-screen i:nth-child(n+15),body.arena-compact .
     <header id="studio-header">
       <div class="studio-nav">
         <button id="btn-learning-studio" class="studio-brand" type="button" aria-label="Ana sayfa">
-          <span class="brand-mark" aria-hidden="true">✳</span>
-          <span class="brand-type"><strong>English Studio</strong><small>A1–A2 İngilizce Atölyesi</small></span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="12" fill="#244b3b"/><path d="M24 38V19m0 9C12 28 10 20 11 13c8 0 13 5 13 15Zm0-5C24 13 30 9 38 9c1 9-5 15-14 14Z" stroke="#f3e7cc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 38h14" stroke="#d6b47b" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="brand-type"><strong>VocabTree</strong><small>Learn. Speak. Grow.</small></span>
         </button>
         <div class="nav-links">
           <button id="nav-home" type="button" class="nav-item active">Atölye</button>
@@ -708,7 +736,7 @@ body.studio-keyboard .holiday-snow-screen i:nth-child(n+15),body.arena-compact .
 
     <div id="duel-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Arkadaş Arenası">
       <div id="arena-season" aria-hidden="true"></div><div class="arena-shell">
-        <header class="arena-top"><button id="d-close" type="button" aria-label="Arenayı kapat">←</button><strong>Arkadaş Arenası</strong><span class="arena-top-level">A1–A2</span></header>
+        <header class="arena-top"><button id="d-close" type="button" aria-label="Arenayı kapat">←</button><strong>VocabTree · Düello</strong><span class="arena-top-level">A1–A2</span></header>
         <div id="d-scoreboard" class="arena-scoreboard hidden">
           <div class="arena-player"><div class="player-name"><span id="d-me-av">🦊</span> <span id="d-me-name"></span></div><strong id="d-me-score">0</strong><small id="d-me-combo">0 doğru</small><div class="arena-meter"><div id="d-me-hp"></div></div></div>
           <div id="d-clock" class="arena-clock"><small id="d-q">1/20</small><strong id="d-time">20</strong><small>sn</small></div>
@@ -716,8 +744,8 @@ body.studio-keyboard .holiday-snow-screen i:nth-child(n+15),body.arena-compact .
           <div class="arena-time-track"><div id="d-timebar"></div></div>
         </div>
         <div id="d-lobby" class="arena-lobby">
-          <div class="lobby-hero"><div aria-hidden="true" class="lobby-emblem">⚔</div><p class="holiday-lobby-note holiday-only">Happy New Year!</p><h2>Arkadaşına meydan oku.</h2><p>15 günlük kelime, 5 kısa konuşma pratiği. Her soru 20 saniye; hızlı ve doğru cevaplarla puan topla.</p></div>
-          <div class="lobby-chips"><span>15 kelime</span><span>5 kısa pratik</span><span>20 sn / soru</span></div>
+          <div class="lobby-hero"><div aria-hidden="true" class="lobby-emblem">⚔</div><p class="holiday-lobby-note holiday-only">Happy New Year!</p><h2>Birlikte öğren, yarış.</h2><p>Arkadaşınla hızlı bir İngilizce karşılaşması. Kelimeleri hatırla, kısa ifadeler kur ve ağacını büyüt.</p></div>
+          <div class="lobby-chips"><span>20 soru</span><span>Kelime ağırlıklı</span><span>20 sn / soru</span></div>
           <button id="d-host" type="button" class="arena-primary">Yeni oda oluştur</button><button id="d-friends" type="button" class="arena-secondary">Arkadaşıma düello daveti gönder</button>
           <div class="lobby-sep">veya arkadaşının odasına katıl</div>
           <div class="arena-join"><input id="d-code-input" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ODA KODU" aria-label="Oda kodu"><button id="d-join" type="button" class="arena-secondary">Katıl</button></div>
