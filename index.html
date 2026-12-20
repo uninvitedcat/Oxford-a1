@@ -6,7 +6,7 @@
     <title>VocabTree</title>
     <meta name="apple-mobile-web-app-title" content="VocabTree">
     <meta name="application-name" content="VocabTree">
-    <meta name="studio-version" content="2026-12-21-trail-v18">
+    <meta name="studio-version" content="2026-12-21-autonext-v19">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta name="description" content="VocabTree: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
@@ -2664,7 +2664,7 @@ html.winterfest :is(.vt-trail-action,.vt-trail-review)::after{content:"";positio
                 nextBtnEl.textContent = "Sonraki Kelime →";
                 nextBtnEl.classList.remove("hidden");
                 clearTimeout(autoNextTimer);
-                // Sonraki soru kullanıcı Enter tuşuna bastığında veya düğmeye dokunduğunda gelir.
+                autoNextTimer = setTimeout(() => { if (isAnswered && !quizCardEl.classList.contains("hidden") && !document.body.classList.contains("studio-active")) goToNextQuestion(); }, 1000);
             } else {
                 lives -= 1;
                 recordResult(item.en, false);
@@ -4293,10 +4293,12 @@ Bana yardım et.|Help me.
  const btn=(label,fn,cls='studio-primary')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b};
  const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
  let mode='',idx=0,items=[],score=0,firstScore=0,answered=false,current=null,ui=null,failed=false,revealed=false,activeLesson=null,activeStage=0;
+ let practiceNextTimer=null;
+ const cancelPracticeNext=()=>{clearTimeout(practiceNextTimer);practiceNextTimer=null};
  const stopVoice=()=>{if('speechSynthesis' in window)speechSynthesis.cancel()};
  function speak(text){if(!text||!('speechSynthesis'in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);return true}catch{return false}}
- const home=()=>{stopVoice();if(document.activeElement?.classList.contains('studio-input'))document.activeElement.blur();$('studio-home').classList.remove('hidden');$('studio-workspace').classList.add('hidden');updateDaily();window.scrollTo(0,0)};
- const workspace=(title,kicker='A1–A2')=>{$('studio-workspace').classList.remove('vt-forest-mode');$('studio-home').classList.add('hidden');$('studio-workspace').classList.remove('hidden');$('studio-title').textContent=title;$('studio-kicker').textContent=kicker;window.scrollTo(0,0)};
+ const home=()=>{cancelPracticeNext();stopVoice();if(document.activeElement?.classList.contains('studio-input'))document.activeElement.blur();$('studio-home').classList.remove('hidden');$('studio-workspace').classList.add('hidden');updateDaily();window.scrollTo(0,0)};
+ const workspace=(title,kicker='A1–A2')=>{cancelPracticeNext();$('studio-workspace').classList.remove('vt-forest-mode');$('studio-home').classList.add('hidden');$('studio-workspace').classList.remove('hidden');$('studio-title').textContent=title;$('studio-kicker').textContent=kicker;window.scrollTo(0,0)};
  const english=q=>q.kind==='word'?q.word:q.en||(q.dir===0?q.prompt:q.answer);
  const model=q=>questionAnswer(q);
  const practicePrompt=q=>q.kind==='word'?(q.dir===0?q.word:WORD_BY_EN.get(q.word).tr):q.prompt;
@@ -4505,7 +4507,7 @@ Bana yardım et.|Help me.
    const check=el('button','studio-primary','Kontrol et');check.type='submit';
    tools.append(audio,skip);form.append(choices,tokens,input,feedback,check,tools);c.append(progress,track,direction,cue,context,cueAudio,form);
    ui={progress,fill,direction,cue,context,cueAudio,form,input,tokens,choices,feedback,skip,audio,check};
-   form.addEventListener('submit',e=>{e.preventDefault();if(answered){idx++;renderPractice();return}if(!input.value.trim()){if(!input.hidden)input.focus({preventScroll:true});return}submitPractice(input.value)});
+   form.addEventListener('submit',e=>{e.preventDefault();if(answered)return;if(!input.value.trim()){if(!input.hidden)input.focus({preventScroll:true});return}submitPractice(input.value)});
    input.addEventListener('beforeinput',e=>{if(answered)e.preventDefault()});
    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();if(!e.repeat)form.requestSubmit();}});
    ['pointerdown','mousedown'].forEach(type=>check.addEventListener(type,e=>e.preventDefault()));
@@ -4515,20 +4517,22 @@ Bana yardım et.|Help me.
    const ok=arenaJudge(current,raw);
    if(!ok){failed=true;revealed=true;rememberPractice(current,true);feedbackText('Henüz değil. '+explainQuestion(current));ui.audio.hidden=false;ui.skip.textContent='Sonraki soruya geç';ui.check.textContent='Tekrar dene';return}
    answered=true;score++;if(!failed)firstScore++;mark();rememberPractice(current,failed);if(current.kind==='word'&&!failed&&typeof recordResult==='function')recordResult(current.word,true);if(typeof onCorrect==='function')onCorrect();window.groveEarn?.();
-   feedbackText('Doğru! '+explainQuestion(current));ui.audio.hidden=false;ui.skip.hidden=true;ui.check.hidden=false;ui.check.textContent='Sonraki →';ui.choices.querySelectorAll('button').forEach(b=>b.disabled=true);ui.tokens.querySelectorAll('button').forEach(b=>b.disabled=true);
+   feedbackText('Doğru! '+explainQuestion(current));ui.audio.hidden=false;ui.skip.hidden=true;ui.check.hidden=false;ui.check.disabled=true;ui.check.textContent='Doğru ✓';ui.choices.querySelectorAll('button').forEach(b=>b.disabled=true);ui.tokens.querySelectorAll('button').forEach(b=>b.disabled=true);
+   cancelPracticeNext();const completedIndex=idx,completedQuestion=current,completedUi=ui;
+   practiceNextTimer=setTimeout(()=>{practiceNextTimer=null;if(!answered||idx!==completedIndex||current!==completedQuestion||ui!==completedUi||!ui.form.isConnected||$('studio-workspace').classList.contains('hidden')||!document.body.classList.contains('studio-active'))return;idx++;renderPractice();},1000);
  }
  function feedbackText(s){ui.feedback.textContent=s;ui.feedback.classList.toggle('practice-success',answered)}
  function renderPractice(){
-   stopVoice();if(idx>=items.length){finish();return}current=items[idx];answered=false;failed=false;revealed=false;recordedMiss=false;
+   cancelPracticeNext();stopVoice();if(idx>=items.length){finish();return}current=items[idx];answered=false;failed=false;revealed=false;recordedMiss=false;
    ui.progress.textContent=(current.isReview?'Hatırlama':current.label)+' · '+(idx+1)+' / '+items.length;ui.fill.style.width=((idx+1)/items.length*100)+'%';ui.direction.textContent=current.dir===0?'İngilizce → Türkçe':'Türkçe → İngilizce';ui.cue.textContent=practicePrompt(current);
    ui.context.textContent=current.choices?'Doğru anlamı seç.':current.order?'Kelimeleri sırala veya cevabını yaz.':current.kind==='word'?(current.dir===0?'Türkçesini yaz.':'İngilizcesini yaz.'):current.context;
    ui.cueAudio.hidden=!current.audio;ui.cueAudio.textContent=current.dictation?'Cümleyi dinle':'Soruyu dinle';
    ui.input.value='';ui.input.hidden=!!current.choices;ui.input.placeholder=current.dir===0?'Türkçesini yaz…':'İngilizcesini yaz…';ui.input.setAttribute('aria-label',current.dir===0?'Türkçe cevabın':'İngilizce cevabın');
-   ui.feedback.textContent='';ui.feedback.classList.remove('practice-success');ui.audio.hidden=true;ui.skip.hidden=false;ui.skip.textContent='Bilmiyorum';ui.check.hidden=!!current.choices;ui.check.textContent='Kontrol et';
+   ui.feedback.textContent='';ui.feedback.classList.remove('practice-success');ui.audio.hidden=true;ui.skip.hidden=false;ui.skip.textContent='Bilmiyorum';ui.check.hidden=!!current.choices;ui.check.disabled=false;ui.check.textContent='Kontrol et';
    ui.tokens.replaceChildren();ui.tokens.hidden=!current.order;ui.choices.replaceChildren();ui.choices.hidden=!current.choices;
    if(current.choices){ui.input.blur();current.choices.forEach(choice=>{const b=btn(choice,()=>{if(answered)return;ui.input.value=choice;submitPractice(choice);b.classList.add(arenaJudge(current,choice)?'vt-choice-right':'vt-choice-wrong');},'vt-answer-choice');ui.choices.append(b)});}
    else if(current.order){ui.input.blur();const selected=[],buttons=current.tokens.map(word=>{const b=btn(word,()=>{if(answered)return;ui.input.value=[ui.input.value.trim(),word].filter(Boolean).join(' ');b.disabled=true;selected.push(b)},'vt-token');ui.tokens.append(b);return b});ui.tokens.append(btn('Geri al',()=>{if(answered)return;const last=selected.pop();if(last)last.disabled=false;ui.input.value=ui.input.value.trim().split(/\s+/).slice(0,-1).join(' ')},'vt-token-reset'),btn('Temizle',()=>{if(answered)return;ui.input.value='';selected.length=0;buttons.forEach(b=>b.disabled=false)},'vt-token-reset'))}
-   else ui.input.focus({preventScroll:true});
+   else if(!document.body.classList.contains('duel-open')&&!document.querySelector('#welcome-modal:not(.hidden),#lb-modal:not(.hidden)'))ui.input.focus({preventScroll:true});
  }
  function finish(){
    stopVoice();ui.input.blur();const c=$('studio-content');c.innerHTML='';const tree=el('div','text-center py-2');tree.innerHTML=window.groveArt?.(score)||'';c.append(tree);
@@ -4552,7 +4556,7 @@ Bana yardım et.|Help me.
    $('nav-home').classList.add('active');clearTimeout(autoNextTimer);syncDashboard();home();
  }
  function closeStudio(){
-   if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('studio-active');
+   cancelPracticeNext();if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('studio-active');
    studio.classList.add('hidden');gameMain.classList.remove('hidden');footer.classList.remove('hidden');$('nav-home').classList.remove('active');window.scrollTo(0,0);
  }
  $('btn-learning-studio').addEventListener('click',openStudio);$('nav-home').addEventListener('click',openStudio);
