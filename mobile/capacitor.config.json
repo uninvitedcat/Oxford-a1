@@ -1,0 +1,24 @@
+{
+  "appId": "tr.vocabtree.app",
+  "appName": "VocabTree",
+  "webDir": "www",
+  "backgroundColor": "#F7F3EB",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "native",
+      "resizeOnFullScreen": true
+    },
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+html.vt-native {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.vt-native body { min-height: 100dvh; }
+.vt-native button { touch-action: manipulation; }
+.vt-native input, .vt-native textarea, .vt-native select { font-size: max(16px, 1em); }
+.vt-native #d-input, .vt-native .studio-input { font-size: 18px; }
+#vt-native-offline {
+  position: fixed; top: calc(env(safe-area-inset-top,0px) + 8px);
+  left: 50%; transform: translateX(-50%); z-index: 110;
+  max-width: calc(100% - 32px); width: max-content;
+  font-size: 12px; padding: 8px 14px; border-radius: 30px;
+  background: rgb(var(--espresso)); color: rgb(var(--linen));
+  pointer-events: none; text-align: center;
+}
+#vt-native-offline[hidden] { display: none; }
+html.vt-keyboard-visible #vt-native-offline { display:none; }
+@media(prefers-reduced-motion:reduce) {
+  .vt-native .season-particle, .vt-native .grove-leaf.new { animation-duration: .01ms !important; }
+}
+@media (max-width:700px) {
+  /* A filtered ancestor makes position:fixed relative to the header on WebKit
+     and Chromium. Keep the native app navigation anchored to the viewport. */
+  .vt-native #studio-header {
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  .vt-native .nav-links { padding-bottom:calc(8px + env(safe-area-inset-bottom,0px)); }
+  .vt-native.vt-keyboard-visible .nav-links { display:none!important; }
+}
