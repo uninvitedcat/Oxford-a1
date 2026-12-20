@@ -6,7 +6,7 @@
     <title>VocabTree</title>
     <meta name="apple-mobile-web-app-title" content="VocabTree">
     <meta name="application-name" content="VocabTree">
-    <meta name="studio-version" content="2026-12-20-winter-v16">
+    <meta name="studio-version" content="2026-12-21-journey-v17">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta name="description" content="VocabTree: A1–A2 İngilizce pratik ve arkadaşlarla canlı karışık soru düellosu."> 
@@ -1105,6 +1105,56 @@ html.winterfest .arena-question .winter-bauble.c{--drop:10px;--size:7px}
 @media(max-height:520px){html.winterfest .arena-question .winter-ornaments{display:none!important}}
 html.winterfest body.arena-compact .arena-question .winter-ornaments{display:none!important}
 
+</style><style id="vt-journey-v17">
+/* Guided path, native-like controls and winter result celebration. */
+#studio-content .vt-path-hero{padding:17px 17px 22px;border-radius:18px;background:linear-gradient(145deg,rgb(var(--sageLight)),rgb(var(--linen)));border:1px solid rgb(var(--sand));margin-bottom:20px}
+.vt-path-kicker{font-size:12px;color:rgb(var(--sage));font-weight:700}
+.vt-path-heading{font:600 29px/1.2 Lora,Georgia,serif;color:rgb(var(--espresso));margin:6px 0 12px;letter-spacing:-.035em}
+.vt-path-list-title{font:600 21px/1.15 Lora,Georgia,serif;color:rgb(var(--espresso));margin:17px 0 10px}
+.vt-path-list{display:grid;gap:8px}
+.vt-path-card{padding:13px 12px;min-height:66px;display:flex;align-items:center;gap:10px;text-align:left;background:rgb(var(--linen));border:1px solid rgb(var(--sand));border-radius:14px;cursor:pointer;color:rgb(var(--espresso));width:100%}
+.vt-path-card-copy{flex:1;min-width:0;display:grid;gap:3px}.vt-path-card-copy strong{font-size:15px;font-weight:700}.vt-path-card-copy small{font-size:11px;color:rgb(var(--taupe))}
+.vt-path-arrow{font-size:20px;color:rgb(var(--sage))}
+.vt-path-free{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.vt-stage-rail{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin:7px 0 17px;position:relative}
+.vt-stage-step{flex:1;min-width:0;display:flex;align-items:center;gap:5px;flex-direction:column;position:relative;text-align:center;opacity:.55}
+.vt-stage-step i{font-style:normal;display:grid;place-items:center;border-radius:50%;background:rgb(var(--sand));width:28px;height:28px;font-size:12px;font-weight:700;color:rgb(var(--espresso))}
+.vt-stage-step.active,.vt-stage-step.done{opacity:1}.vt-stage-step.active i{background:rgb(var(--sage));color:rgb(var(--linen))}.vt-stage-step.done i{background:rgb(var(--sageLight));color:rgb(var(--sage));border:1px solid rgb(var(--sage))}
+.vt-stage-step small{font-size:10px;font-weight:650;color:rgb(var(--taupe));line-height:1.25}
+.vt-stage-step:not(:last-child):after{content:"";height:2px;background:rgb(var(--sand));position:absolute;left:calc(50% + 17px);right:calc(-50% + 17px);top:13px}
+.vt-stage-rail.compact{flex:none;gap:4px;margin:0}.vt-stage-rail.compact .vt-stage-step i{width:20px;height:20px;font-size:10px}.vt-stage-rail.compact .vt-stage-step:after{display:none}
+.vt-word-preview{display:grid;gap:7px;margin:12px 0 17px}
+.vt-preview-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border:1px solid rgb(var(--sand));border-radius:12px;background:rgb(var(--parchment));min-height:56px}
+.vt-preview-row strong{display:block;font-size:16px;color:rgb(var(--espresso))}.vt-preview-row small{display:block;font-size:13px;color:rgb(var(--taupe));margin-top:2px}.vt-preview-audio{padding:8px 11px;border-radius:10px;background:rgb(var(--sageLight));color:rgb(var(--sage));font-size:12px;font-weight:700;min-height:38px}
+.vt-rule-note{background:rgb(var(--sageLight));color:rgb(var(--sage));border-radius:14px;padding:13px;margin:12px 0;font-size:14px;line-height:1.55;font-weight:600}
+.vt-direction{display:inline-flex;border-radius:6px;padding:5px 9px;margin:0 0 7px;background:rgb(var(--sageLight));color:rgb(var(--sage));font-size:11px;font-weight:750;letter-spacing:.02em}
+.vt-answer-choices{display:grid;gap:8px;margin-bottom:12px}.vt-answer-choices[hidden],.studio-input[hidden],.studio-primary[hidden],.practice-tool[hidden]{display:none!important}
+.vt-answer-choice{min-height:53px;padding:12px 14px;background:rgb(var(--parchment));border:1px solid rgb(var(--sand));border-radius:13px;text-align:left;color:rgb(var(--espresso));font-size:15px;font-weight:650;cursor:pointer}
+.vt-answer-choice:active{transform:scale(.985)}.vt-answer-choice.vt-choice-right{background:rgb(var(--sageLight));color:rgb(var(--sage));border-color:rgb(var(--sage))}.vt-answer-choice.vt-choice-wrong{background:rgb(var(--rustLight));color:rgb(var(--rust));border-color:rgb(var(--rust))}
+.vt-answer-choice:disabled:not(.vt-choice-right){opacity:.65}
+.practice-feedback{line-height:1.55;overflow-wrap:anywhere;font-size:13px;white-space:normal}
+.vt-cue-audio{margin-bottom:13px}.vt-token-reset{font-size:12px;min-height:40px}
+#studio-content .studio-option{width:100%;margin-top:9px;min-height:44px}
+.vt-duel-review{text-align:left;margin:16px 0;padding:11px;border:1px solid rgb(var(--sand));border-radius:14px;background:rgb(var(--parchment))}
+.vt-duel-review summary{font-size:13px;font-weight:700;color:rgb(var(--sage));cursor:pointer}.vt-duel-review-row{border-top:1px solid rgb(var(--sand));padding:10px 0;text-align:left}.vt-duel-review-row strong{display:block;font-size:14px}.vt-duel-review-row small{display:block;color:rgb(var(--rust));font-size:12px}.vt-duel-review-row p{font-size:12px;color:rgb(var(--taupe));line-height:1.5;margin:5px 0 0}
+html.winterfest #d-result.vt-winter-win{background:radial-gradient(ellipse at 50% 14%,#efd69e44,transparent 48%),rgb(var(--linen));border-color:#c7b57d}
+html.winterfest.dark #d-result.vt-winter-win{background:radial-gradient(ellipse at 50% 14%,#b69b4144,transparent 48%),rgb(var(--linen))}
+html.winterfest #d-result.vt-winter-loss{background:radial-gradient(ellipse at 50% 14%,#c5dce96b,transparent 50%),rgb(var(--linen));border-color:#aebec6}
+html.winterfest.dark #d-result.vt-winter-loss{background:radial-gradient(ellipse at 50% 14%,#719db444,transparent 50%),rgb(var(--linen))}
+html.winterfest #d-result.vt-winter-win .grove-tree{animation:vt-winter-bloom 1.4s ease-out both;filter:drop-shadow(0 0 12px #e3ca8560)}
+html.winterfest #d-result.vt-winter-loss .grove-tree{animation:vt-winter-settle 1.6s ease-out both}
+.winter-result-particle{position:absolute;top:-18px;left:var(--x);width:var(--size);height:var(--size);background:var(--c);opacity:0;animation:vt-winter-drift var(--time) var(--delay) ease-out both;pointer-events:none;will-change:transform,opacity}
+.winter-result-particle.winter-flake{border-radius:50%;box-shadow:0 0 4px #82a6b07a}
+.winter-result-particle.winter-spark{clip-path:polygon(50% 0%,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0% 50%,38% 37%);filter:drop-shadow(0 0 4px #e9cf87)}
+@keyframes vt-winter-drift{0%{transform:translate3d(0,-10px,0) rotate(0);opacity:0}13%{opacity:.86}70%{opacity:.8}100%{transform:translate3d(var(--drift),90dvh,0) rotate(200deg);opacity:0}}
+@keyframes vt-winter-bloom{0%{transform:scale(.82);opacity:.6}65%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes vt-winter-settle{0%{transform:translateY(-8px);opacity:.65}100%{transform:translateY(0);opacity:1}}
+html.winterfest :is(.vt-path-card,.vt-path-hero,.vt-preview-row){position:relative;overflow:hidden;padding-bottom:18px}
+html.winterfest :is(.vt-path-card,.vt-path-hero,.vt-preview-row)::after{content:"";position:absolute;bottom:0;left:0;right:0;height:12px;background:var(--snow-bank);filter:drop-shadow(0 -1px 1px #90a8b44d);pointer-events:none}
+html.winterfest .vt-path-hero{padding-bottom:23px}
+@media(max-width:360px){.vt-path-card{gap:6px;padding-inline:9px}.vt-stage-rail.compact .vt-stage-step i{width:17px;height:17px}.vt-stage-step small{font-size:9px}.vt-stage-rail{gap:4px}}
+@media(prefers-reduced-motion:reduce){.winter-result-particle{display:none!important}html.winterfest #d-result .grove-tree{animation:none!important}}
+
 </style></head>
 <body class="studio-active font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
@@ -1295,7 +1345,7 @@ html.winterfest body.arena-compact .arena-question .winter-ornaments{display:non
  <div id="vt-home-invites" hidden aria-live="polite"></div><div id="vt-home-notice" role="status" hidden></div>
  <div class="vt-destinations">
   <button type="button" data-mode="duel" class="vt-destination vt-duel"><span class="winter-only winter-ornaments" aria-hidden="true"><i class="winter-sprig"></i><i class="winter-bauble a"></i><i class="winter-bauble b"></i><i class="winter-bauble c"></i></span><span class="winter-only winter-snowbank" aria-hidden="true"></span><span class="vt-dest-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 5 1 12 12-4 4L4 8 3 3Zm11 15 4 4m0-8 4 4M21 3l-5 1-5 5m-4 4-3 3 4 4 3-3"/></svg></span><strong>Düello</strong><small>Arkadaşınla oyna</small><span class="vt-dest-cta">Arenaya gir <span aria-hidden="true">→</span></span></button>
-  <button type="button" data-mode="daily" class="vt-destination vt-learn"><span class="winter-only winter-ornaments" aria-hidden="true"><i class="winter-sprig"></i><i class="winter-bauble a"></i><i class="winter-bauble b"></i><i class="winter-bauble c"></i></span><span class="winter-only winter-snowbank" aria-hidden="true"></span><span class="vt-dest-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15M6 8h2m8 0h2"/></svg></span><strong>Öğren</strong><small>Günlük pratik</small><span class="vt-dest-cta">Başla <span aria-hidden="true">→</span></span></button>
+  <button type="button" data-mode="journey" class="vt-destination vt-learn"><span class="winter-only winter-ornaments" aria-hidden="true"><i class="winter-sprig"></i><i class="winter-bauble a"></i><i class="winter-bauble b"></i><i class="winter-bauble c"></i></span><span class="winter-only winter-snowbank" aria-hidden="true"></span><span class="vt-dest-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15M6 8h2m8 0h2"/></svg></span><strong>Öğren</strong><small>Adım adım İngilizce</small><span class="vt-dest-cta">Başla <span aria-hidden="true">→</span></span></button>
  </div>
  <section class="vt-garden" aria-label="Bilgi ağacın">
   <div id="grove-art"></div>
@@ -3044,7 +3094,7 @@ html.winterfest body.arena-compact .arena-question .winter-ornaments{display:non
             upd();
         }
 
-        // Live arena · protocol 3 (incompatible older clients cannot enter this room).
+        // Live arena · protocol 5 (direction-aware translation grading).
         const DUEL_Q = 20, DUEL_SEC = 20;
         const WORD_BY_EN = new Map(ENGLISH_WORDS.map(w => [w.en,w]));
         const $d=id=>document.getElementById(id), duelInput=$d('d-input');
@@ -3062,11 +3112,43 @@ html.winterfest body.arena-compact .arena-question .winter-ornaments{display:non
           const k=normEN(raw);return k===normEN(item.en)||(ENGLISH_BY_MEANING.get(normTR(item.tr))||[]).some(w=>normEN(w)===k);
         }
         function questionAnswer(q){return q.kind==='word'?(q.dir===0?WORD_BY_EN.get(q.word).tr:q.word):q.answer}
-        function arenaJudge(q,raw){if(q.kind==='word')return judge(WORD_BY_EN.get(q.word),q.dir,raw);if(q.kind==='text'){const a=arenaNorm(raw);return !!a&&[q.answer,...(q.alts||[])].some(b=>a===arenaNorm(b));}return raw===q.answer;}
+        const turkishAnswerNorm=s=>{const v=normTR(String(s||'').replace(/[’‘']/g,''));const words=v.split(' ');return words.length>1&&['ben','sen','biz','siz','o','onlar'].includes(words[0])?words.slice(1).join(' '):v;};
+        function arenaJudge(q,raw){if(q.kind==='word')return judge(WORD_BY_EN.get(q.word),q.dir,raw);if(q.kind==='text'){const normalize=q.dir===0?turkishAnswerNorm:arenaNorm;const a=normalize(raw);return !!a&&[q.answer,...(q.alts||[])].some(b=>a===normalize(b));}return raw===q.answer;}
+        function explainQuestion(q){
+          if(q.kind==='word'){const w=WORD_BY_EN.get(q.word);return w.en+' = '+w.m.slice(0,3).join(', ')+'.';}
+          const en=q.en||(q.dir===0?q.prompt:q.answer),tr=q.tr||(q.dir===0?q.answer:q.prompt);
+          let note=q.explanation||'';const n=arenaNorm(en);
+          if(!note){
+            const patterns=[
+              [/\bcan i\b/,'Can I…? izin almak veya bir şey istemek için kullanılır.'],
+              [/\bcan you\b/,'Can you…? birinden bir şey yapmasını rica etmek için kullanılır.'],
+              [/\bi am\b/,'I am (I’m), kişinin durumu veya kimliğini anlatır.'],
+              [/\bi want to\b/,'Want to + fiil, bir şeyi yapmak istemek demektir.'],
+              [/\bi want\b/,'Want bir şey istemek demektir.'],
+              [/\bi need to\b/,'Need to + fiil, gereklilik belirtir.'],
+              [/\bi need\b/,'Need ihtiyaç duymak demektir.'],
+              [/\bi would like\b/,'Would like bir şeyi kibarca istemek için kullanılır.'],
+              [/\bdo not\b/,'Do not (don’t) eylemi olumsuz yapar.'],
+              [/\bdoes not\b/,'Does not (doesn’t) üçüncü tekil kişide olumsuzluk belirtir.'],
+              [/\bcan not\b/,'Cannot (can’t) bir şeyi yapamamak demektir.'],
+              [/\bhow much\b/,'How much miktar veya fiyat sorar.'],
+              [/\bwhere\b/,'Where yer veya konum sorar.'],
+              [/\bwhat time\b/,'What time saat kaçta olduğunu sorar.'],
+              [/\bthere (is|are)\b/,'There is/are bir şeyin var olduğunu belirtir.'],
+              [/\bevery\b/,'Every, her anlamına gelir ve alışkanlık anlatır.'],
+              [/\bwill\b/,'Will + fiil, gelecekteki bir eylemi anlatır.'],
+              [/\bplease\b/,'Please, isteği kibar hale getirir.'],
+              [/\bmy\b/,'My = benim; sonrasındaki isim kime ait olduğunu gösterir.'],
+              [/\b(and|with)\b/,'And “ve”, with “ile/birlikte” anlamına gelir.']
+            ];const matched=patterns.find(([r])=>r.test(n));if(matched)note=matched[1];
+            else if(window.lessonWordHint)note=window.lessonWordHint(en,tr);
+          }
+          return en+' — '+tr+(note?' · '+note:'');
+        }
         function rtSend(event,payload,topic){if(RT.ws?.readyState===1)RT.ws.send(JSON.stringify({topic:topic||RT.topic,event,payload,ref:String(++RT.ref),join_ref:RT.joinRef}));}
         function rtBroadcast(ev,data){if(duel)rtSend('broadcast',{type:'broadcast',event:ev,payload:{...data,from:duel.client,to:duel.peer||null}});}
         function rtConnect(code){
-          RT.topic='realtime:studio-arena-v4-'+code;
+          RT.topic='realtime:studio-arena-v5-'+code;
           const ws=new WebSocket(SUPABASE_URL.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SUPABASE_KEY)+'&vsn=1.0.0');RT.ws=ws;
           ws.onopen=async()=>{const token=await getToken().catch(()=>null);if(RT.ws!==ws||!duel)return;RT.joinRef=String(RT.ref+1);
             const payload={config:{broadcast:{ack:false,self:false},presence:{key:'',enabled:false},postgres_changes:[],private:false}};if(token)payload.access_token=token;
@@ -3107,10 +3189,10 @@ html.winterfest body.arena-compact .arena-question .winter-ornaments{display:non
           let earned=0;if(ok){p.ok++;p.combo++;p.best=Math.max(p.best,p.combo);earned=100+Math.floor((DUEL_SEC*1000-ms)/400)+Math.min(50,(p.combo-1)*10);p.points+=earned;}else p.combo=0;
           return {ok,earned};
         }
-        function resetMatch(match,deck){duelStopTimers();duel.match=match;duel.deck=deck;window.rememberArenaDeck?.(deck);duel.me=freshPlayer();duel.opp={...freshPlayer(),name:duel.opp.name,avatar:duel.opp.avatar};duel.i=-1;duel.missed=0;duel.oppAns={};duel.oppDone=-1;duel.myAns=null;duel.advancing=-1;duel.locked=true;duel.started=true;duel.finished=false;duel.readyMe=false;duel.readyOpp=false;
+        function resetMatch(match,deck){duelStopTimers();duel.match=match;duel.deck=deck;window.rememberArenaDeck?.(deck);duel.me=freshPlayer();duel.opp={...freshPlayer(),name:duel.opp.name,avatar:duel.opp.avatar};duel.i=-1;duel.missed=0;duel.oppAns={};duel.oppDone=-1;duel.myAns=null;duel.mistakes=[];duel.advancing=-1;duel.locked=true;duel.started=true;duel.finished=false;duel.readyMe=false;duel.readyOpp=false;
           $d('d-me-av').textContent=profile.avatar;$d('d-me-name').textContent=profile.name;$d('d-opp-av').textContent=duel.opp.avatar||'🙂';$d('d-opp-name').textContent=duel.opp.name;renderArenaScore();duelShow('d-game');$d('d-q').textContent='HAZIR';$d('d-time').textContent='20';$d('d-timebar').style.width='100%';$d('d-hint').textContent='Karışık tur';$d('d-word').textContent='Hazır ol!';$d('d-context').textContent='';$d('d-options').replaceChildren();$d('d-fb').textContent='';$d('d-opp-st').textContent='Birazdan başlıyoruz…';if(iosKeyboard())parkArenaForm(true);else $d('d-form').classList.add('hidden');$d('d-listen').classList.add('hidden');
         }
-        function validDeck(deck){return Array.isArray(deck)&&deck.length===DUEL_Q&&deck.every(q=>q&&['word','text'].includes(q.kind)&&(q.kind==='word'?WORD_BY_EN.has(q.word):typeof q.answer==='string'&&typeof q.prompt==='string'&&(!q.alts||Array.isArray(q.alts)&&q.alts.every(x=>typeof x==='string'))));}
+        function validDeck(deck){return Array.isArray(deck)&&deck.length===DUEL_Q&&deck.filter(q=>q?.dir===0).length===12&&deck.filter(q=>q?.kind==='word').length===15&&deck.every(q=>q&&[0,1].includes(q.dir)&&['word','text'].includes(q.kind)&&(q.kind==='word'?WORD_BY_EN.has(q.word):typeof q.answer==='string'&&typeof q.prompt==='string'&&(!q.alts||Array.isArray(q.alts)&&q.alts.every(x=>typeof x==='string'))));}
         function duelBegin(){if(!duel||duel.role!=='host')return;const deck=window.makeArenaDeck();if(!validDeck(deck))return duelFail('Soru havuzu yüklenemedi. Sayfayı yenile.');const match=randomId();resetMatch(match,deck);rtBroadcast('start',{match,deck});duel.advance=setTimeout(()=>duelNext(0),1800);}
         function onRt(ev,d){
           if(!duel||typeof d.from!=='string'||d.from===duel.client||(d.to&&d.to!==duel.client))return;
@@ -3128,11 +3210,11 @@ html.winterfest body.arena-compact .arena-question .winter-ornaments{display:non
         function duelQuestion(i){
           if(!duel||duel.finished||i<0||i>=DUEL_Q)return;duelStopTimers();stopArenaAudio();
           duel.i=i;const qc=$d('d-question-card');qc.classList.remove('vt-new-question');void qc.offsetWidth;qc.classList.add('vt-new-question');duel.locked=false;duel.myAns=null;const q=duel.deck[i],w=q.kind==='word'?WORD_BY_EN.get(q.word):null;
-          $d('d-q').textContent=(i+1)+'/'+DUEL_Q;$d('d-hint').textContent=q.label+(q.kind==='word'?(q.dir===0?' · Türkçesini yaz':' · İngilizcesini yaz'):'');
+          $d('d-q').textContent=(i+1)+'/'+DUEL_Q;$d('d-hint').textContent=q.label+(q.dir===0?' · Türkçesini yaz':' · İngilizcesini yaz');
           $d('d-word').textContent=q.kind==='word'?(q.dir===0?w.en:w.tr):q.prompt;
           $d('d-context').textContent=q.hideContext?'':(q.context||'');$d('d-listen').classList.toggle('hidden',!q.audio);
           $d('d-listen').textContent=q.dialogue?'▶ Soruyu dinle':'▶ Cümleyi dinle';$d('d-fb').textContent='';$d('d-fb').className='arena-feedback';$d('d-opp-st').textContent='Rakip düşünüyor…';
-          const typed=q.kind==='word'||q.kind==='text';if(typed||iosKeyboard())parkArenaForm(!typed);else $d('d-form').classList.add('hidden');duelInput.value='';const turkish=q.kind==='word'&&q.dir===0;duelInput.placeholder=turkish?'Türkçesini yaz…':'İngilizcesini yaz…';duelInput.setAttribute('aria-label',turkish?'Türkçe cevabın':'İngilizce cevabın');duelInput.removeAttribute('aria-readonly');$d('d-send').disabled=false;
+          const typed=q.kind==='word'||q.kind==='text';if(typed||iosKeyboard())parkArenaForm(!typed);else $d('d-form').classList.add('hidden');duelInput.value='';const turkish=q.dir===0;duelInput.placeholder=turkish?'Türkçesini yaz…':'İngilizcesini yaz…';duelInput.setAttribute('aria-label',turkish?'Türkçe cevabın':'İngilizce cevabın');duelInput.removeAttribute('aria-readonly');$d('d-send').disabled=false;
           const options=$d('d-options');options.replaceChildren();
           if(typed){duelInput.focus({preventScroll:true});}else{if(!iosKeyboard())duelInput.blur();q.options.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='arena-choice';b.textContent=o;['pointerdown','mousedown'].forEach(type=>b.addEventListener(type,e=>{if(iosKeyboard())e.preventDefault()}));b.onclick=()=>{if(iosKeyboard())refreshArenaFocus();duelAnswer(o,false)};options.append(b);});}
           duel.t0=performance.now();$d('d-game').scrollTop=0;duel.tick=setInterval(duelTick,100);duelTick();if(duel.oppAns[i])duelOppAnswer(duel.oppAns[i]);
@@ -3143,20 +3225,21 @@ html.winterfest body.arena-compact .arena-question .winter-ornaments{display:non
           const q=duel.deck[duel.i],a={i:duel.i,raw,timeout:!!timeout,ms:Math.min(DUEL_SEC*1000,Math.round(elapsed)),match:duel.match};duel.myAns=a;const {ok,earned}=applyArenaAnswer(duel.me,q,a);rtBroadcast('ans',a);renderArenaScore();
           const correct=questionAnswer(q);duelInput.setAttribute('aria-readonly','true');$d('d-send').disabled=true;
           $d('d-options').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct');else if(b.textContent===raw)b.classList.add('wrong');});
-          const fb=$d('d-fb');fb.className='arena-feedback '+(ok?'good':'bad');fb.textContent=ok?'✓ '+earned+' puan · '+correct:(timeout?'Süre doldu':'Tekrar hatırla')+' · '+correct;if(q.hideContext&&q.context)fb.textContent+=' — '+q.context;
+          const fb=$d('d-fb');fb.className='arena-feedback '+(ok?'good':'bad');fb.textContent=ok?'✓ '+earned+' puan · '+correct:(timeout?'Süre doldu':'Tekrar hatırla')+' · '+explainQuestion(q);if(!ok)(duel.mistakes||(duel.mistakes=[])).push({q,raw:timeout?'':raw});
           if(ok){window.groveEarn?.();if(navigator.vibrate)navigator.vibrate(35);}
           duelCheckBoth();
         }
         function duelOppAnswer(d){if(!duel||duel.finished||d.i<duel.i)return;duel.oppAns[d.i]=d;if(d.i!==duel.i||duel.oppDone===d.i)return;duel.oppDone=d.i;if(!d.synthetic)duel.missed=0;
           const {ok}=applyArenaAnswer(duel.opp,duel.deck[d.i],d);renderArenaScore();$d('d-opp-st').textContent=duel.locked?(ok?'Rakip doğru bildi.':'Rakip bilemedi.'):'Rakip cevabını verdi.';duelCheckBoth();}
         function duelCheckBoth(){if(!duel||!duel.myAns||duel.oppDone!==duel.i||duel.finished)return;$d('d-opp-st').textContent='İkiniz de cevap verdiniz · sonraki soru…';if(duel.role!=='host'||duel.advancing===duel.i)return;duel.advancing=duel.i;clearTimeout(duel.guard);
-          duel.advance=setTimeout(()=>{if(!duel||duel.finished)return;if(duel.i+1>=DUEL_Q){rtBroadcast('final',{match:duel.match,reason:'done'});duelFinish('done');}else duelNext(duel.i+1)},1700);}
+          duel.advance=setTimeout(()=>{if(!duel||duel.finished)return;if(duel.i+1>=DUEL_Q){rtBroadcast('final',{match:duel.match,reason:'done'});duelFinish('done');}else duelNext(duel.i+1)},duel.mistakes?.some(m=>m.q===duel.deck[duel.i])||!arenaJudge(duel.deck[duel.i],duel.oppAns[duel.i]?.raw||'')?3000:1700);}
         function updateRematch(){const b=$d('d-rematch');if(b){b.disabled=duel.readyMe;b.textContent=duel.readyMe?'Rakip bekleniyor…':duel.readyOpp?'Rakip hazır · rövanş yap':'Rövanş yap';}}
         function duelFinish(reason){if(!duel||duel.finished)return;duelStopTimers();stopArenaAudio();duelInput.blur();duel.finished=true;const a=duel.me,b=duel.opp;const res=a.points-b.points||a.ok-b.ok||b.ms-a.ms;
           const season=reason==='done'?(res>0?'spring':res<0?'autumn':'') : '';
           const title=reason==='left'?'Rakip ayrıldı':reason==='disconnect'?'Bağlantı koptu':res>0?'Kazandın!':res<0?'Bu tur rakibinin!':'Berabere!';
+          const review=(duel.mistakes||[]).length?'<details class="vt-duel-review"><summary>Zorlandığın soruları tekrar incele</summary>'+duel.mistakes.map(m=>'<div class="vt-duel-review-row"><strong>'+esc(m.q.kind==='word'?(m.q.dir===0?m.q.word:WORD_BY_EN.get(m.q.word).tr):m.q.prompt)+'</strong><small>'+esc(m.raw?'Cevabın: '+m.raw:'Cevap veremedin')+'</small><p>'+esc(explainQuestion(m.q))+'</p></div>').join('')+'</details>':'';
           const row=(nm,p)=>'<div class="result-player"><div><strong>'+esc(nm)+'</strong><small>'+p.ok+'/'+DUEL_Q+' doğru · En iyi seri '+p.best+'</small></div><strong>'+p.points+'</strong></div>';
-          $d('d-result').innerHTML=(window.groveArt?.(a.ok,season)||'')+'<span class="vt-eyebrow">KARŞILAŞMA ÖZETİ</span><h2>'+title+'</h2><p>'+ (reason==='done'?'20 pratiklik karşılaşma tamamlandı.':'Karşılaşma sona erdi.')+'</p><p class="grove-mini"><i class="grove-sprout" aria-hidden="true"></i> Ağacına '+a.ok+' yaprak eklendi</p>'+ '<div class="vt-result-stats"><div><strong>'+a.ok+'/'+DUEL_Q+'</strong><small>Doğru</small></div><div><strong>'+a.best+'</strong><small>En iyi seri</small></div><div><strong>'+(a.rounds?(a.ms/a.rounds/1000).toFixed(1):'0')+' sn</strong><small>Ort. süre</small></div></div>'+row(profile.name,a)+row(b.name||'Rakip',b)+(reason==='done'?'<button id="d-rematch" type="button" class="arena-primary">Rövanş yap</button>':'')+'<button id="d-new" type="button" class="arena-secondary">Arenaya dön</button><button id="vt-return-learn" type="button" class="arena-secondary">Öğrenmeye dön</button>';
+          $d('d-result').innerHTML=(window.groveArt?.(a.ok,season)||'')+'<span class="vt-eyebrow">KARŞILAŞMA ÖZETİ</span><h2>'+title+'</h2><p>'+ (reason==='done'?'20 pratiklik karşılaşma tamamlandı.':'Karşılaşma sona erdi.')+'</p><p class="grove-mini"><i class="grove-sprout" aria-hidden="true"></i> Ağacına '+a.ok+' yaprak eklendi</p>'+ '<div class="vt-result-stats"><div><strong>'+a.ok+'/'+DUEL_Q+'</strong><small>Doğru</small></div><div><strong>'+a.best+'</strong><small>En iyi seri</small></div><div><strong>'+(a.rounds?(a.ms/a.rounds/1000).toFixed(1):'0')+' sn</strong><small>Ort. süre</small></div></div>'+row(profile.name,a)+row(b.name||'Rakip',b)+review+(reason==='done'?'<button id="d-rematch" type="button" class="arena-primary">Rövanş yap</button>':'')+'<button id="d-new" type="button" class="arena-secondary">Arenaya dön</button><button id="vt-return-learn" type="button" class="arena-secondary">Öğrenmeye dön</button>';
           duelShow('d-result');window.groveSeason?.(season);if(reason!=='done')rtClose();else updateRematch();}
         function initDuel(){
           $d('btn-open-duel').addEventListener('click',duelOpen);
@@ -3556,11 +3639,215 @@ Yarın tekrar deneyelim.|Let's try again tomorrow.
  const listening=uniquePairs([...patterns,...sentences,...kitchen,...social,...travel,...work,...framePairs]).filter(q=>q.en.split(' ').length<=7);
  const modeNames={review:'Kelime Atölyesi',sentences:'Cümle Kur',grammar:'Günlük Kalıplar',dialogue:'Konuşma Pratiği',listening:'Dinle ve Tekrarla',kitchen:'Mutfak İngilizcesi',travel:'Seyahat',work:'İş İngilizcesi',daily:'Günlük pratik',repeat:'Yeniden hatırla'};
  const mix=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const makeText=(q,label)=>({kind:'text',label,prompt:q.tr,answer:q.en,alts:q.alts||[],context:'İngilizcesini söyle, sonra yaz.',id:'en:'+arenaNorm(q.en)});
- const makeDialogue=q=>({...makeText(q,'Konuşma'),prompt:q.cue,context:'Yanıtın: '+q.tr,audio:q.cue,dialogue:true});
- const makeListen=q=>({...makeText(q,'Dinleme'),prompt:'Dinlediğini İngilizce yaz.',context:'Dinle, sesli tekrar et, sonra yaz.',audio:q.en,dictation:true,translation:q.tr});
+ // Guided A1–A2 lessons. Each theme has three sequential, five-item stages.
+ const lessonRows=raw=>raw.trim().split('\n').map(line=>{const [en,tr,ta='',ea='',ex='']=line.split('|').map(x=>x.trim());return {en,tr,trAlts:ta.split(';').filter(Boolean),alts:ea.split(';').filter(Boolean),explanation:ex}});
+ const lesson=(id,title,sub,rule,words,short,long)=>({id,title,sub,rule,stages:[lessonRows(words),lessonRows(short),lessonRows(long)]});
+ const lessons=[
+ lesson('meet','Tanışma','Kendini tanıt','I am = ben …ım. My = benim. Sorularda am/is/are başa gelir.',`
+hello|merhaba|selam|hi|Selamlaşırken hello veya hi kullanılır.
+name|isim|ad||Name birinin adı anlamına gelir.
+friend|arkadaş|dost||Friend arkadaş demektir.
+happy|mutlu|sevinçli||Happy bir duyguyu anlatan sıfattır.
+country|ülke|||Country bir ülkeyi ifade eder.
+`,`
+I am happy.|Mutluyum.|Ben mutluyum.|I'm happy.|I am + sıfat, Türkçede “...yım” olur.
+My name is Ali.|Benim adım Ali.|Adım Ali.;Benim ismim Ali.;İsmim Ali.|I'm Ali.;I am Ali.|My name is… kendini tanıtmanın bir yoludur.
+Hello, my friend.|Merhaba arkadaşım.|Selam arkadaşım.||My friend = benim arkadaşım.
+I am from Turkey.|Türkiye'denim.|Ben Türkiye'denim.;Türkiye'den geliyorum.|I'm from Turkey.|From + yer, nereli olduğunu söyler.
+What is your name?|Adın ne?|İsmin ne?;Senin adın ne?;Adınız ne?|What's your name?|What = ne, your name = senin adın.
+`,`
+Hello, my name is Deniz.|Merhaba, benim adım Deniz.|Merhaba adım Deniz.;Selam adım Deniz.|Hi, my name is Deniz.;Hello, I'm Deniz.|Hello ile selam verip my name is ile adımızı söyleriz.
+I am happy to see you.|Seni gördüğüme mutluyum.|Seni gördüğüme sevindim.;Seni görmek güzel.|I'm happy to see you.|Happy to + fiil, o işi yapmaktan mutlu olmak demektir.
+Where are you from?|Nerelisin?|Nereden geliyorsun?;Nerelisiniz?||Where = nerede/nereden, from = ...den.
+My friend is from Turkey.|Arkadaşım Türkiye'den.|Benim arkadaşım Türkiye'den.;Arkadaşım Türkiye'den geliyor.||My friend tekil olduğu için is kullanılır.
+I am happy to meet you.|Tanıştığımıza memnun oldum.|Seninle tanıştığıma memnunum.;Tanıştığımıza sevindim.|I'm happy to meet you.;Nice to meet you.;Pleased to meet you.|Meet = tanışmak; happy to meet = tanıştığına memnun olmak.
+`),
+ lesson('food','Yemek ve içecek','Bir şey iste','I want = istiyorum. I like = severim. Please = lütfen.',`
+water|su|||Water içtiğimiz su demektir.
+bread|ekmek|||Bread sayılmayan bir isimdir; a bread denmez.
+coffee|kahve|||Coffee kahve demektir.
+hungry|aç|acıkmış||Hungry açlık durumunu anlatır.
+milk|süt|||Milk süt demektir.
+`,`
+I want water.|Su istiyorum.|Ben su istiyorum.|I'd like water.;I would like water.|I want + isim, istediğin şeyi belirtir.
+I like coffee.|Kahveyi severim.|Kahve severim.;Kahveyi seviyorum.|I love coffee.|I like = severim.
+I am hungry.|Açım.|Ben açım.;Acıktım.|I'm hungry.|Hungry sıfattır; I am hungry deriz, I have hungry demeyiz.
+Milk, please.|Süt, lütfen.|Lütfen süt.;Süt lütfen.|Some milk, please.|Please isteği kibar yapar.
+I want bread.|Ekmek istiyorum.|Ben ekmek istiyorum.|I'd like bread.;I would like bread.|Want fiilinden sonra istediğin yiyecek gelir.
+`,`
+I want a cup of coffee.|Bir fincan kahve istiyorum.|Bir bardak kahve istiyorum.;Bir kahve istiyorum.|I'd like a cup of coffee.;I would like a cup of coffee.|A cup of = bir fincan/bardak.
+I am hungry and thirsty.|Açım ve susadım.|Aç ve susuzum.;Hem açım hem susadım.|I'm hungry and thirsty.|And iki durumu birbirine bağlar.
+Can I have some water, please?|Biraz su alabilir miyim, lütfen?|Biraz su alabilir miyim?;Lütfen biraz su alabilir miyim?;Su alabilir miyim?|Could I have some water, please?;Can I have some water?|Can I have…? bir şey istemek için kullanılır.
+I like bread and cheese.|Ekmek ve peynir severim.|Ekmeği ve peyniri severim.;Ekmek ve peynir seviyorum.|I love bread and cheese.|Like sonrası bread and cheese iki nesneyi anlatır.
+I want coffee with milk.|Sütlü kahve istiyorum.|Süt ile kahve istiyorum.;Ben sütlü kahve istiyorum.|I'd like coffee with milk.;I would like coffee with milk.|With = ile, coffee with milk = sütlü kahve.
+`),
+ lesson('day','Günlük hayat','Rutinleri anlat','I + fiil alışkanlık anlatır. Every day = her gün, at seven = saat yedide.',`
+morning|sabah|||Morning günün sabah bölümüdür.
+work|iş|çalışmak;çalışma||Work isim olarak iş, fiil olarak çalışmak demektir.
+home|ev|yuva||Home yaşadığımız ev demektir.
+sleep|uyumak|uyku||Sleep fiil olarak uyumaktır.
+read|okumak|okumak (kitap)||Read yazılı metni okumaktır.
+`,`
+I go home.|Eve giderim.|Eve gidiyorum.;Ben eve giderim.||Go home = eve gitmek, home önünde to kullanılmaz.
+I work today.|Bugün çalışıyorum.|Bugün çalışırım.;Ben bugün çalışıyorum.|I'm working today.|Today = bugün.
+I read books.|Kitap okurum.|Kitap okuyorum.;Kitapları okurum.||Read books genel bir alışkanlıktır.
+Good morning.|Günaydın.|İyi sabahlar.||Good morning sabah selamlaşmasıdır.
+I sleep early.|Erken uyurum.|Erken uyuyorum.||Early = erken.
+`,`
+I drink coffee every morning.|Her sabah kahve içerim.|Her sabah kahve içiyorum.||Every morning, düzenli tekrar eden bir zamanı belirtir.
+I go to work by bus.|İşe otobüsle giderim.|Otobüsle işe giderim.;İşe otobüsle gidiyorum.|I take the bus to work.|By bus = otobüsle.
+I read a book at home.|Evde kitap okurum.|Evde bir kitap okurum.;Evde kitap okuyorum.||At home = evde.
+I wake up at seven.|Saat yedide uyanırım.|Yedide uyanırım.;Saat yedide uyanıyorum.|I get up at seven.|Wake up uyanmak, at seven saat yedide.
+I go to bed early.|Erken yatarım.|Erken yatağa giderim.;Erken yatıyorum.||Go to bed = yatmaya gitmek.
+`),
+ lesson('shop','Alışveriş','Fiyat sor','How much = ne kadar. This = bu, these = bunlar. Can I pay…? = ödeyebilir miyim?',`
+money|para|||Money para anlamına gelir.
+cheap|ucuz|||Cheap düşük fiyatlı demektir.
+expensive|pahalı|||Expensive yüksek fiyatlı demektir.
+card|kart|||Card bir kartı, örneğin banka kartını anlatır.
+bag|çanta|poşet;torba||Bag çanta veya poşet olabilir.
+`,`
+It is cheap.|Ucuz.|Bu ucuz.;O ucuz.|It's cheap.|It is + sıfat, bir şeyin özelliğini anlatır.
+This is expensive.|Bu pahalı.|Bu çok pahalı.;Bu pahalıdır.||This is = bu …dır.
+I need a bag.|Bir poşete ihtiyacım var.|Bir çantaya ihtiyacım var.;Poşet lazım.;Çanta lazım.||Need = ihtiyaç duymak.
+How much?|Ne kadar?|Kaç para?;Fiyatı ne?||How much fiyat veya miktar sormakta kullanılır.
+By card, please.|Kartla, lütfen.|Kartla lütfen.;Lütfen kartla.||By card = kartla ödeme.
+`,`
+How much is this bag?|Bu çanta ne kadar?|Bu çanta kaç para?;Bu poşet ne kadar?||How much is this…? bir ürünün fiyatını sorar.
+Can I pay by card?|Kartla ödeyebilir miyim?|Kartla ödeme yapabilir miyim?;Kart ile ödeyebilir miyim?|Could I pay by card?|Can I + fiil, izin veya imkân sorar.
+I want to buy this.|Bunu satın almak istiyorum.|Bunu almak istiyorum.|I'd like to buy this.|Want to + fiil = bir şey yapmak istemek.
+This shirt is too expensive.|Bu gömlek çok pahalı.|Bu gömlek fazla pahalı.||Too = gereğinden fazla, expensive = pahalı.
+I do not have cash.|Nakit param yok.|Nakit yok.;Nakit taşımıyorum.|I don't have cash.;I haven't got cash.|Do not have = sahip olmamak; cash = nakit.
+`),
+ lesson('travel','Yol ve seyahat','Yönünü bul','Where = nerede. Go = git. Turn = dön. To = yönelme.',`
+station|istasyon|durak||Station tren veya başka bir ulaşım istasyonudur.
+left|sol|||Left sol yönü anlatır.
+right|sağ|||Right yön olarak sağ demektir.
+ticket|bilet|||Ticket yolculuk veya etkinlik biletidir.
+near|yakın|||Near yakında, yakın demektir.
+`,`
+Turn left.|Sola dön.|Sola dönün.||Turn = dön, left = sol.
+Turn right.|Sağa dön.|Sağa dönün.||Turn right yön bildirir.
+It is near.|Yakın.|O yakın.;Burası yakın.|It's near.;It's nearby.|Near bir yerin yakın olduğunu söyler.
+One ticket, please.|Bir bilet, lütfen.|Lütfen bir bilet.|A ticket, please.|One ticket = bir bilet.
+Where is it?|Nerede?|O nerede?;Bu nerede?||Where is…? konum sormak için kullanılır.
+`,`
+Where is the station?|İstasyon nerede?|Durak nerede?;İstasyon nerede acaba?||Where is + yer = ... nerede?
+Turn left at the corner.|Köşeden sola dön.|Köşede sola dön.;Köşeden sola dönün.||At the corner = köşede/köşeden.
+I have a train ticket.|Tren biletim var.|Bir tren biletim var.;Benim tren biletim var.||I have = sahibim/var, train ticket = tren bileti.
+The hotel is near here.|Otel buraya yakın.|Otel buralarda.;Otel burada yakın.||Near here = buraya yakın.
+I want to go to the airport.|Havalimanına gitmek istiyorum.|Havaalanına gitmek istiyorum.|I'd like to go to the airport.|Go to + yer, o yere gitmek demektir.
+`),
+ lesson('work','İş ve mutfak','İş yerinde konuş','Can you…? = yapabilir misin? I can = yapabilirim. Emirlerde fiil başa gelir.',`
+cook|yemek yapmak|aşçı;pişirmek||Cook fiil olarak yemek yapmak, isim olarak aşçıdır.
+kitchen|mutfak|||Kitchen mutfak demektir.
+clean|temiz|temizlemek||Clean sıfat olarak temiz, fiil olarak temizlemek demektir.
+help|yardım etmek|yardım||Help yardım etmek anlamına gelir.
+ready|hazır|||Ready hazır olmayı ifade eder.
+`,`
+I can cook.|Yemek yapabilirim.|Yemek pişirebilirim.;Ben yemek yapabilirim.||Can + yalın fiil bir beceriyi anlatır.
+I am ready.|Hazırım.|Ben hazırım.|I'm ready.|I am + ready = hazırım.
+Help me, please.|Bana yardım et, lütfen.|Lütfen bana yardım et.;Bana yardım edin lütfen.|Please help me.|Help me = bana yardım et.
+Clean the table.|Masayı temizle.|Masayı temizleyin.||Emir cümlesinde clean başa gelir.
+I work here.|Burada çalışıyorum.|Burada çalışırım.||Here = burada.
+`,`
+I work in a kitchen.|Mutfakta çalışıyorum.|Bir mutfakta çalışıyorum.;Mutfakta çalışırım.|I work in the kitchen.|In + yer, bir yerin içinde olmayı anlatır.
+Can you help me, please?|Bana yardım edebilir misin, lütfen?|Bana yardım eder misin?;Lütfen bana yardım eder misin?;Bana yardım edebilir misiniz?|Could you help me, please?;Can you help me?|Can you + fiil, kibar rica.
+The food is ready now.|Yemek şimdi hazır.|Yemek artık hazır.;Yemek hazır.||Now = şimdi, the food is ready = yemek hazır.
+I need to clean the kitchen.|Mutfağı temizlemem gerekiyor.|Mutfağı temizlemeliyim.;Mutfağı temizlemem lazım.|I have to clean the kitchen.|Need to + fiil gereklilik belirtir.
+I can cook dinner tonight.|Bu akşam yemek yapabilirim.|Bu akşam akşam yemeği yapabilirim.;Bu gece yemek yapabilirim.||Tonight = bu akşam/gece.
+`),
+ lesson('family','Aile ve arkadaşlar','Sevdiklerini anlat','My = benim, your = senin. Has = üçüncü tekil kişi için have.',`
+mother|anne|ana|mom;mum|Mother anne demektir.
+father|baba||dad|Father baba demektir.
+sister|kız kardeş|abla||Sister kız kardeş veya abla demektir.
+brother|erkek kardeş|ağabey;abi||Brother erkek kardeş veya ağabeydir.
+family|aile|||Family aile demektir.
+`,`
+This is my mother.|Bu benim annem.|Bu annem.||My mother = benim annem.
+He is my brother.|O benim erkek kardeşim.|O erkek kardeşim.;O abim.;O benim abim.|He's my brother.|He erkekler için kullanılır.
+I love my family.|Ailemi seviyorum.|Ben ailemi seviyorum.;Ailemi çok seviyorum.||Love = sevmek.
+She is my sister.|O benim kız kardeşim.|O kız kardeşim.;O ablam.|She's my sister.|She kadınlar için kullanılır.
+My father is here.|Babam burada.|Benim babam burada.||Here = burada.
+`,`
+I have a brother and a sister.|Bir erkek kardeşim ve bir kız kardeşim var.|Bir kız ve bir erkek kardeşim var.;Bir kız kardeşim ve bir erkek kardeşim var.||Have, sahip olduğumuz kişileri/şeyleri anlatır.
+My mother likes coffee.|Annem kahveyi sever.|Annem kahve sever.;Annem kahveyi seviyor.||My mother tekil olduğu için likes kullanılır.
+My family lives in Turkey.|Ailem Türkiye'de yaşıyor.|Benim ailem Türkiye'de yaşıyor.||Lives tekil üçüncü kişi çekimidir.
+My sister has a dog.|Kız kardeşimin bir köpeği var.|Ablamın bir köpeği var.;Kız kardeşimin köpeği var.||He/she has = onun var.
+I am with my friends today.|Bugün arkadaşlarımlayım.|Bugün arkadaşlarımla birlikteyim.|I'm with my friends today.|With = ile/birlikte.
+`),
+ lesson('time','Zaman ve planlar','Gününü planla','At + saat, on + gün, tomorrow = yarın. Will = gelecek.',`
+today|bugün|||Today içinde olduğumuz gün.
+tomorrow|yarın|||Tomorrow bir sonraki gün.
+time|zaman|saat;vakit||Time zaman veya saat anlamına gelir.
+early|erken|||Early erken demektir.
+late|geç|||Late geç demektir.
+`,`
+See you tomorrow.|Yarın görüşürüz.|Yarın görüşmek üzere.||See you = görüşürüz.
+I am late.|Geç kaldım.|Geç kalıyorum.;Ben geç kaldım.|I'm late.|Late geç kaldığını anlatır.
+What time is it?|Saat kaç?|Saat kaç oldu?||What time = saat kaç.
+I am free today.|Bugün müsaitim.|Bugün boşum.;Bugün uygun zamanım var.|I'm free today.|Free burada boş/müsait demektir.
+Come early.|Erken gel.|Erken gelin.||Come = gelmek, early = erken.
+`,`
+I will call you tomorrow.|Seni yarın arayacağım.|Yarın seni arayacağım.;Yarın arayacağım.|I'll call you tomorrow.|Will + fiil geleceği anlatır.
+What time shall we meet?|Saat kaçta buluşalım?|Kaçta buluşalım?;Ne zaman buluşalım?|What time should we meet?|Shall we…? birlikte bir şey önerirken kullanılır.
+I have time today.|Bugün zamanım var.|Bugün vaktim var.;Bugün müsaitim.||I have time = zamanım var.
+I go to work at eight.|Saat sekizde işe giderim.|İşe saat sekizde giderim.;Saat sekizde işe gidiyorum.||At eight = saat sekizde.
+I will be there early.|Orada erken olacağım.|Erken orada olacağım.;Oraya erken geleceğim.|I'll be there early.|Will be = olacak/olacağım, there = orada.
+`),
+ lesson('feel','Duygular ve ihtiyaçlar','Kendini ifade et','I feel = hissediyorum. I need = ihtiyacım var. Not = olumsuzluk.',`
+tired|yorgun|||Tired yorgunluğu anlatır.
+sad|üzgün|kederli||Sad üzgün demektir.
+cold|soğuk|üşümüş||Cold soğuk veya üşümüş anlamına gelebilir.
+warm|ılık|sıcak||Warm ılık veya hoş sıcaklık.
+rest|dinlenmek|dinlenme||Rest dinlenmek demektir.
+`,`
+I am tired.|Yorgunum.|Ben yorgunum.|I'm tired.|I am tired yorgun olduğunu belirtir.
+I feel sad.|Üzgün hissediyorum.|Üzgünüm.;Kendimi üzgün hissediyorum.|I'm sad.|Feel = hissetmek.
+I feel cold.|Üşüyorum.|Soğuk hissediyorum.;Üşüdüm.|I'm cold.|Feel cold = üşümek.
+I need rest.|Dinlenmeye ihtiyacım var.|Dinlenmem lazım.;Biraz dinlenmem gerekiyor.|I need to rest.|Need = ihtiyaç duymak.
+It is warm.|Hava ılık.|Ilık.;Bu sıcak.;Hava sıcak.|It's warm.|It is + hava durumu.
+`,`
+I am very tired today.|Bugün çok yorgunum.|Bugün çok yoruldum.|I'm very tired today.|Very = çok, today = bugün.
+I need to rest a little.|Biraz dinlenmem gerekiyor.|Biraz dinlenmem lazım.;Biraz dinlenmeliyim.|I have to rest a little.|Need to + fiil gerekli bir işi söyler.
+I do not feel well.|Kendimi iyi hissetmiyorum.|İyi hissetmiyorum.;İyi değilim.|I don't feel well.|Do not feel = hissetmemek.
+I am cold and hungry.|Üşüyorum ve açım.|Üşüyorum, açım.;Hem üşüyorum hem açım.|I'm cold and hungry.|And iki durumu bağlar.
+I feel better now.|Şimdi daha iyi hissediyorum.|Artık daha iyi hissediyorum.;Şimdi daha iyiyim.||Better = daha iyi, now = şimdi.
+`)
+ ];
+ const makeText=(q,label)=>({kind:'text',label,prompt:q.tr,answer:q.en,alts:q.alts||[],en:q.en,tr:q.tr,enAlts:q.alts||[],trAlts:q.trAlts||[],explanation:q.explanation||'',dir:1,context:'İngilizcesini yaz.',id:'en:'+arenaNorm(q.en)});
+ const makeDialogue=q=>({...makeText(q,'Konuşma'),prompt:q.cue,context:'Yanıtın: '+q.tr,audio:q.cue,dialogue:true,dialogueCue:q.cue});
+ const makeListen=q=>({...makeText(q,'Dinleme'),prompt:'Dinlediğini Türkçe yaz.',context:'Dinle ve Türkçesini yaz.',audio:q.en,dictation:true,translation:q.tr});
  const makeWord=(w,dir=1)=>({kind:'word',label:'Kelime',word:w.en,dir,id:'word:'+w.en});
- const makeOrder=q=>{const tokens=q.en.replace(/[.!?]+$/,'').split(' ');let words=mix(tokens);if(words.join(' ')===tokens.join(' '))words.reverse();return {...makeText(q,'Cümle'),prompt:q.tr,context:words.join(' · '),order:true}};
+ const makeOrder=q=>makeText(q,'Cümle');
+ // Also accept carefully authored alternative Turkish phrasings in free practice and duels.
+ const lessonTrAlts=new Map(lessons.flatMap(l=>l.stages.flatMap(stage=>stage.map(q=>[arenaNorm(q.en),[q.tr,...q.trAlts]]))));
+ const commonTr={
+ 'i am very hungry':['Çok açım','Çok acıktım'], 'i am very tired':['Çok yorgunum','Çok yoruldum'],
+ 'i am at home':['Evdeyim'], 'i speak english':['İngilizce konuşuyorum','İngilizce konuşurum'],
+ 'i love you':['Seni seviyorum'], 'i have a dog':['Köpeğim var','Bir köpeğim var'],
+ 'i have a cat':['Kedim var','Bir kedim var'], 'it is cold':['Hava soğuk','Soğuk','Üşüyorum'],
+ 'it is very hot':['Çok sıcak','Hava çok sıcak'], 'i need water':['Suya ihtiyacım var','Su lazım'],
+ 'where is he':['O nerede','Nerede'], 'wait for me':['Beni bekle','Beni bekleyin'], 'call me':['Beni ara','Beni arayın'],
+ 'i like football':['Futbolu seviyorum','Futbol severim','Futbolu severim'],
+ 'i am ready':['Hazırım'], 'i need help':['Yardıma ihtiyacım var','Yardım lazım'],
+ 'i am fine thanks':['İyiyim teşekkürler','İyiyim teşekkür ederim','İyiyim sağ ol'],
+ 'nice to meet you':['Tanıştığımıza memnun oldum','Tanıştığımıza sevindim','Memnun oldum'],
+ 'no problem':['Sorun değil','Problem değil','Sıkıntı yok'], 'thank you':['Teşekkür ederim','Teşekkürler','Sağ ol'],
+ 'see you later':['Sonra görüşürüz','Görüşmek üzere','Görüşürüz'], 'i do not know':['Bilmiyorum'],
+ 'i do not understand':['Anlamadım','Anlamıyorum'], 'here you are':['Buyurun','Buyur']
+ };
+ function asDirection(q,dir){
+   if(q.kind==='word')return {...q,dir};
+   const r={...q,dir,order:false};const trVariants=[...(q.trAlts||[]),...(lessonTrAlts.get(arenaNorm(q.en))||[]),...(commonTr[arenaNorm(q.en)]||[])];
+   if(dir===0){r.prompt=q.en;r.answer=q.tr;r.alts=[...new Set(trVariants)];r.context='Türkçesini yaz.';r.audio=undefined;
+     if(q.dialogue){r.context='Sohbetteki yanıtı Türkçeye çevir.';}
+     if(q.dictation){r.prompt='Dinlediğini Türkçe yaz.';r.context='Dinle ve Türkçesini yaz.';r.audio=q.en;}
+   }else{r.prompt=q.tr;r.answer=q.en;r.alts=q.enAlts||[];r.context='İngilizcesini yaz.';r.audio=undefined;r.dictation=false;
+     if(q.dialogue){r.prompt=q.dialogueCue;r.context='Yanıtın: '+q.tr;r.audio=q.dialogueCue;}
+   }return r;
+ }
+ window.lessonWordHint=(en,tr)=>{const words=en.toLowerCase().match(/[a-z]+/g)||[];for(const l of lessons){const hits=l.stages[0].filter(x=>words.includes(x.en.toLowerCase())&&x.en.length>2);if(hits.length)return hits.slice(0,2).map(x=>x.en+' = '+x.tr).join('; ')+'.'}return 'İngilizce ifadeyi ve Türkçe anlamını birlikte hatırla.'};
  const groups={
   review:()=>ENGLISH_WORDS.map(w=>makeWord(w)),
   sentences:()=>allSentences.map(q=>makeText(q,'Cümle')),
@@ -3652,73 +3939,131 @@ Bana yardım et.|Help me.
  window.makeArenaDeck=()=>{
    const picked=new Set();const recent=new Map();history.forEach((ids,i)=>ids.forEach(id=>{if(!recent.has(id))recent.set(id,i)}));
    const take=(pool,n)=>{const candidates=mix([...new Map(pool.map(q=>[qid(q),q])).values()]).filter(q=>!picked.has(qid(q)));candidates.sort((a,b)=>(recent.get(b.id)??99)-(recent.get(a.id)??99));const out=candidates.slice(0,n);out.forEach(q=>picked.add(qid(q)));return out};
-   const vocab=take(quickPool(),15).map((q,i)=>({...q,dir:i<10?1:0}));
+   const vocab=take(quickPool(),15).map((q,i)=>({...q,dir:i<9?0:1}));
    const sentence=take(uniquePairs([...quickSentences,...social,...travel,...work]).filter(quickLength).map(makeOrder),1);
    const kalip=take(uniquePairs([...patterns,...social]).filter(quickLength).map(q=>makeText(q,'Kalıp')),1);
    const dialog=take(dialogues.filter(q=>quickLength(q)&&q.cue.split(/\s+/).length<=6).map(makeDialogue),1);
    const listen=take(uniquePairs([...quickSentences,...patterns,...social,...travel,...work]).filter(quickLength).map(makeListen),1);
    const cook=take(quickKitchen.filter(quickLength).map(q=>makeText(q,'Mutfak')),1);
-   return mix([...vocab,...sentence,...kalip,...dialog,...listen,...cook]);
+   const other=[...sentence,...kalip,...dialog,...cook];const directions=mix([0,0,1,1]);return mix([...vocab,...other.map((q,i)=>asDirection(q,directions[i])),...listen.map(q=>asDirection(q,0))]);
  };
  const btn=(label,fn,cls='studio-primary')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b};
  const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
- let mode='',idx=0,items=[],score=0,answered=false,current=null,ui=null,changed=false,failed=false;
+ let mode='',idx=0,items=[],score=0,firstScore=0,answered=false,current=null,ui=null,failed=false,revealed=false,activeLesson=null,activeStage=0;
  const stopVoice=()=>{if('speechSynthesis' in window)speechSynthesis.cancel()};
- function speak(text){if(!('speechSynthesis'in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);return true}catch{return false}}
+ function speak(text){if(!text||!('speechSynthesis'in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);return true}catch{return false}}
  const home=()=>{stopVoice();if(document.activeElement?.classList.contains('studio-input'))document.activeElement.blur();$('studio-home').classList.remove('hidden');$('studio-workspace').classList.add('hidden');updateDaily();window.scrollTo(0,0)};
  const workspace=(title,kicker='A1–A2')=>{$('studio-home').classList.add('hidden');$('studio-workspace').classList.remove('hidden');$('studio-title').textContent=title;$('studio-kicker').textContent=kicker;window.scrollTo(0,0)};
- const model=q=>q.kind==='word'?q.word:q.answer;
- const practicePrompt=q=>q.kind==='word'?WORD_BY_EN.get(q.word).tr:q.prompt;
- const memoryKey=(m,q)=>m+':'+qid(q)+(q.dialogue?':'+q.prompt:'');
+ const english=q=>q.kind==='word'?q.word:q.en||(q.dir===0?q.prompt:q.answer);
+ const model=q=>questionAnswer(q);
+ const practicePrompt=q=>q.kind==='word'?(q.dir===0?q.word:WORD_BY_EN.get(q.word).tr):q.prompt;
+ const memoryKey=(m,q)=>m+':'+qid(q);
  const memory=state.practiceMemory&&typeof state.practiceMemory==='object'?state.practiceMemory:(state.practiceMemory={});
+ const journeyState=state.journey&&typeof state.journey==='object'?state.journey:(state.journey={progress:{},last:lessons[0].id});
+ if(!journeyState.progress||typeof journeyState.progress!=='object')journeyState.progress={};
+ const stageNames=['Kelimeleri tanı','Kısa kalıplar','Cümle kur'];
  const baseModes=['review','sentences','grammar','dialogue','listening','kitchen','travel','work'];
  const sourceMode=(m,q)=>q.originMode||m;
+ const lessonQuestions=(l,stage)=>l.stages[stage].map((q,i)=>({...makeText(q,stage===0?'Kelime':stage===1?'Kalıp':'Cümle'),id:'lesson:'+l.id+':'+stage+':'+i,originMode:'journey',lessonId:l.id,stage}));
+ const allLessonQuestions=()=>lessons.flatMap(l=>l.stages.flatMap((_,i)=>lessonQuestions(l,i)));
  const priority=(m,q)=>{const v=memory[memoryKey(sourceMode(m,q),q)];return v?(v.due<=Date.now()?0:v.step===0?1:3):m==='review'&&isLearned(q.word)?2:1};
  const ordered=(m,pool)=>mix(pool).sort((a,b)=>priority(m,a)-priority(m,b));
  function dailyPool(){
-   const plan=[['review',3],['sentences',2],['grammar',1],['dialogue',1],['listening',1],['travel',1],['work',1]];
+   const plan=[['review',4],['sentences',2],['grammar',1],['dialogue',1],['listening',1],['travel',1]];
    const seen=new Set(),out=[];
-   for(const [m,n] of plan){const pool=m==='review'?quickPool():groups[m]();const batch=ordered(m,pool).filter(q=>!seen.has(qid(q))).slice(0,n);batch.forEach(q=>{seen.add(qid(q));out.push({...q,originMode:m})})}
+   for(const [m,n] of plan){const pool=m==='review'?quickPool():m==='sentences'?quickSentences.map(q=>makeText(q,'Cümle')):m==='grammar'?patterns.filter(quickLength).map(q=>makeText(q,'Kalıp')):m==='dialogue'?dialogues.filter(quickLength).map(makeDialogue):m==='listening'?listening.filter(quickLength).map(makeListen):groups[m]().filter(q=>q.en?.split(/\s+/).length<=5);const batch=ordered(m,pool).filter(q=>!seen.has(qid(q))).slice(0,n);batch.forEach(q=>{seen.add(qid(q));out.push({...q,originMode:m})})}
    return mix(out);
  }
  function repeatPool(){
-   const candidates=baseModes.flatMap(m=>groups[m]().filter(q=>{const v=memory[memoryKey(m,q)];return v&&(v.step===0||v.due<=Date.now())}).map(q=>({...q,originMode:m})));
+   const candidates=[...baseModes.flatMap(m=>groups[m]().map(q=>({...q,originMode:m}))),...allLessonQuestions()].filter(q=>{const v=memory[memoryKey(q.originMode,q)];return v&&(v.step===0||v.due<=Date.now())});
    return ordered('repeat',[...new Map(candidates.map(q=>[memoryKey(q.originMode,q),q])).values()]);
  }
- const getPractice=(m)=>{const pool=m==='daily'||m==='repeat'?groups[m]():ordered(m,groups[m]());return pool.slice(0,m==='daily'?10:12).map(q=>{const src=sourceMode(m,q);return src==='sentences'&&Math.random()<.65?{...makeOrder({tr:q.prompt,en:q.answer,alts:q.alts}),originMode:src}:q})};
+ function withDirection(q,dir,scaffold=false){const result=asDirection(q,dir);if(scaffold&&dir===1&&result.kind==='text'&&!result.dialogue&&!result.dictation&&result.en.trim().includes(' ')){result.order=true;result.tokens=mix(result.en.replace(/[.!?]+$/,'').split(/\s+/));if(result.tokens.join(' ')===result.en.replace(/[.!?]+$/,'').trim())result.tokens.reverse();}return result;}
+ function balanced(pool){
+ const dirs=mix(pool.map((_,i)=>i<Math.round(pool.length*.6)?0:1));
+ return pool.map((q,i)=>{const x=withDirection(q,dirs[i],sourceMode(mode,q)==='sentences'&&dirs[i]===1);
+ if(x.kind==='word'&&x.dir===0&&['review','daily'].includes(mode)&&(state.vocabRounds||0)<5){
+ const correct=questionAnswer(x),accepted=new Set(buildAccepted(WORD_BY_EN.get(x.word)).map(a=>a.key));
+ const options=mix(quickPool()).map(y=>WORD_BY_EN.get(y.word).tr).filter(t=>!accepted.has(normTR(t)));
+ x.choices=mix([correct,...[...new Map(options.map(t=>[normTR(t),t])).values()].slice(0,2)]);
+ }return x});
+ }
+ function getPractice(m){const pool=m==='daily'?dailyPool():m==='repeat'?repeatPool():m==='review'?ordered(m,(state.vocabRounds||0)<5?quickPool():groups[m]()):ordered(m,groups[m]());return balanced(pool.slice(0,10))}
  function rememberPractice(q,helped){const k=memoryKey(sourceMode(mode,q),q),prev=memory[k]||{step:0};const step=helped?0:Math.min(4,(prev.step||0)+1);const intervals=[5*60000,86400000,3*86400000,7*86400000,14*86400000];memory[k]={step,due:Date.now()+intervals[step]};save()}
- function startMode(m){stopVoice();mode=m;items=getPractice(m);idx=0;score=0;workspace(modeNames[m],'A1–A2');if(!items.length){const c=$('studio-content');c.replaceChildren(el('h4','practice-cue','Şimdilik tekrarın yok.'),el('p','practice-context','Günlük pratikten sonra eksiklerin burada görünür.'),btn('Günlük pratik',()=>startMode('daily')));return}buildPractice();renderPractice();}
+ function startMode(m){stopVoice();activeLesson=null;mode=m;items=getPractice(m);idx=0;score=0;firstScore=0;workspace(modeNames[m],'A1–A2');if(!items.length){const c=$('studio-content');c.replaceChildren(el('h4','practice-cue','Şimdilik tekrarın yok.'),el('p','practice-context','Yeni pratiklerden sonra zorlandığın sorular burada görünür.'),btn('Öğrenmeye başla',showPath));return}buildPractice();renderPractice();}
+ function stageOf(l){return Math.min(3,Math.max(0,Number(journeyState.progress[l.id])||0))}
+ function nextLesson(){return lessons.find(l=>l.id===journeyState.last&&stageOf(l)<3)||lessons.find(l=>stageOf(l)<3)||lessons[0]}
+ function showPath(){
+   stopVoice();activeLesson=null;workspace('Öğrenme yolun');const c=$('studio-content');c.replaceChildren();
+   const next=nextLesson(),s=stageOf(next),top=el('div','vt-path-hero');
+   top.append(el('span','vt-path-kicker',s===3?'Tekrar et':stageNames[s]),el('h4','vt-path-heading',next.title),stageRail(s),btn(s===3?'Yeniden başla':'Devam et',()=>openLesson(next,s===3?0:s)));
+   c.append(top,el('h4','vt-path-list-title','Konular'));
+   const list=el('div','vt-path-list');
+   lessons.forEach(l=>{const stage=stageOf(l),b=btn('',()=>openLesson(l,stage===3?0:stage),'vt-path-card');const info=el('span','vt-path-card-copy');info.append(el('strong','',l.title),el('small','',stage===3?'Tamamlandı · tekrar et':stage===0?l.sub:stageNames[stage]));b.append(info,stageRail(Math.min(stage,3),true),el('span','vt-path-arrow','›'));list.append(b)});
+   c.append(list,el('h4','vt-path-list-title','Serbest pratik'));
+   const free=el('div','vt-path-free');[['daily','Günlük pratik'],['sentences','Cümleler'],['grammar','Kalıplar']].forEach(([m,title])=>free.append(btn(title,()=>startMode(m),'practice-tool')));c.append(free);
+ }
+ function stageRail(stage,compact=false){const rail=el('div',compact?'vt-stage-rail compact':'vt-stage-rail');for(let i=0;i<3;i++){const step=el('span','vt-stage-step'+(i<stage?' done':i===stage?' active':''));step.append(el('i','',i<stage?'✓':String(i+1)));if(!compact)step.append(el('small','',stageNames[i]));rail.append(step)}return rail;}
+ function openLesson(l,stage){
+   stopVoice();activeLesson=l;activeStage=stage;journeyState.last=l.id;save();workspace(l.title);const c=$('studio-content');c.replaceChildren(stageRail(stage),el('h4','practice-cue',stageNames[stage]));
+   if(stage===0){c.append(el('p','practice-context','Kelimeleri önce okuyup dinle. Hazır olduğunda pratiğe geç.'));const list=el('div','vt-word-preview');l.stages[0].forEach(q=>{const row=el('div','vt-preview-row');const text=el('div','');text.append(el('strong','',q.en),el('small','',q.tr));row.append(text,btn('Dinle',()=>speak(q.en),'vt-preview-audio'));list.append(row)});c.append(list);}
+   else c.append(el('div','vt-rule-note',l.rule),el('p','practice-context',stage===1?'Öğrendiğin kelimeleri kısa ifadelerde kullan.':'Şimdi bildiğin kalıpları günlük cümlelere dönüştür.'));
+   c.append(btn('Pratiğe başla',()=>startLesson(l,stage)),btn('Konulara dön',showPath,'studio-option'));
+ }
+ function startLesson(l,stage){
+   activeLesson=l;activeStage=stage;mode='journey';idx=0;score=0;firstScore=0;
+   const raw=lessonQuestions(l,stage),dirs=[0,0,0,1,1];
+   // Recognition begins with familiar words, then gradually switches from tapping to writing.
+   items=raw.map((q,i)=>{const x=withDirection(q,dirs[i],stage>0&&dirs[i]===1&&(stage===1||i===3));if(stage===0&&i<3||stage===1&&i<2){const correct=x.answer,others=mix(raw.filter(a=>a.id!==q.id).map(a=>a.tr)).slice(0,2);x.choices=mix([correct,...others]);}return x;});
+   workspace(l.title);buildPractice();renderPractice();
+ }
  function buildPractice(){
    const c=$('studio-content');c.innerHTML='';
-   const progress=el('p','practice-progress');const track=el('div','vt-practice-track');const fill=el('i','');track.append(fill);const cue=el('h4','practice-cue');const context=el('p','practice-context');
-   const cueAudio=btn('▶ Dinle',()=>{if(current&&!speak(current.audio)){feedbackText('Ses kullanılamıyor. Metni kullanarak devam edebilirsin.');if(current.dictation){ui.cue.textContent=current.answer;}}},'practice-tool');
-   const form=el('form','studio-sentence-form');form.autocomplete='off';const tokens=el('div','vt-word-bank');tokens.hidden=true;
-   const input=el('input','studio-input');input.placeholder='İngilizce cevabını yaz…';input.autocomplete='off';input.setAttribute('enterkeyhint','go');input.setAttribute('autocapitalize','none');input.setAttribute('autocorrect','off');input.spellcheck=false;input.setAttribute('aria-label','İngilizce cevabın');
+   if(activeLesson)c.append(stageRail(activeStage));
+   const progress=el('p','practice-progress');const track=el('div','vt-practice-track');const fill=el('i','');track.append(fill);
+   const direction=el('div','vt-direction');const cue=el('h4','practice-cue');const context=el('p','practice-context');
+   const cueAudio=btn('Dinle',()=>{if(current&&!speak(current.audio)){if(current.dictation){ui.cue.textContent=current.audio;ui.context.textContent='Ses kullanılamıyor. Metni Türkçeye çevir.';}else feedbackText('Ses kullanılamıyor. Metinle devam edebilirsin.')}},'practice-tool vt-cue-audio');
+   const form=el('form','studio-sentence-form');form.autocomplete='off';const tokens=el('div','vt-word-bank');tokens.hidden=true;const choices=el('div','vt-answer-choices');choices.hidden=true;
+   const input=el('input','studio-input');input.autocomplete='off';input.setAttribute('enterkeyhint','go');input.setAttribute('autocapitalize','none');input.setAttribute('autocorrect','off');input.spellcheck=false;
    const feedback=el('div','practice-feedback');feedback.setAttribute('aria-live','polite');
-   const tools=el('div','practice-tools');
-   const hint=btn('Örneği göster',()=>showModel(false),'practice-tool');
-   const skip=btn('Atla',()=>{if(!answered)rememberPractice(current,true);idx++;renderPractice()},'practice-tool');const audio=btn('▶ Örneği dinle',()=>{if(!speak(model(current)))feedbackText('Ses oynatılamadı. Cümleyi sesli okumayı dene.');},'practice-tool');
+   const tools=el('div','practice-tools');const skip=btn('Bilmiyorum',()=>{if(answered)return;if(revealed){idx++;renderPractice();return}failed=true;revealed=true;rememberPractice(current,true);feedbackText(explainQuestion(current));ui.audio.hidden=false;ui.skip.textContent='Sonraki soruya geç';ui.check.textContent='Tekrar dene';},'practice-tool');
+   const audio=btn('İngilizceyi dinle',()=>{if(!speak(english(current)))feedbackText('Ses oynatılamadı. İngilizce ifadeyi sesli okumayı dene.');},'practice-tool');
    const check=el('button','studio-primary','Kontrol et');check.type='submit';
-   tools.append(hint,audio,skip);form.append(tokens,input,feedback,check,tools);c.append(progress,track,cue,context,cueAudio,form);
-   ui={progress,fill,cue,context,cueAudio,form,input,tokens,feedback,hint,audio,check};
-   form.addEventListener('submit',e=>{e.preventDefault();if(answered){idx++;renderPractice();return}if(!input.value.trim()){input.focus({preventScroll:true});return}const ok=arenaJudge(current,input.value);if(!ok){failed=true;rememberPractice(current,true);feedbackText('Tekrar dene. Örnek: '+model(current));ui.audio.hidden=false;ui.check.textContent='Tekrar dene';return}answered=true;score++;mark();rememberPractice(current,failed);if(current.kind==='word'&&!failed&&typeof recordResult==='function')recordResult(current.word,true);if(typeof onCorrect==='function')onCorrect();window.groveEarn?.();feedbackText('Doğru! '+model(current));ui.audio.hidden=false;ui.hint.hidden=true;ui.check.textContent='Sonraki →';});
+   tools.append(audio,skip);form.append(choices,tokens,input,feedback,check,tools);c.append(progress,track,direction,cue,context,cueAudio,form);
+   ui={progress,fill,direction,cue,context,cueAudio,form,input,tokens,choices,feedback,skip,audio,check};
+   form.addEventListener('submit',e=>{e.preventDefault();if(answered){idx++;renderPractice();return}if(!input.value.trim()){if(!input.hidden)input.focus({preventScroll:true});return}submitPractice(input.value)});
    input.addEventListener('beforeinput',e=>{if(answered)e.preventDefault()});
    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();if(!e.repeat)form.requestSubmit();}});
    ['pointerdown','mousedown'].forEach(type=>check.addEventListener(type,e=>e.preventDefault()));
  }
+ function submitPractice(raw){
+   if(answered)return;
+   const ok=arenaJudge(current,raw);
+   if(!ok){failed=true;revealed=true;rememberPractice(current,true);feedbackText('Henüz değil. '+explainQuestion(current));ui.audio.hidden=false;ui.skip.textContent='Sonraki soruya geç';ui.check.textContent='Tekrar dene';return}
+   answered=true;score++;if(!failed)firstScore++;mark();rememberPractice(current,failed);if(current.kind==='word'&&!failed&&typeof recordResult==='function')recordResult(current.word,true);if(typeof onCorrect==='function')onCorrect();window.groveEarn?.();
+   feedbackText('Doğru! '+explainQuestion(current));ui.audio.hidden=false;ui.skip.hidden=true;ui.check.hidden=false;ui.check.textContent='Sonraki →';ui.choices.querySelectorAll('button').forEach(b=>b.disabled=true);ui.tokens.querySelectorAll('button').forEach(b=>b.disabled=true);
+ }
  function feedbackText(s){ui.feedback.textContent=s;ui.feedback.classList.toggle('practice-success',answered)}
- function showModel(earned){if(!current||answered)return;failed=true;rememberPractice(current,true);feedbackText('Örnek: '+model(current)+' · Sesli söyle, ardından yaz.');ui.audio.hidden=false;ui.input.focus({preventScroll:true})}
  function renderPractice(){
-   stopVoice();if(idx>=items.length){finish();return}current=items[idx];answered=false;changed=false;failed=false;
-   ui.progress.textContent=current.label+' · '+(idx+1)+' / '+items.length;ui.fill.style.width=((idx+1)/items.length*100)+'%';ui.cue.textContent=practicePrompt(current);
-   ui.context.textContent=current.order?'Kelimelere dokun veya cevabını yaz.':current.kind==='word'?'İngilizcesini yaz.':current.context;
-   ui.cueAudio.hidden=!current.audio;ui.cueAudio.textContent=current.dictation?'▶ Cümleyi dinle':'▶ Soruyu dinle';
-   ui.input.value='';ui.input.placeholder='İngilizcesini yaz…';ui.feedback.textContent='';ui.feedback.classList.remove('practice-success');ui.audio.hidden=true;ui.hint.hidden=false;ui.check.textContent='Kontrol et';
-   ui.tokens.replaceChildren();ui.tokens.hidden=!current.order;
-   if(current.order){ui.input.blur();const words=current.context.split(' · ');const buttons=words.map(word=>{const b=btn(word,()=>{if(answered)return;ui.input.value=[ui.input.value.trim(),word].filter(Boolean).join(' ');b.disabled=true},'vt-token');ui.tokens.append(b);return b});ui.tokens.append(btn('Temizle',()=>{if(answered)return;ui.input.value='';buttons.forEach(b=>b.disabled=false)},'vt-token-reset'))}
+   stopVoice();if(idx>=items.length){finish();return}current=items[idx];answered=false;failed=false;revealed=false;
+   ui.progress.textContent=current.label+' · '+(idx+1)+' / '+items.length;ui.fill.style.width=((idx+1)/items.length*100)+'%';ui.direction.textContent=current.dir===0?'İngilizce → Türkçe':'Türkçe → İngilizce';ui.cue.textContent=practicePrompt(current);
+   ui.context.textContent=current.choices?'Doğru anlamı seç.':current.order?'Kelimeleri sırala veya cevabını yaz.':current.kind==='word'?(current.dir===0?'Türkçesini yaz.':'İngilizcesini yaz.'):current.context;
+   ui.cueAudio.hidden=!current.audio;ui.cueAudio.textContent=current.dictation?'Cümleyi dinle':'Soruyu dinle';
+   ui.input.value='';ui.input.hidden=!!current.choices;ui.input.placeholder=current.dir===0?'Türkçesini yaz…':'İngilizcesini yaz…';ui.input.setAttribute('aria-label',current.dir===0?'Türkçe cevabın':'İngilizce cevabın');
+   ui.feedback.textContent='';ui.feedback.classList.remove('practice-success');ui.audio.hidden=true;ui.skip.hidden=false;ui.skip.textContent='Bilmiyorum';ui.check.hidden=!!current.choices;ui.check.textContent='Kontrol et';
+   ui.tokens.replaceChildren();ui.tokens.hidden=!current.order;ui.choices.replaceChildren();ui.choices.hidden=!current.choices;
+   if(current.choices){ui.input.blur();current.choices.forEach(choice=>{const b=btn(choice,()=>{if(answered)return;ui.input.value=choice;submitPractice(choice);b.classList.add(arenaJudge(current,choice)?'vt-choice-right':'vt-choice-wrong');},'vt-answer-choice');ui.choices.append(b)});}
+   else if(current.order){ui.input.blur();const selected=[],buttons=current.tokens.map(word=>{const b=btn(word,()=>{if(answered)return;ui.input.value=[ui.input.value.trim(),word].filter(Boolean).join(' ');b.disabled=true;selected.push(b)},'vt-token');ui.tokens.append(b);return b});ui.tokens.append(btn('Geri al',()=>{if(answered)return;const last=selected.pop();if(last)last.disabled=false;ui.input.value=ui.input.value.trim().split(/\s+/).slice(0,-1).join(' ')},'vt-token-reset'),btn('Temizle',()=>{if(answered)return;ui.input.value='';selected.length=0;buttons.forEach(b=>b.disabled=false)},'vt-token-reset'))}
    else ui.input.focus({preventScroll:true});
  }
- function finish(){stopVoice();ui.input.blur();const c=$('studio-content');c.innerHTML='';const tree=el('div','text-center py-2');tree.innerHTML=window.groveArt?.(score)||'';c.append(tree,el('h4','font-serif text-2xl font-bold text-espresso text-center','Pratik tamamlandı!'),el('p','text-center text-taupe mt-2',score+' yeni yaprak'),btn('Yeni pratik',()=>startMode(mode)),btn('Atölyeye dön',home,'studio-option'))}
+ function finish(){
+   stopVoice();ui.input.blur();const c=$('studio-content');c.innerHTML='';const tree=el('div','text-center py-2');tree.innerHTML=window.groveArt?.(score)||'';c.append(tree);
+   if(activeLesson){const l=activeLesson,s=activeStage,passed=score>=4;const already=stageOf(l);if(passed){journeyState.progress[l.id]=Math.max(already,s+1);journeyState.last=l.id;save();}
+     c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center',passed?(s===2?'Harika, bu konuyu tamamladın!':'Bir sonraki adıma hazırsın!'):'Biraz daha pekiştirelim'),el('p','text-center text-taupe mt-2',firstScore+' / '+items.length+' ilk denemede doğru · '+score+' yeni yaprak'));
+     if(passed&&s<2)c.append(btn(stageNames[s+1]+' →',()=>openLesson(l,s+1)));else if(passed)c.append(btn('Sonraki konu →',()=>{const next=nextLesson();openLesson(next,Math.min(stageOf(next),2))}));else c.append(btn('Bu adımı tekrar et',()=>openLesson(l,s)));
+     c.append(btn('Konulara dön',showPath,'studio-option'));
+   }else{if(mode==='review'){state.vocabRounds=(state.vocabRounds||0)+1;save()}c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center','Pratik tamamlandı!'),el('p','text-center text-taupe mt-2',firstScore+' / '+items.length+' ilk denemede doğru · '+score+' yeni yaprak'),btn('Yeni pratik',()=>startMode(mode)),btn('Öğrenme yoluna geç',showPath,'studio-option'),btn('Ana sayfaya dön',home,'studio-option'))}
+ }
  function syncDashboard(){
    const name=profile&&profile.name;
    $('nav-name').textContent=name||'Misafir';$('nav-avatar').textContent=(profile&&profile.avatar)||'❧';
@@ -3738,7 +4083,7 @@ Bana yardım et.|Help me.
  $('btn-learning-studio').addEventListener('click',openStudio);$('nav-home').addEventListener('click',openStudio);
  $('studio-back-game').addEventListener('click',closeStudio);$('studio-home-btn').addEventListener('click',home);
  $('nav-profile').addEventListener('click',openWelcome);$('profile-close').addEventListener('click',()=>$('welcome-modal').classList.add('hidden'));
- $('studio-home').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;if(b.dataset.mode==='learn')$('learn-section').scrollIntoView({behavior:'smooth',block:'start'});else if(b.dataset.mode==='duel')$('btn-open-duel').click();else if(groups[b.dataset.mode])startMode(b.dataset.mode);});
+ $('studio-home').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;if(b.dataset.mode==='learn')$('learn-section').scrollIntoView({behavior:'smooth',block:'start'});else if(b.dataset.mode==='duel')$('btn-open-duel').click();else if(['journey','sentences','grammar'].includes(b.dataset.mode))showPath();else if(groups[b.dataset.mode])startMode(b.dataset.mode);});
  const observer=new MutationObserver(syncDashboard);['p-name','p-avatar','learned-count','p-streak'].forEach(id=>observer.observe($(id),{childList:true,characterData:true,subtree:true}));
  window.addEventListener('DOMContentLoaded',()=>{syncDashboard();updateDaily()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDaily()});
@@ -3762,7 +4107,7 @@ Bana yardım et.|Help me.
    let html='<div class="grove-tree natural-tree has-winter-tree '+season+'" aria-hidden="true"><img class="vt-tree-art vt-normal-tree" alt="" draggable="false" style="--tree-scale:'+scale+'" src="'+treeAssets[name]+'">';
    html+='<img class="vt-tree-art vt-seasonal-tree" alt="" draggable="false" style="--tree-scale:'+scale+'" src="'+winterTreeAssets[name]+'">';
    if(fresh)html+='<i class="grove-leaf new" style="--x:56%;--y:28%;--s:12%;--c:#91a778;--r:35deg"></i>';
-   if(season==='spring')[[24,29],[64,18],[72,48],[39,43],[51,10],[19,52]].forEach(([x,y],i)=>html+='<i class="grove-flower" style="--x:'+x+'%;--y:'+y+'%;--delay:'+(0.6+i*.12)+'s"></i>');
+   if(season==='spring'&&!document.documentElement.classList.contains('winterfest'))[[24,29],[64,18],[72,48],[39,43],[51,10],[19,52]].forEach(([x,y],i)=>html+='<i class="grove-flower" style="--x:'+x+'%;--y:'+y+'%;--delay:'+(0.6+i*.12)+'s"></i>');
    return html+'</div>';
  }
  let timer;
@@ -3774,7 +4119,17 @@ Bana yardım et.|Help me.
  }
  window.groveEarn=(revealId)=>{if(revealId){if(state.revealed.includes(revealId))return;state.revealed.push(revealId)}state.leaves++;persist();render(true)};
  window.groveArt=art;
- window.groveSeason=season=>{const layer=$('arena-season');layer.className=season||'';layer.replaceChildren();if(!season)return;const palette=season==='spring'?['#78976a','#b6c18a','#e1b29d','#eccc87']:autumn;for(let i=0;i<20;i++){const e=document.createElement('i');e.className='season-particle';e.setAttribute('style','--x:'+((i*37+9)%100)+'%;--size:'+(7+i%5*2)+'px;--c:'+palette[i%palette.length]+';--time:'+(2.5+i%4*.35)+'s;--delay:'+(i%7*.15)+'s;--drift:'+((i%2?1:-1)*(25+i%6*12))+'px');layer.append(e)}};
+ let seasonTimer;
+ window.groveSeason=season=>{
+  const layer=$('arena-season'),winter=document.documentElement.classList.contains('winterfest'),result=$('d-result');clearTimeout(seasonTimer);layer.className=season||'';layer.replaceChildren();
+  result.classList.remove('vt-winter-win','vt-winter-loss');if(!season)return;
+  if(winter){const win=season==='spring';layer.className=win?'winter-win':'winter-loss';result.classList.add(win?'vt-winter-win':'vt-winter-loss');
+    const colors=win?['#f5dc9e','#fffaf0','#b8cead','#e8c4a7']:['#fff','#dae9ef','#aac5d1'];
+    for(let i=0;i<(win?30:23);i++){const e=document.createElement('i');e.className='winter-result-particle '+(win&&i%3===0?'winter-spark':'winter-flake');e.style.cssText='--x:'+((i*37+9)%100)+'%;--size:'+(win?5+i%5*2:4+i%4*2)+'px;--c:'+colors[i%colors.length]+';--time:'+(2.7+i%5*.42)+'s;--delay:'+(i%8*.13)+'s;--drift:'+((i%2?1:-1)*(18+i%6*8))+'px';layer.append(e)}
+    seasonTimer=setTimeout(()=>layer.replaceChildren(),6500);return;
+  }
+  const palette=season==='spring'?['#78976a','#b6c18a','#e1b29d','#eccc87']:autumn;for(let i=0;i<20;i++){const e=document.createElement('i');e.className='season-particle';e.setAttribute('style','--x:'+((i*37+9)%100)+'%;--size:'+(7+i%5*2)+'px;--c:'+palette[i%palette.length]+';--time:'+(2.5+i%4*.35)+'s;--delay:'+(i%7*.15)+'s;--drift:'+((i%2?1:-1)*(25+i%6*12))+'px');layer.append(e)}
+ };
  window.addEventListener('DOMContentLoaded',()=>{if(!state.initialized){state.leaves+=countLearned();state.initialized=true;persist()}render()});
  render();
 })();
