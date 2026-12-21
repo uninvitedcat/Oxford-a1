@@ -14,3 +14,12 @@ Altı özgün, Canvas tabanlı oyun. Kullanıcı hesabı ve özel arkadaşlık l
 Oyun motoru deterministik bir tohumla başlar. Çevrimiçi turda oda sahibi simülasyonu çalıştırır ve diğer katılımcılar hareketlerini gönderir. Oluşturulan oda ve kabul edilmiş arkadaşlara davet işlemleri, mevcut düellodan izole edilen Supabase RPC'si ile yönetilir. Odaya katılım için mevcut oturum gerekir. Oda kimliği tahmin edilemez ve mesajlar oda üyelerine verilen AES-GCM anahtarıyla şifrelenir. Mevcut Realtime politikaları değişmez. Dünya durumu ve puanlar geçicidir; hileye dayanıklı küresel sıralama kullanılmaz. Yapraklar mevcut yerel bilgi ağacı mantığı ile tur sonunda eklenir.
 
 Test: `node games/test.cjs`. Bu test oyun kuralları, deterministik başlangıç, iş birliği, süre sonu, çizim ve şifreli mesajlaşmayı simüle eder. Fiziksel telefonlarda ve iki gerçek hesapla gerçek ağ gecikmesi ayrıca denenmelidir.
+
+## v23 — mobil arcade
+- Safari/ana ekrana eklenen web uygulaması için visualViewport, safe-area ve kaydırmasız oyun görünümü. Soruların ayrılmış sabit alanı kontrol konumunu değiştirmez.
+- 360° analog joystick, aynı anda zıplama veya etkileşim, dokunmatik sürükleme ve seçilmeyen metin. Klavye kontrolleri de korunur.
+- Özgün üretilmiş WebP dünya ve nesne atlasları, perspektif yarış yolu, gerçekçi karakterler, bitkiler ve eşyalar; Canvas tabanlı 2.5D, tam bir 3D motor değildir.
+- Bitki ve blok zincir bonusları ve kelimeyle kazanılan güçler; çift zıplama/yol noktaları; yarışta ataletsel direksiyon ve enerji; mutfakta istasyon çarpışması, genişleyen sipariş; hazine haritasında ortak hatıra toplama.
+- Oda protokolü 23: eski sürümdeki arkadaşların sayfayı yenilemesi gerekir. Konuk komutlarına onay ve yeniden gönderim, yinelenen komutları tek işleme, eski hareketi sıfırlama.
+- `node games/test.cjs`: motor, ağ şifreleme ve yeni mekaniklerin testleri.
+- `npm install --no-save --no-package-lock playwright`, `npx playwright install chromium webkit`, ardından `node games/mobile-test.cjs` (alternatif `VT_BROWSER=webkit node games/mobile-test.cjs`). Dört mobil ekran boyutu, altı oyun, iki/dört izole tarayıcı istemcisi, sahte oda servisi, davet ve oda kodu, kapanma. Test gerçek kullanıcı veya üretim verisi kullanmaz. Fiziksel iOS Safari/PWA ve gerçek Supabase bağlantısıyla son kullanıcı testi ayrıca gerekir.
