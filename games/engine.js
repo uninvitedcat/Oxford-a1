@@ -13,21 +13,24 @@ const GAME={
 const WORDS=[
  ['seed','tohum'],['sprout','filiz'],['leaf','yaprak'],['flower','çiçek'],['branch','dal'],['tree','ağaç'],['grove','koru'],['forest','orman'],['garden','bahçe'],['water','su'],['stone','taş'],['bridge','köprü'],['cloud','bulut'],['sun','güneş'],['rain','yağmur'],['snow','kar'],['path','patika'],['hill','tepe'],['turn left','sola dön'],['turn right','sağa dön'],['slow down','yavaşla'],['go straight','düz git'],['fast','hızlı'],['stop','dur'],['road','yol'],['finish','bitiş'],['start','başla'],['open','aç'],['close','kapat'],['jump','zıpla'],['pull','çek'],['push','it'],['key','anahtar'],['door','kapı'],['help','yardım'],['wait','bekle'],['plate','tabak'],['knife','bıçak'],['chop','doğra'],['cook','pişir'],['serve','servis et'],['tomato','domates'],['potato','patates'],['onion','soğan'],['carrot','havuç'],['look','bak'],['find','bul'],['under','altında'],['near','yakınında'],['behind','arkasında'],['tree stump','ağaç kütüğü'],['pond','gölet'],['bench','bank'],['cabin','kulübe'],['well','kuyu'],['mushroom','mantar']
 ];
+const GARDEN=[['acorn','palamut'],['fern','eğrelti otu'],['rose','gül'],['sunflower','ayçiçeği'],['mushroom','mantar'],['apple','elma'],['lemon','limon'],['pear','armut'],['lavender','lavanta'],['cactus','kaktüs'],['pine cone','çam kozalağı'],['olive','zeytin'],['tulip','lale'],['maple leaf','akçaağaç yaprağı'],['blueberry','yaban mersini']];
 const PLANTS=['','Seed','Sprout','Leaf','Flower','Sapling','Tree','Grove','Forest','Ancient tree','Canopy','Woodland'];
 function rand(obj){let x=obj.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;obj.rng=x>>>0||1;return obj.rng/4294967296}
 function int(obj,n){return Math.floor(rand(obj)*n)}
 function shuffle(a,o){for(let i=a.length-1;i>0;i--){const j=int(o,i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function makeQuiz(p,game){let range=game==='race'?WORDS.slice(18,27):game==='kitchen'?WORDS.slice(36,45):game==='platform'?WORDS.slice(27,36):game==='treasure'?WORDS.slice(45):WORDS.slice(0,18);
- const quizRng={rng:p.quizRng||p.rng};let choices=range.filter(v=>v[0]!==p.lastWord);const src=choices[int(quizRng,choices.length)],reverse=p.quizSeq%5>=3;p.lastWord=src[0];p.quizSeq++;const a=reverse?0:1,b=1-a,opts=[src[a]];while(opts.length<3){let v=range[int(quizRng,range.length)][a];if(!opts.includes(v))opts.push(v)}shuffle(opts,quizRng);p.quizRng=quizRng.rng;
- return{seq:p.quizSeq,question:src[b],options:opts,answer:opts.indexOf(src[a]),meaning:src[0]+' — '+src[1],reverse};
+function makeQuiz(p,game){let range=game==='merge'?GARDEN:game==='race'?WORDS.slice(18,27):game==='kitchen'?WORDS.slice(36,45):game==='platform'?WORDS.slice(27,36):game==='treasure'?WORDS.slice(45):WORDS.slice(0,18);
+ const quizRng={rng:p.quizRng||p.rng};let choices=range.filter(v=>v[0]!==p.lastWord);if(game==='merge'){if(p.gardenAsked.length===GARDEN.length)p.gardenAsked=[];choices=range.filter((v,i)=>!p.gardenAsked.includes(i));let seen=choices.filter(v=>p.gardenSeen.includes(GARDEN.indexOf(v)));if(seen.length)choices=seen}const src=choices[int(quizRng,choices.length)],reverse=p.quizSeq%5>=3;p.lastWord=src[0];p.quizSeq++;const a=reverse?0:1,b=1-a,opts=[src[a]];while(opts.length<3){let v=range[int(quizRng,range.length)][a];if(!opts.includes(v))opts.push(v)}shuffle(opts,quizRng);p.quizRng=quizRng.rng;
+ return{seq:p.quizSeq,question:src[b],options:opts,answer:opts.indexOf(src[a]),meaning:src[0]+' — '+src[1],reverse,...(game==='merge'?{gardenIcon:(p.gardenAsked.push(GARDEN.indexOf(src)),GARDEN.indexOf(src))}:{})};
 }
 function offer(p,game){if(!p.quiz)p.quiz=makeQuiz(p,game)}
 function player(id,name,seed,index){return{id,name:String(name||'Oyuncu').slice(0,24),index,rng:(seed>>>0)||1,score:0,words:0,combo:0,power:0,quizRng:(seed^0x9e3779b9)>>>0,quizSeq:0,quiz:null,feedback:'',feedbackTime:0,done:false,input:{x:0,y:0,jump:false},x:0,y:0,vx:0,vy:0}}
 function feedback(p,msg){p.feedback=msg;p.feedbackTime=3}
-function spawnTile(p){let free=[];p.board.forEach((v,i)=>{if(!v)free.push(i)});if(free.length)p.board[free[int(p,free.length)]]=rand(p)<.9?1:2}
-function lineMerge(line){let v=line.filter(Boolean),out=[],gain=0;for(let i=0;i<v.length;i++){if(v[i]===v[i+1]){let n=v[i]+1;out.push(n);gain+=2**n;i++}else out.push(v[i])}while(out.length<4)out.push(0);return{out,gain}}
-function mergeMove(p,dir){if(!['left','right','up','down'].includes(dir)||p.done)return false;let next=p.board.slice(),gain=0;for(let i=0;i<4;i++){let ix=Array.from({length:4},(_,j)=>dir==='left'||dir==='right'?i*4+j:j*4+i);if(dir==='right'||dir==='down')ix.reverse();let line=lineMerge(ix.map(k=>p.board[k]));gain+=line.gain;ix.forEach((k,j)=>next[k]=line.out[j])}
- if(next.every((v,i)=>v===p.board[i]))return false;p.previous=p.board.slice();p.board=next;p.combo=gain?p.combo+1:0;p.score+=gain+(p.combo>=3?3*p.combo:0);p.moves++;spawnTile(p);if(p.combo>=3)feedback(p,'Combo ×'+p.combo);if(gain||p.moves%4===0)offer(p,'merge');
+function gardenDiscover(p){for(const v of p.board)if(v){const id=p.gardenOrder[v-1];if(!p.gardenSeen.includes(id))p.gardenSeen.push(id)}}
+function spawnTile(p){let free=[];p.board.forEach((v,i)=>{if(!v)free.push(i)});if(!free.length)return -1;const slot=free[int(p,free.length)],r=rand(p);p.board[slot]=p.moves>=24&&r<.07?4:p.moves>=12&&r<.18?3:r<.37?2:1;gardenDiscover(p);return slot}
+function lineMerge(line){let v=line.filter(Boolean),out=[],gain=0;for(let i=0;i<v.length;i++){if(v[i]===v[i+1]){let n=Math.min(15,v[i]+1);out.push(n);gain+=2**n;i++}else out.push(v[i])}while(out.length<4)out.push(0);return{out,gain}}
+function planGardenMove(board,dir){const next=Array(16).fill(0),motions=[];let gain=0;for(let i=0;i<4;i++){let ix=Array.from({length:4},(_,j)=>dir==='left'||dir==='right'?i*4+j:j*4+i);if(dir==='right'||dir==='down')ix.reverse();const occupied=ix.filter(k=>board[k]);let dst=0;for(let j=0;j<occupied.length;j++){const from=occupied[j],to=ix[dst++],value=board[from],merged=value===board[occupied[j+1]];motions.push({from,to,value,merged});if(merged){motions.push({from:occupied[++j],to,value,merged});next[to]=Math.min(15,value+1);gain+=2**next[to]}else next[to]=value}}return{next,motions,gain}}
+function mergeMove(p,dir){if(!['left','right','up','down'].includes(dir)||p.done)return false;const {next,motions,gain}=planGardenMove(p.board,dir);
+ if(next.every((v,i)=>v===p.board[i]))return false;p.board=next;p.combo=gain?p.combo+1:0;p.score+=gain+(p.combo>=3?3*p.combo:0);p.moves++;const spawn=spawnTile(p);p.slide={seq:p.moves,motions,spawn};if(p.combo>=3)feedback(p,'Combo ×'+p.combo);if(gain||p.moves%3===0)offer(p,'merge');
  if(!mergePossible(p.board)&&!p.power&&!p.quiz)p.done=true;return true}
 function mergePossible(b){return b.some((v,i)=>!v||(i%4<3&&v===b[i+1])||(i<12&&v===b[i+4]))}
 const SHAPES=[[[0,0]],[[0,0],[1,0]],[[0,0],[0,1]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[0,1]],[[0,0],[1,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[0,1],[1,1],[1,2]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[1,0],[2,0],[2,1]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]]];
@@ -71,8 +74,8 @@ const LANDMARKS=[
 const WALLS=[[185,145,136,30],[399,145,136,30],[185,350,136,30],[399,350,136,30],[225,217,36,82],[459,217,36,82]];
 function resetPlatform(s){const l=LEVELS[s.level];s.switches=[false,false];s.gems=l.gems.map(v=>({x:v[0],y:v[1],taken:false}));s.players.forEach((p,i)=>{p.x=46+i*24;p.y=436;p.vy=0;p.vx=0;p.grounded=true;p.jumpHeld=false;p.jumpQueued=false;p.jumps=0;p.checkpointX=p.x;p.checkpointY=436;p.input={x:0,y:0,jump:false}})}
 function setOrder(s){s.orderAge=0;s.order=copy(RECIPES[s.orders%RECIPES.length]).map(t=>({...t,done:false}));s.counter=null;if(s.orders>=2&&s.players.length>=2)s.order.push({item:s.orders%2?'carrot':'tomato',method:'chop',done:false})}
-function create(game,people,seed,online=false){if(!GAME[game]||!Array.isArray(people)||!people.length||people.length>GAME[game].capacity)throw Error('Invalid game');seed=(Number(seed)>>>0)||1;let s={game,online,seed,rng:seed,elapsed:0,duration:game==='kitchen'&&people.length===1?420:GAME[game].duration,finished:false,result:'',team:0,players:people.map((p,i)=>player(p.id,p.name,seed,i))};
- if(game==='merge')s.players.forEach(p=>{p.board=Array(16).fill(0);p.moves=0;spawnTile(p);spawnTile(p)});
+function create(game,people,seed,online=false){if(!GAME[game]||!Array.isArray(people)||!people.length||people.length>GAME[game].capacity)throw Error('Invalid game');seed=(Number(seed)>>>0)||1;let s={game,online,seed,rng:seed,elapsed:0,duration:game==='merge'&&!online?null:game==='kitchen'&&people.length===1?420:GAME[game].duration,finished:false,result:'',team:0,players:people.map((p,i)=>player(p.id,p.name,seed,i))};
+ if(game==='merge')s.players.forEach(p=>{p.board=Array(16).fill(0);p.moves=0;p.gardenOrder=shuffle(Array.from({length:15},(_,i)=>i),{rng:(seed^0x85ebca6b)>>>0||1});p.gardenSeen=[];p.gardenAsked=[];p.slide=null;spawnTile(p);spawnTile(p)});
  if(game==='blocks')s.players.forEach(p=>{p.board=Array(64).fill(0);p.moves=0;refill(p)});
  if(game==='platform'){s.level=0;resetPlatform(s)}
  if(game==='race'){s.obstacles=[];s.length=1800;for(let d=95;d<1725;d+=95+int(s,38))s.obstacles.push({d,lane:int(s,3)-1});s.pickups=[];for(let d=140;d<1750;d+=125)s.pickups.push({d,lane:int(s,3)-1});s.players.forEach((p,i)=>{p.dist=0;p.lane=(i-(people.length-1)/2)*.45;p.speed=20;p.boost=0;p.steer=0;p.hits=[];p.coins=[];p.checkpoint=0;p.finishTime=0})}
@@ -105,7 +108,7 @@ function quizAnswer(s,p,a){if(!p.quiz||a.seq!==p.quiz.seq||!Number.isInteger(a.c
 function action(s,id,a){if(!s||s.finished||!a||typeof a!=='object')return false;const p=s.players.find(p=>p.id===id);if(!p)return false;
  if(a.type==='input'){if(a.jump===true&&!p.input.jump)p.jumpQueued=true;p.input={x:clamp(Number(a.x)||0,-1,1),y:clamp(Number(a.y)||0,-1,1),jump:a.jump===true};return true}
  if(a.type==='quiz')return quizAnswer(s,p,a);
- if(a.type==='power'&&p.power>0&&['merge','blocks'].includes(s.game)){p.power--;p.done=false;if(s.game==='merge'){let n=p.board.findIndex(v=>v===Math.min(...p.board.filter(Boolean)));if(n>=0)p.board[n]=0;}else{let i=p.board.findIndex(Boolean);if(i>=0){let row=i>>3;p.board.fill(0,row*8,row*8+8);}else refill(p);}feedback(p,'Power-up!');return true}
+ if(a.type==='power'&&p.power>0&&['merge','blocks'].includes(s.game)){p.power--;p.done=false;if(s.game==='merge'){let n=p.board.findIndex(v=>v===Math.min(...p.board.filter(Boolean)));if(n>=0)p.board[n]=0;p.slide=null;}else{let i=p.board.findIndex(Boolean);if(i>=0){let row=i>>3;p.board.fill(0,row*8,row*8+8);}else refill(p);}feedback(p,'Power-up!');return true}
  if(p.done)return false;
  if(s.game==='merge'&&a.type==='move')return mergeMove(p,a.dir);
  if(s.game==='blocks'){if(a.type==='select'&&Number.isInteger(a.slot)&&p.pieces[a.slot]){p.selected=a.slot;return true}if(a.type==='rotate'&&p.pieces[p.selected]){p.pieces[p.selected]=rotated(p.pieces[p.selected]);return true}if(a.type==='place')return place(p,a.x,a.y,a.slot)}
@@ -119,8 +122,8 @@ function tick(s,dt){if(!s||s.finished||!Number.isFinite(dt)||dt<=0)return;dt=Mat
  else if(s.game==='treasure'){moveTop(p,dt,WALLS);for(const r of s.relics||[])if(!r.taken&&Math.hypot(p.x-r.x,p.y-r.y)<23){r.taken=true;p.score+=5;s.team+=5;feedback(p,'Relic found! — Hatıra bulundu');offer(p,'treasure')}}}
  if(s.game==='platform'&&s.switches.every(Boolean)&&s.players.every(p=>Math.abs(p.x-LEVELS[s.level].gate.x)<32&&p.y>390)){s.team+=20;s.level++;if(s.level>=LEVELS.length){s.level=LEVELS.length-1;finish(s,'Ormanın kapıları açıldı!')}else resetPlatform(s)}
  if(['blocks','merge','race'].includes(s.game)&&s.players.every(p=>p.done)){finish(s,s.game==='race'?'Yarış tamamlandı!':'Bahçe tamamlandı!')}
- if(s.elapsed>=s.duration)finish(s,'Süre doldu');
+ if(s.duration!==null&&s.elapsed>=s.duration)finish(s,'Süre doldu');
 }
 function ranked(s){return [...s.players].sort((a,b)=>s.game==='race'?((b.dist||0)-(a.dist||0))||((a.finishTime||9999)-(b.finishTime||9999)):(b.score-a.score))}
-return{GAME,WORDS,PLANTS,SHAPES,LEVELS,KITCHEN,LANDMARKS,WALLS,create,action,tick,ranked,copy,clamp,lineMerge,mergeMove,mergePossible,canPlace,place,blockPossible,rotated,finish};
+return{GAME,WORDS,PLANTS,GARDEN,planGardenMove,SHAPES,LEVELS,KITCHEN,LANDMARKS,WALLS,create,action,tick,ranked,copy,clamp,lineMerge,mergeMove,mergePossible,canPlace,place,blockPossible,rotated,finish};
 });

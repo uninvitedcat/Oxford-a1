@@ -23,3 +23,6 @@ Test: `node games/test.cjs`. Bu test oyun kuralları, deterministik başlangıç
 - Oda protokolü 23: eski sürümdeki arkadaşların sayfayı yenilemesi gerekir. Konuk komutlarına onay ve yeniden gönderim, yinelenen komutları tek işleme, eski hareketi sıfırlama.
 - `node games/test.cjs`: motor, ağ şifreleme ve yeni mekaniklerin testleri.
 - `npm install --no-save --no-package-lock playwright`, `npx playwright install chromium webkit`, ardından `node games/mobile-test.cjs` (alternatif `VT_BROWSER=webkit node games/mobile-test.cjs`). Dört mobil ekran boyutu, altı oyun, iki/dört izole tarayıcı istemcisi, sahte oda servisi, davet ve oda kodu, kapanma. Test gerçek kullanıcı veya üretim verisi kullanmaz. Fiziksel iOS Safari/PWA ve gerçek Supabase bağlantısıyla son kullanıcı testi ayrıca gerekir.
+
+## v24 — Kelime Bahçesi
+15 original botanical watercolor tiles, seeded shuffled word order, a non-repeating quiz cycle, picture prompts, 155 ms movement/merge animations and swipe recognition during touch movement. Solo has no time limit; friend matches keep the same timed rules. The other five games retain their v23 graphics and gameplay.

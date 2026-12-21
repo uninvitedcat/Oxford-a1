@@ -22,3 +22,14 @@ test('v23: quiz randomness separated from board randomness, combo, power-up and 
 });
 test('v23: short tap buffered, double jump and checkpoint',()=>{let s=E.create('platform',people,seed,true),a=s.players[0];action(s,'p1','input',{jump:true});action(s,'p1','input',{jump:false});tick(s,.08);assert(a.y<420);action(s,'p1','input',{jump:true});tick(s,.02);assert.equal(a.jumps,2);let l=E.LEVELS[0];a.x=l.switches[0].x;a.y=l.switches[0].y;action(s,'p1','interact');a.y=530;tick(s,.02);assert.equal(a.x,l.switches[0].x)});
 test('v23: energy pickups, inertial steering and bonus boost',()=>{let s=E.create('race',people,seed,true),a=s.players[0];s.obstacles=[];s.pickups=[{d:10,lane:0}];a.lane=0;tick(s,.6);assert(a.coins.includes(0));assert(a.boost>0);action(s,'p1','input',{x:1,y:-1});tick(s,.3);assert(a.steer>1&&a.lane>0)});
+
+test('garden: 15 illustrated words, shared seeded order, fresh rounds, animation plan, untimed solo',()=>{
+ const s=E.create('merge',people,seed,true),[a,b]=s.players;
+ assert.equal(E.GARDEN.length,15);assert.equal(new Set(a.gardenOrder).size,15);assert.deepEqual(a.gardenOrder,b.gardenOrder);
+ assert.notDeepEqual(a.gardenOrder,E.create('merge',people,seed+1,true).players[0].gardenOrder);
+ const plan=E.planGardenMove([0,1,1,2,...Array(12).fill(0)],'left');
+ assert.deepEqual(plan.next.slice(0,4),[2,2,0,0]);assert.equal(plan.motions.length,3);assert.equal(plan.motions.filter(m=>m.merged).length,2);
+ const solo=E.create('merge',[people[0]],seed,false),p=solo.players[0];assert.equal(solo.duration,null);solo.elapsed=1000;E.tick(solo,.05);assert(!solo.finished);
+ const seen=new Set();for(let i=0;i<15;i++){p.board=[1,1,...Array(14).fill(0)];p.done=false;assert(E.action(solo,p.id,{type:'move',dir:'left'}));assert(p.slide.motions.length>=2);assert(p.slide.spawn>=0);assert(!seen.has(p.quiz.gardenIcon));seen.add(p.quiz.gardenIcon);assert(E.action(solo,p.id,{type:'quiz',seq:p.quiz.seq,choice:p.quiz.answer}))}
+ assert.equal(seen.size,15);
+});
