@@ -65,6 +65,9 @@ export async function build() {
   await writeFile(resolve(out, 'index.html'), html);
   for (const name of ['native.js','native-ready.js','native.css'])
     await copyFile(resolve(root, 'src', name), resolve(out, name));
+  await mkdir(resolve(out, 'games'), { recursive: true });
+  for (const name of ['engine.js','art.js','games.js','games.css'])
+    await copyFile(resolve(source, 'games', name), resolve(out, 'games', name));
   await copyFile(resolve(source,'manifest.webmanifest'), resolve(out,'manifest.webmanifest'));
   const icon = await readFile(resolve(source, 'icon.svg'));
   await copyFile(resolve(source, 'icon.svg'), resolve(out, 'icon.svg'));

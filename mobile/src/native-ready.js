@@ -9,6 +9,7 @@
   // Use the game's existing close logic, including its duel-forfeit confirmation.
   if (cap.getPlatform() === 'android' && cap.isPluginAvailable('App')) {
     plugins.App.addListener('backButton', ({ canGoBack }) => {
+      if (visible('vtg-root')) return window.VTGames?.close();
       if (visible('duel-modal')) return click('d-close');
       if (visible('lb-modal')) return click('lb-close');
       if (visible('welcome-modal')) return click('profile-close');
