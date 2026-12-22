@@ -1,4 +1,4 @@
-/* Exercise all seven solo stages with real inputs and collision physics.
+/* Exercise all fourteen solo stages with real inputs and collision physics.
    A bounded search finds short control sequences, which are then replayed
    through the same authoritative engine used by the multiplayer room. */
 const E=require('./engine.js'),assert=require('node:assert/strict');

@@ -175,3 +175,80 @@ html.winterfest #vtg-home-entry{border-top:3px solid #e0e9d9}
 #vtg-root[data-view=play][data-active-game=platform] .vtg-controls .action{border-radius:16px;background:#e8bd80;color:#493c2b!important;border-color:#f8d8a7;min-width:74px;box-shadow:0 3px #99764e}
 #vtg-root[data-view=play][data-active-game=platform] .vtg-controls .action:active{transform:translateY(3px);box-shadow:none}
 @media(orientation:landscape) and (max-height:600px){#vtg-root[data-view=play][data-active-game=platform] .vtg-hud h2{font-size:13px!important}#vtg-root[data-view=play][data-active-game=platform] .vtg-controls [data-hold=jump]{width:48px;height:48px}#vtg-root[data-view=play][data-active-game=platform] .vtg-mission{font-size:12px}}
+
+/* V28 colour system — coordinated warm/cool palettes, clearly separated layers.
+   Main accent is the primary action; secondary accent is movement or alternate action.
+   All six share typography, spacing, control sizes and readable semantic states. */
+#vtg-root[data-view=play][data-active-game=merge]{
+ --ui-bg:#F2E8D9;--ui-panel:#FFF8EC;--ui-soft:#E5DDCE;--ui-border:#A8B19E;--ui-text:#263B32;--ui-muted:#526658;
+ --ui-accent:#2E6957;--ui-on-accent:#FFF9EB;--ui-secondary:#D9AB73;--ui-on-secondary:#3D2B20;--ui-shadow:#BBAE99;
+ --ui-board:#325749;--ui-mission:#F8E1BE;--ui-mission-text:#3E3D2D;--ui-mission-muted:#6C5039;--ui-joy:#7D9E87
+}
+#vtg-root[data-view=play][data-active-game=blocks]{
+ --ui-bg:#222C40;--ui-panel:#2D3B53;--ui-soft:#3B4A65;--ui-border:#7888A3;--ui-text:#FFF7EB;--ui-muted:#D2DEF0;
+ --ui-accent:#F5C27F;--ui-on-accent:#382B20;--ui-secondary:#A3DCD0;--ui-on-secondary:#233E42;--ui-shadow:#121C2D;
+ --ui-board:#26374E;--ui-mission:#E8DDF2;--ui-mission-text:#3F3451;--ui-mission-muted:#645276;--ui-joy:#849AC7
+}
+#vtg-root[data-view=play][data-active-game=platform]{
+ --ui-bg:#243E37;--ui-panel:#304E45;--ui-soft:#3E6055;--ui-border:#809B87;--ui-text:#FFF6E3;--ui-muted:#D5E3D4;
+ --ui-accent:#F0C27E;--ui-on-accent:#382A1D;--ui-secondary:#B8D9C2;--ui-on-secondary:#263F36;--ui-shadow:#142820;
+ --ui-board:#45695D;--ui-mission:#F5E2C3;--ui-mission-text:#3A4939;--ui-mission-muted:#68503B;--ui-joy:#94B7A1
+}
+#vtg-root[data-view=play][data-active-game=platform]:is([data-scene=amber],[data-scene=fern],[data-scene=lantern],[data-scene=scarlet]){
+ --ui-bg:#3B2D30;--ui-panel:#503C40;--ui-soft:#664A4C;--ui-border:#B1867D;--ui-text:#FFF3DD;--ui-muted:#F0DCD2;
+ --ui-accent:#FFCD83;--ui-on-accent:#422C24;--ui-secondary:#B0D6CB;--ui-on-secondary:#263E38;--ui-shadow:#241B22;
+ --ui-board:#644A49;--ui-mission:#F9E2BA;--ui-mission-text:#49362C;--ui-mission-muted:#73513C;--ui-joy:#C69E99
+}
+#vtg-root[data-view=play][data-active-game=platform]:is([data-scene=river],[data-scene=mist],[data-scene=winter],[data-scene=coral],[data-scene=glacier]){
+ --ui-bg:#233C4B;--ui-panel:#2F4B59;--ui-soft:#3D5D6B;--ui-border:#8AB0BC;--ui-text:#FFF6E5;--ui-muted:#D7E5EB;
+ --ui-accent:#F1BE98;--ui-on-accent:#412D26;--ui-secondary:#B0E1D8;--ui-on-secondary:#234744;--ui-shadow:#142633;
+ --ui-board:#557D8C;--ui-mission:#F9E5CF;--ui-mission-text:#33454E;--ui-mission-muted:#6A5141;--ui-joy:#89B5C7
+}
+#vtg-root[data-view=play][data-active-game=platform]:is([data-scene=violet],[data-scene=opal],[data-scene=star],[data-scene=moon]){
+ --ui-bg:#2D304A;--ui-panel:#3D405B;--ui-soft:#4C506C;--ui-border:#969CBD;--ui-text:#FFF3E3;--ui-muted:#E0DFF1;
+ --ui-accent:#F3D18F;--ui-on-accent:#3C3021;--ui-secondary:#C7C4EB;--ui-on-secondary:#373350;--ui-shadow:#181B2F;
+ --ui-board:#495977;--ui-mission:#EEE3ED;--ui-mission-text:#3B3855;--ui-mission-muted:#66536C;--ui-joy:#A8ACD0
+}
+#vtg-root[data-view=play][data-active-game=kitchen]{
+ --ui-bg:#352B2A;--ui-panel:#493B37;--ui-soft:#5B4841;--ui-border:#B38E7A;--ui-text:#FFF5E5;--ui-muted:#E8D9CC;
+ --ui-accent:#F1BF82;--ui-on-accent:#472D25;--ui-secondary:#A0D1C6;--ui-on-secondary:#26443F;--ui-shadow:#241C20;
+ --ui-board:#355B61;--ui-mission:#F6E1BF;--ui-mission-text:#3D4037;--ui-mission-muted:#76503B;--ui-joy:#A3C5BD
+}
+#vtg-root[data-view=play][data-active-game=race]{
+ --ui-bg:#222F43;--ui-panel:#304359;--ui-soft:#40566C;--ui-border:#8299AE;--ui-text:#FFF6E6;--ui-muted:#D6E4F0;
+ --ui-accent:#FFBF83;--ui-on-accent:#472C20;--ui-secondary:#9EDDD4;--ui-on-secondary:#213D46;--ui-shadow:#152235;
+ --ui-board:#39576C;--ui-mission:#F5DEBD;--ui-mission-text:#364657;--ui-mission-muted:#735042;--ui-joy:#91B2C7
+}
+#vtg-root[data-view=play][data-active-game=treasure]{
+ --ui-bg:#283C40;--ui-panel:#354F50;--ui-soft:#466263;--ui-border:#93ADA3;--ui-text:#FFF5DE;--ui-muted:#D4E3D6;
+ --ui-accent:#F0CA80;--ui-on-accent:#3D3323;--ui-secondary:#B6DBCC;--ui-on-secondary:#233C36;--ui-shadow:#172A30;
+ --ui-board:#739F99;--ui-mission:#F2E2C4;--ui-mission-text:#3F4C40;--ui-mission-muted:#69513B;--ui-joy:#ACC9B9
+}
+#vtg-root[data-view=play][data-active-game]{
+ --g-bg:var(--ui-bg);--g-card:var(--ui-panel);--g-line:var(--ui-border);--g-text:var(--ui-text);--g-muted:var(--ui-muted);--g-green:var(--ui-muted);--g-soft:var(--ui-soft);--g-main:var(--ui-accent);--g-main-text:var(--ui-on-accent);
+ background:var(--ui-bg);color:var(--ui-text)
+}
+#vtg-root[data-view=play][data-active-game] .vtg-header{background:var(--ui-bg)}
+#vtg-root[data-view=play][data-active-game] .vtg-header .vtg-btn,#vtg-root[data-view=play][data-active-game] [data-act=sound]{background:var(--ui-panel);color:var(--ui-text);border-color:var(--ui-border)}
+#vtg-root[data-view=play][data-active-game] .vtg-brand,#vtg-root[data-view=play][data-active-game] .vtg-hud h2{color:var(--ui-text)}
+#vtg-root[data-view=play][data-active-game] .vtg-pill,#vtg-root[data-view=play][data-active-game] .vtg-score{background:var(--ui-panel);color:var(--ui-text);border-color:var(--ui-border)}
+#vtg-root[data-view=play][data-active-game] .vtg-mission{background:var(--ui-mission);color:var(--ui-mission-text);border-color:var(--ui-border)}
+#vtg-root[data-view=play][data-active-game] .vtg-mission span{color:var(--ui-mission-muted)}
+#vtg-root[data-view=play][data-active-game] .vtg-board{background:var(--ui-board);border-color:var(--ui-border);box-shadow:none}
+#vtg-root[data-view=play][data-active-game] .vtg-quiz-slot{background:var(--ui-panel);border-color:var(--ui-border)}
+#vtg-root[data-view=play][data-active-game] .vtg-quiz-top,#vtg-root[data-view=play][data-active-game] .vtg-quiz-idle{color:var(--ui-muted)}
+#vtg-root[data-view=play][data-active-game] .vtg-quiz-top strong{color:var(--ui-text)}
+#vtg-root[data-view=play][data-active-game] .vtg-quiz-idle span:first-child{color:var(--ui-accent)}
+#vtg-root[data-view=play][data-active-game=merge] .vtg-quiz-idle span:first-child{color:#2E6957}
+#vtg-root[data-view=play][data-active-game] .vtg-options button{background:var(--ui-soft);border-color:var(--ui-border);color:var(--ui-text)}
+#vtg-root[data-view=play][data-active-game] .vtg-options button:active{background:var(--ui-secondary);color:var(--ui-on-secondary)}
+#vtg-root[data-view=play][data-active-game] .vtg-controls button{background:var(--ui-soft);border-color:var(--ui-border);color:var(--ui-text);box-shadow:0 3px var(--ui-shadow)}
+#vtg-root[data-view=play][data-active-game] .vtg-controls button:is(.action,[data-hold=up],[data-power]:not(:disabled)){background:var(--ui-accent);border-color:var(--ui-accent);color:var(--ui-on-accent)!important;box-shadow:0 3px var(--ui-shadow)}
+#vtg-root[data-view=play][data-active-game] .vtg-controls button:is([data-hold=jump],[data-hold=down],[data-piece].selected){background:var(--ui-secondary);border-color:var(--ui-secondary);color:var(--ui-on-secondary)!important;box-shadow:0 3px var(--ui-shadow)}
+#vtg-root[data-view=play][data-active-game] .vtg-controls button:is(.held,:active){transform:translateY(2px);box-shadow:none;filter:brightness(.93)}
+#vtg-root[data-view=play][data-active-game] .vtg-controls button:disabled{opacity:.52;box-shadow:none}
+#vtg-root[data-view=play][data-active-game] .vtg-joystick{background:radial-gradient(circle,var(--ui-soft) 0 24%,var(--ui-panel) 25% 61%,var(--ui-border) 63%,var(--ui-bg) 70%);border-color:var(--ui-border)}
+#vtg-root[data-view=play][data-active-game] .vtg-stick-knob{background:radial-gradient(circle at 35% 25%,#F7EEDD,var(--ui-joy) 56%,var(--ui-panel));border-color:var(--ui-border)}
+#vtg-root[data-view=play][data-active-game] .vtg-feedback{background:var(--ui-panel);color:var(--ui-text);border-color:var(--ui-border)}
+.vtg-cover-image[data-cover=race]{background-image:none;background-color:#7596A0}
+.vtg-cover-image[data-cover=treasure]{background-image:none;background-color:#86AEA3}

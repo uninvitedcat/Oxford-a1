@@ -5,10 +5,10 @@ const action=(s,id,type,extra={})=>E.action(s,id,{type,...extra});
 function test(name,fn){fn();console.log('PASS',name)}
 test('merge: seeded equal board, four-direction move, one merge per tile, quiz and multiplayer independence',()=>{let s=E.create('merge',people,seed,true),[a,b]=s.players;assert.deepEqual(a.board,b.board);a.board=[1,1,1,1,...Array(12).fill(0)];assert.deepEqual(E.lineMerge([1,1,1,1]),{out:[2,2,0,0],gain:8});action(s,'p1','move',{dir:'left'});assert(a.score>=8);assert(b.score===0);assert(a.quiz);action(s,'p1','quiz',{seq:a.quiz.seq,choice:a.quiz.answer});assert.equal(a.words,1);assert(!a.quiz);assert(!E.action(s,'other',{type:'move',dir:'left'}));});
 test('blocks: place, reject overlap, clear full row, rotate, fair board, refill',()=>{let s=E.create('blocks',people,seed,true),[a,b]=s.players;assert.deepEqual(a.pieces,b.pieces);a.board.splice(0,7,1,1,1,1,1,1,1);a.pieces=[{cells:[[0,0]],color:2,word:'seed'},{cells:[[0,0],[1,0]],color:2,word:'leaf'},{cells:[[0,0]],color:3,word:'tree'}];assert(!action(s,'p1','place',{slot:0,x:0,y:0}));assert(action(s,'p1','place',{slot:0,x:7,y:0}));assert(a.board.slice(0,8).every(v=>!v));assert(a.quiz);action(s,'p1','select',{slot:1});action(s,'p1','rotate');assert.deepEqual(a.pieces[1].cells,[[0,0],[0,1]]);action(s,'p1','place',{slot:1,x:0,y:0});action(s,'p1','place',{slot:2,x:2,y:0});assert(a.pieces.every(Boolean));});
-test('platform: seven stages, gates, alternating roles, hold-and-release, moving ferry, twin seals and exit',()=>{
+test('platform: fourteen stages, gates, alternating roles, hold-and-release, moving ferry, twin seals and exit',()=>{
  const s=E.create('platform',people,seed,true),[a,b]=s.players;
  const stand=(p,q)=>{p.x=q.x;p.y=q.y;p.vx=p.vy=0;p.grounded=true;p.input={x:0,y:0,jump:false};p.jumps=0};
- assert.equal(E.LEVELS.length,7);
+ assert.equal(E.LEVELS.length,14);
  action(s,a.id,'input',{jump:true,x:0});tick(s,.25);assert(a.y<380);action(s,a.id,'input',{jump:false,x:0});tick(s,1.4);
  a.x=210;a.y=475;a.vy=120;tick(s,.5);assert(a.x<100);
  for(let level=0;level<E.LEVELS.length;level++){const l=E.LEVELS[level];assert.equal(s.level,level);
