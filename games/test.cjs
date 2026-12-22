@@ -42,3 +42,8 @@ test('v25 blocks: lifted drag, edge-safe snap, 17 shapes, word variation and lin
  a.pieces=[{cells:[[0,0]],color:3,word:'book'},q,q];a.board.fill(1,0,7);assert(action(s,a.id,'place',{slot:0,x:7,y:0}));assert.equal(a.blockFx.clear.length,8);assert.deepEqual(a.blockFx.placed,[7]);assert.equal(a.quiz.question,'book');assert.equal(a.board.filter(Boolean).length,0);
  const solo=E.create('blocks',[people[0]],seed);assert.equal(solo.duration,null);solo.elapsed=10000;E.tick(solo,.05);assert(!solo.finished);
 });
+test('Forest Kitchen: acceleration, interaction radius, objective and return',()=>{
+ const s=E.create('kitchen',[people[0]],seed),p=s.players[0];
+ assert.equal(E.kitchenGoal(s,p)[2],'tomato');action(s,p.id,'input',{x:1});tick(s,.02);assert(p.vx>0&&p.vx<1);assert(p.stride>0);
+ p.x=85;p.y=175;action(s,p.id,'interact');assert.equal(E.kitchenGoal(s,p)[2],'chop');action(s,p.id,'interact');assert.equal(p.carry,null);
+});

@@ -99,8 +99,26 @@ function raceTick(s,p,dt){if(p.done)return;p.steer+=(p.input.x*1.95-p.steer)*Mat
  for(let i=0;i<s.pickups.length;i++){const o=s.pickups[i];if(!p.coins.includes(i)&&old<o.d+5&&p.dist>=o.d-4&&Math.abs(p.lane-o.lane)<.44){p.coins.push(i);p.score+=8;p.boost=Math.max(p.boost,1.2);feedback(p,'Energy +8')}}if(Math.abs(p.lane)>1.19)p.speed*=1-dt*.26;const cp=Math.floor(p.dist/210);if(cp>p.checkpoint){p.checkpoint=cp;offer(p,'race');p.score+=3}
  if(p.dist>=s.length){p.dist=s.length;p.done=true;p.finishTime=s.elapsed;p.score+=Math.max(0,Math.floor(100-s.elapsed));feedback(p,'Finish!')}
 }
-function kitchenAction(s,p){if(p.busy>0)return;let q=KITCHEN.map(v=>({...v,d:Math.hypot(v.x-p.x,v.y-p.y)})).sort((a,b)=>a.d-b.d)[0];if(q.d>77){feedback(p,'Bir istasyona yaklaş');return}
- if(['tomato','potato','onion','carrot'].includes(q.kind)){p.carry={item:q.kind,method:''};feedback(p,q.name);return}
+function kitchenNear(p){return KITCHEN.map(q=>({...q,d:Math.hypot(q.x-p.x,q.y-p.y)})).sort((a,b)=>a.d-b.d)[0]}
+function kitchenGoal(s,p){
+ const task=s.order.find(v=>!v.done&&v.item===p.carry?.item)||s.order.find(v=>!v.done);
+ if(!task)return ['Order complete!','Sipariş tamamlandı','serve'];
+ const item=task.item,tr={tomato:'Domates',potato:'Patates',onion:'Soğan',carrot:'Havuç'}[item],verb=task.method==='cook'?'Cook':'Chop';
+ if(!p.carry)return ['Pick up the '+item+'.',tr+' al',item];
+ if(p.carry.item!==item||p.carry.method&&p.carry.method!==task.method)return ['Return the '+p.carry.item+'.','Malzemeyi kasasına geri koy',p.carry.item];
+ if(!p.carry.method)return [verb+' the '+item+'.',tr+(item==='carrot'?'u':item==='onion'?'ı':'i')+(verb==='Cook'?' pişir':' doğra'),task.method];
+ return ['Serve the '+item+'.','Tabağı servis et','serve']
+}
+function kitchenWalk(p,dt){
+ const k=1-Math.exp(-dt*19),n=Math.max(1,Math.hypot(p.input.x,p.input.y));
+ p.vx+=(p.input.x/n-p.vx)*k;p.vy+=(p.input.y/n-p.vy)*k;
+ const oldX=p.x,oldY=p.y,raw=p.input;p.input={x:p.vx,y:p.vy};moveTop(p,dt,KITCHEN_WALLS);p.input=raw;
+ const dx=p.x-oldX,dy=p.y-oldY,d=Math.hypot(dx,dy);
+ p.walking=d>.08;p.stride=(p.stride||0)+d*.145;
+ if(p.walking){p.faceX=dx/d;p.faceY=dy/d}
+}
+function kitchenAction(s,p){if(p.busy>0)return;let q=kitchenNear(p);if(q.d>88){feedback(p,'Bir istasyona yaklaş');return}
+ if(['tomato','potato','onion','carrot'].includes(q.kind)){if(p.carry?.item===q.kind){p.carry=null;feedback(p,'Returned — geri koydun');return}p.carry={item:q.kind,method:''};feedback(p,q.name);return}
  if(q.kind==='counter'){if(p.carry&&!s.counter){s.counter=p.carry;p.carry=null;feedback(p,'Arkadaşına bıraktın')}else if(!p.carry&&s.counter){p.carry=s.counter;s.counter=null;feedback(p,'Malzemeyi aldın')}else feedback(p,'Tezgâh dolu veya boş');return}
  if(!p.carry){feedback(p,'Önce bir malzeme al');return}
  if(q.kind==='chop'||q.kind==='cook'){if(p.carry.method){feedback(p,'Bu malzeme hazır');return}p.busy=q.kind==='cook'?2:.9;p.preparing=q.kind;feedback(p,q.name+' '+p.carry.item);return}
@@ -122,12 +140,12 @@ function tick(s,dt){if(!s||s.finished||!Number.isFinite(dt)||dt<=0)return;dt=Mat
  for(const p of s.players){if(p.feedbackTime>0)p.feedbackTime=Math.max(0,p.feedbackTime-dt);
  if(s.game==='platform')platformTick(s,p,dt);
  else if(s.game==='race')raceTick(s,p,dt);
- else if(s.game==='kitchen'){if(p.busy<=0)moveTop(p,dt,KITCHEN_WALLS);if(p.busy>0){p.busy-=dt;if(p.busy<=0&&p.carry){p.carry.method=p.preparing;feedback(p,'Ready — hazır')}}}
+ else if(s.game==='kitchen'){if(p.busy<=0)kitchenWalk(p,dt);else{p.walking=false;p.vx=p.vy=0}if(p.busy>0){p.busy-=dt;if(p.busy<=0&&p.carry){p.carry.method=p.preparing;feedback(p,'Ready — hazır')}}}
  else if(s.game==='treasure'){moveTop(p,dt,WALLS);for(const r of s.relics||[])if(!r.taken&&Math.hypot(p.x-r.x,p.y-r.y)<23){r.taken=true;p.score+=5;s.team+=5;feedback(p,'Relic found! — Hatıra bulundu');offer(p,'treasure')}}}
  if(s.game==='platform'&&s.switches.every(Boolean)&&s.players.every(p=>Math.abs(p.x-LEVELS[s.level].gate.x)<32&&p.y>390)){s.team+=20;s.level++;if(s.level>=LEVELS.length){s.level=LEVELS.length-1;finish(s,'Ormanın kapıları açıldı!')}else resetPlatform(s)}
  if(['blocks','merge','race'].includes(s.game)&&s.players.every(p=>p.done)){finish(s,s.game==='race'?'Yarış tamamlandı!':'Bahçe tamamlandı!')}
  if(s.duration!==null&&s.elapsed>=s.duration)finish(s,'Süre doldu');
 }
 function ranked(s){return [...s.players].sort((a,b)=>s.game==='race'?((b.dist||0)-(a.dist||0))||((a.finishTime||9999)-(b.finishTime||9999)):(b.score-a.score))}
-return{GAME,WORDS,BLOCK_WORDS,blockSize,blockDragTarget,PLANTS,GARDEN,planGardenMove,SHAPES,LEVELS,KITCHEN,LANDMARKS,WALLS,create,action,tick,ranked,copy,clamp,lineMerge,mergeMove,mergePossible,canPlace,place,blockPossible,rotated,finish};
+return{kitchenNear,kitchenGoal,GAME,WORDS,BLOCK_WORDS,blockSize,blockDragTarget,PLANTS,GARDEN,planGardenMove,SHAPES,LEVELS,KITCHEN,LANDMARKS,WALLS,create,action,tick,ranked,copy,clamp,lineMerge,mergeMove,mergePossible,canPlace,place,blockPossible,rotated,finish};
 });
