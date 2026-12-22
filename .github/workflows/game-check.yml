@@ -25,6 +25,7 @@ jobs:
         with:
           node-version: 22
       - run: node games/test.cjs
+      - run: node games/okey-test.cjs
       - run: node games/study-integration.cjs
       - run: node games/seo-test.cjs
       - run: npm install --no-save --no-package-lock playwright@1.62.1
@@ -36,6 +37,7 @@ jobs:
         run: |
           mkdir -p /tmp/vt-shots
           node games/mobile-test.cjs
+          node games/social-test.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
