@@ -29,3 +29,6 @@ Test: `node games/test.cjs`. Bu test oyun kuralları, deterministik başlangıç
 
 ## v25 — Kelime Blokları
 Botanical cream/sage board, eight matte tile colors, 17 shapes, 48 everyday vocabulary words, a non-repeating quiz cycle, lifted drag with a visible placement preview, snap-back on invalid release, 145 ms placement and 340 ms line clear effects. Solo is untimed, multiplayer is unchanged. Tap-to-place and keyboard controls remain.
+
+## v27 — Forest Adventure
+Seven original co-op forest levels with role-specific switches, physical vine gates, a held floor plate and partner release, a drawbridge, simultaneous seals, a moving ferry with passenger transport, rope platforms, and a finale that combines two mechanisms. Single-player uses explicit plate/seal activation. Players must reach the exit together. The shared time budget is 20 minutes, and checkpoint respawns preserve mechanism progress. Smooth accelerated movement, coyote time, buffered and variable-height double jumps, original illustrated environments and characters, bilingual actionable objectives, and synthesized music and effects. Guest movement is predicted locally with host state reconciliation; puzzles and wins remain host-authoritative. Both solo and paired playthroughs are replayed through real movement physics in the engine tests.

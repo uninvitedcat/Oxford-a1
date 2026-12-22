@@ -5,7 +5,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), copy=o=>JSON.parse(JSON.stringif
 const GAME={
  merge:{name:'Kelime Bahçesi',tag:'Strateji',description:'Tohumları birleştir, bahçeni büyüt.',capacity:2,w:540,h:540,duration:150},
  blocks:{name:'Kelime Blokları',tag:'Bulmaca',description:'Blokları yerleştir, satırları temizle.',capacity:2,w:540,h:640,duration:150},
- platform:{name:'Orman Macerası',tag:'Macera',description:'Engelleri aş, mekanizmaları çalıştır.',capacity:2,w:760,h:480,duration:300},
+ platform:{name:'Orman Macerası',tag:'Macera',description:'Engelleri aş, mekanizmaları çalıştır.',capacity:2,w:760,h:480,duration:1200},
  race:{name:'VocabRace',tag:'Yarış',description:'Pistte hızlan, rakiplerini geç.',capacity:4,w:540,h:620,duration:130},
  kitchen:{name:'Forest Kitchen',tag:'İş birliği',description:'Siparişleri hazırla ve servis et.',capacity:4,w:720,h:540,duration:260},
  treasure:{name:'Hazine Avı',tag:'Keşif',description:'İpuçlarını takip et, sandıkları bul.',capacity:4,w:720,h:540,duration:180}
@@ -13,13 +13,14 @@ const GAME={
 const WORDS=[
  ['seed','tohum'],['sprout','filiz'],['leaf','yaprak'],['flower','çiçek'],['branch','dal'],['tree','ağaç'],['grove','koru'],['forest','orman'],['garden','bahçe'],['water','su'],['stone','taş'],['bridge','köprü'],['cloud','bulut'],['sun','güneş'],['rain','yağmur'],['snow','kar'],['path','patika'],['hill','tepe'],['turn left','sola dön'],['turn right','sağa dön'],['slow down','yavaşla'],['go straight','düz git'],['fast','hızlı'],['stop','dur'],['road','yol'],['finish','bitiş'],['start','başla'],['open','aç'],['close','kapat'],['jump','zıpla'],['pull','çek'],['push','it'],['key','anahtar'],['door','kapı'],['help','yardım'],['wait','bekle'],['plate','tabak'],['knife','bıçak'],['chop','doğra'],['cook','pişir'],['serve','servis et'],['tomato','domates'],['potato','patates'],['onion','soğan'],['carrot','havuç'],['look','bak'],['find','bul'],['under','altında'],['near','yakınında'],['behind','arkasında'],['tree stump','ağaç kütüğü'],['pond','gölet'],['bench','bank'],['cabin','kulübe'],['well','kuyu'],['mushroom','mantar']
 ];
+const ADVENTURE_WORDS=[...WORDS.slice(27,36),['bridge','köprü'],['gate','geçit'],['rope','halat'],['hold','tut'],['together','birlikte'],['ferry','sal'],['step','adım'],['climb','tırman'],['cross','karşıya geç'],['platform','platform'],['friend','arkadaş'],['release','serbest bırak'],['stand','ayakta dur'],['follow','takip et'],['exit','çıkış'],['safe','güvenli'],['help your friend','arkadaşına yardım et'],['jump over','üzerinden zıpla'],['open the gate','geçidi aç'],['wait here','burada bekle'],['stand on the plate','plakanın üzerinde dur']];
 const BLOCK_WORDS=[...WORDS.slice(0,18),['home','ev'],['book','kitap'],['bread','ekmek'],['milk','süt'],['chair','sandalye'],['table','masa'],['door','kapı'],['window','pencere'],['bag','çanta'],['friend','arkadaş'],['morning','sabah'],['night','gece'],['walk','yürümek'],['read','okumak'],['write','yazmak'],['play','oynamak'],['happy','mutlu'],['small','küçük'],['big','büyük'],['warm','ılık'],['cold','soğuk'],['river','nehir'],['bird','kuş'],['apple','elma'],['coffee','kahve'],['school','okul'],['work','iş'],['shop','mağaza'],['street','sokak'],['city','şehir']];
 const GARDEN=[['acorn','palamut'],['fern','eğrelti otu'],['rose','gül'],['sunflower','ayçiçeği'],['mushroom','mantar'],['apple','elma'],['lemon','limon'],['pear','armut'],['lavender','lavanta'],['cactus','kaktüs'],['pine cone','çam kozalağı'],['olive','zeytin'],['tulip','lale'],['maple leaf','akçaağaç yaprağı'],['blueberry','yaban mersini']];
 const PLANTS=['','Seed','Sprout','Leaf','Flower','Sapling','Tree','Grove','Forest','Ancient tree','Canopy','Woodland'];
 function rand(obj){let x=obj.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;obj.rng=x>>>0||1;return obj.rng/4294967296}
 function int(obj,n){return Math.floor(rand(obj)*n)}
 function shuffle(a,o){for(let i=a.length-1;i>0;i--){const j=int(o,i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function makeQuiz(p,game){let range=game==='merge'?GARDEN:game==='blocks'?BLOCK_WORDS:game==='race'?WORDS.slice(18,27):game==='kitchen'?WORDS.slice(36,45):game==='platform'?WORDS.slice(27,36):game==='treasure'?WORDS.slice(45):WORDS.slice(0,18);
+function makeQuiz(p,game){let range=game==='merge'?GARDEN:game==='blocks'?BLOCK_WORDS:game==='race'?WORDS.slice(18,27):game==='kitchen'?WORDS.slice(36,45):game==='platform'?ADVENTURE_WORDS:game==='treasure'?WORDS.slice(45):WORDS.slice(0,18);
  const quizRng={rng:p.quizRng||p.rng};let choices=range.filter(v=>v[0]!==p.lastWord);if(game==='merge'){if(p.gardenAsked.length===GARDEN.length)p.gardenAsked=[];choices=range.filter((v,i)=>!p.gardenAsked.includes(i));let seen=choices.filter(v=>p.gardenSeen.includes(GARDEN.indexOf(v)));if(seen.length)choices=seen}if(game==='blocks'){if(p.blockAsked.length===range.length)p.blockAsked=[];choices=range.filter(v=>!p.blockAsked.includes(v[0]));const recent=choices.find(v=>v[0]===p.blockWord);if(recent)choices=[recent]}const src=choices[int(quizRng,choices.length)],reverse=p.quizSeq%5>=3;p.lastWord=src[0];if(game==='blocks')p.blockAsked.push(src[0]);p.quizSeq++;const a=reverse?0:1,b=1-a,opts=[src[a]];while(opts.length<3){let v=range[int(quizRng,range.length)][a];if(!opts.includes(v))opts.push(v)}shuffle(opts,quizRng);p.quizRng=quizRng.rng;
  return{seq:p.quizSeq,question:src[b],options:opts,answer:opts.indexOf(src[a]),meaning:src[0]+' — '+src[1],reverse,...(game==='merge'?{gardenIcon:(p.gardenAsked.push(GARDEN.indexOf(src)),GARDEN.indexOf(src))}:{})};
 }
@@ -50,9 +51,13 @@ function place(p,x,y,slot){if(p.done||!Number.isInteger(slot)||slot<0||slot>2)re
  if(p.pieces.every(v=>!v))refill(p);else p.selected=p.pieces.findIndex(Boolean);if(p.moves%4===0)offer(p,'blocks');if(!blockPossible(p)&&!p.power&&!p.quiz)p.done=true;return true;
 }
 const LEVELS=[
- {name:'Moss Bridge',floor:[[0,155],[215,390],[457,600],[650,760]],platforms:[[65,350,100],[283,315,108],[485,350,102]],switches:[{x:116,y:350},{x:337,y:315}],gate:{x:711,y:436},gems:[[240,402],[532,317],[686,404]]},
- {name:'Stone Terrace',floor:[[0,138],[206,357],[429,570],[630,760]],platforms:[[95,346,90],[237,342,98],[453,318,105],[622,346,94]],switches:[{x:285,y:342},{x:505,y:318}],gate:{x:714,y:436},gems:[[147,311],[482,280],[676,311]]},
- {name:'Winter Summit',floor:[[0,146],[224,362],[425,576],[644,760]],platforms:[[51,354,95],[240,316,110],[436,345,94],[485,272,92],[652,330,83]],switches:[{x:294,y:316},{x:530,y:272}],gate:{x:712,y:436},gems:[[103,318],[486,311],[690,295]]}
+ {name:'Moss Bridge',tr:'Yosun Köprüsü',scene:'moss',mode:'relay',floor:[[0,192],[245,407],[468,760]],platforms:[[96,355,110],[350,345,106],[490,345,106]],switches:[{x:145,y:436,role:0,kind:'lever',en:'Pull the lever.',tr:'Kolu çek.'},{x:550,y:345,role:1,kind:'lever',en:'Open the gate.',tr:'Kapıyı aç.'}],gates:[{x:235,needs:[0]},{x:646,needs:[0,1]}],gate:{x:714,y:436},gems:[[302,402],[552,310],[685,401]]},
+ {name:'River of Trust',tr:'Güven Deresi',scene:'river',mode:'plate',floor:[[0,175],[222,400],[474,760]],platforms:[[315,355,100],[467,345,98]],switches:[{x:122,y:436,role:0,kind:'plate',en:'Stand on the plate.',tr:'Plakanın üzerinde dur.'},{x:565,y:436,role:1,kind:'lever',en:'Release the bridge.',tr:'Geçidi kalıcı olarak aç.'}],gates:[{x:248,needs:[0],latch:1},{x:650,needs:[1]}],gate:{x:714,y:436},gems:[[291,398],[525,312],[683,398]]},
+ {name:'The Fallen Bridge',tr:'Kırık Köprü',scene:'amber',mode:'bridge',floor:[[0,235],[500,760]],platforms:[[520,345,110]],bridge:[226,435,288],switches:[{x:155,y:436,role:1,kind:'lever',en:'Lower the bridge.',tr:'Köprüyü indir.'},{x:570,y:345,role:0,kind:'lever',en:'Unlock the passage.',tr:'Geçidi aç.'}],gates:[{x:215,needs:[0]},{x:655,needs:[0,1]}],gate:{x:714,y:436},gems:[[365,400],[575,310],[690,400]]},
+ {name:'Twin Stones',tr:'İkiz Mühürler',scene:'violet',mode:'sync',floor:[[0,310],[385,545],[597,760]],platforms:[[170,335,104],[404,337,103],[602,342,91]],switches:[{x:116,y:436,role:0,kind:'sync',en:'Stand on your seal.',tr:'Kendi mühründe dur.'},{x:222,y:335,role:1,kind:'sync',en:'Stand on your seal.',tr:'Kendi mühründe dur.'}],pairs:[[0,1]],gates:[{x:310,needs:[0,1]}],gate:{x:719,y:436},gems:[[220,300],[461,300],[648,308]]},
+ {name:'Wind Ferry',tr:'Rüzgâr Salı',scene:'mist',mode:'ferry',floor:[[0,230],[575,760]],platforms:[[596,350,93]],ferry:{from:198,to:510,y:398,w:110,control:0},switches:[{x:137,y:436,role:0,kind:'lever',en:'Start the ferry.',tr:'Salı çalıştır.'},{x:620,y:436,role:1,kind:'lever',en:'Open the landing gate.',tr:'İniş kapısını aç.'}],gates:[{x:202,needs:[0]},{x:666,needs:[1]}],gate:{x:718,y:436},gems:[[256,365],[434,365],[642,315]]},
+ {name:'Canopy Rescue',tr:'Dalların Arasında',scene:'winter',mode:'rope',floor:[[0,198],[261,406],[467,760]],platforms:[[100,354,92],[475,336,95],[615,350,92]],extra:[[265,365,97],[348,304,92],[422,249,102]],switches:[{x:143,y:354,role:1,kind:'lever',en:'Lower the rope steps.',tr:'Halat basamaklarını indir.'},{x:473,y:249,role:0,kind:'lever',en:'Ring the rescue bell.',tr:'Kurtarma çanını çal.'}],gates:[{x:254,needs:[0]},{x:646,needs:[0,1]}],gate:{x:715,y:436},gems:[[315,333],[470,213],[671,312]]},
+ {name:'Moonlit Sanctuary',tr:'Ay Işığı Tapınağı',scene:'moon',mode:'final',floor:[[0,185],[245,415],[467,760]],platforms:[[292,345,99],[505,330,90]],switches:[{x:118,y:436,role:1,kind:'plate',en:'Hold the moon plate.',tr:'Ay plakasında bekle.'},{x:350,y:345,role:0,kind:'lever',en:'Release your friend.',tr:'Arkadaşının yolunu aç.'},{x:516,y:436,role:0,kind:'sync',en:'Activate your seal.',tr:'Kendi mühründe dur.'},{x:550,y:330,role:1,kind:'sync',en:'Activate your seal.',tr:'Kendi mühründe dur.'}],pairs:[[2,3]],gates:[{x:234,needs:[0],latch:1},{x:465,needs:[1]},{x:659,needs:[2,3]}],gate:{x:714,y:436},gems:[[342,310],[548,294],[690,400]]}
 ];
 const KITCHEN=[
  {x:85,y:92,kind:'tomato',name:'Tomato'},{x:225,y:92,kind:'potato',name:'Potato'},{x:365,y:92,kind:'onion',name:'Onion'},{x:505,y:92,kind:'carrot',name:'Carrot'},
@@ -76,7 +81,7 @@ const LANDMARKS=[
  {name:'Mushroom',tr:'mantar',x:365,y:258,color:'#c47c6c'}
 ];
 const WALLS=[[185,145,136,30],[399,145,136,30],[185,350,136,30],[399,350,136,30],[225,217,36,82],[459,217,36,82]];
-function resetPlatform(s){const l=LEVELS[s.level];s.switches=[false,false];s.gems=l.gems.map(v=>({x:v[0],y:v[1],taken:false}));s.players.forEach((p,i)=>{p.x=46+i*24;p.y=436;p.vy=0;p.vx=0;p.grounded=true;p.jumpHeld=false;p.jumpQueued=false;p.jumps=0;p.checkpointX=p.x;p.checkpointY=436;p.input={x:0,y:0,jump:false}})}
+function resetPlatform(s){const l=LEVELS[s.level];s.switches=l.switches.map(()=>false);s.padReady=l.switches.map(()=>false);s.syncHold=0;s.ferryAge=0;s.ferryX=l.ferry?.from??null;s.ferryDelta=0;s.gems=l.gems.map(v=>({x:v[0],y:v[1],taken:false}));s.players.forEach((p,i)=>{p.x=46+i*24;p.y=436;p.vy=0;p.vx=0;p.grounded=true;p.jumpHeld=false;p.jumpQueued=false;p.jumps=0;p.coyote=.105;p.jumpBuffer=0;p.riding=false;p.face=1;p.stride=0;p.landAge=0;p.checkpointX=p.x;p.checkpointY=436;p.input={x:0,y:0,jump:false}})}
 function setOrder(s){s.orderAge=0;s.order=copy(RECIPES[s.orders%RECIPES.length]).map(t=>({...t,done:false}));s.counter=null;if(s.orders>=2&&s.players.length>=2)s.order.push({item:s.orders%2?'carrot':'tomato',method:'chop',done:false})}
 function create(game,people,seed,online=false){if(!GAME[game]||!Array.isArray(people)||!people.length||people.length>GAME[game].capacity)throw Error('Invalid game');seed=(Number(seed)>>>0)||1;let s={game,online,seed,rng:seed,elapsed:0,duration:['merge','blocks'].includes(game)&&!online?null:game==='kitchen'&&people.length===1?420:GAME[game].duration,finished:false,result:'',team:0,players:people.map((p,i)=>player(p.id,p.name,seed,i))};
  if(game==='merge')s.players.forEach(p=>{p.board=Array(16).fill(0);p.moves=0;p.gardenOrder=shuffle(Array.from({length:15},(_,i)=>i),{rng:(seed^0x85ebca6b)>>>0||1});p.gardenSeen=[];p.gardenAsked=[];p.slide=null;spawnTile(p);spawnTile(p)});
@@ -88,12 +93,56 @@ function create(game,people,seed,online=false){if(!GAME[game]||!Array.isArray(pe
  return s}
 function rectHit(x,y,r,b){return x+r>b[0]&&x-r<b[0]+b[2]&&y+r>b[1]&&y-r<b[1]+b[3]}
 function moveTop(p,dt,walls=[]){let x=Number(p.input.x)||0,y=Number(p.input.y)||0,n=Math.max(1,Math.hypot(x,y)),speed=170;let nx=clamp(p.x+x/n*speed*dt,28,692),ny=clamp(p.y+y/n*speed*dt,30,510);if(!walls.some(b=>rectHit(nx,p.y,13,b)))p.x=nx;if(!walls.some(b=>rectHit(p.x,ny,13,b)))p.y=ny}
-function platformTick(s,p,dt){const l=LEVELS[s.level],old=p.y;p.vx+=(p.input.x*218-p.vx)*Math.min(1,dt*14);p.x=clamp(p.x+p.vx*dt,15,745);if((p.jumpQueued||p.input.jump&&!p.jumpHeld)&&(p.grounded||(p.jumps||0)<2)){p.vy=p.grounded?-485:-405;p.jumps=(p.jumps||0)+1;p.grounded=false}p.jumpQueued=false;p.jumpHeld=p.input.jump;p.vy+=920*dt;p.y+=p.vy*dt;p.grounded=false;
- const surfaces=[...l.floor.map(([a,b])=>[a,436,b-a]),...l.platforms];if(p.vy>=0){const hit=surfaces.filter(([x,y,w])=>p.x+7>x&&p.x-7<x+w&&old<=y+1&&p.y>=y).sort((a,b)=>a[1]-b[1])[0];if(hit){p.y=hit[1];p.vy=0;p.grounded=true;p.jumps=0}}
- if(p.y>510){p.x=p.checkpointX||46+p.index*24;p.y=p.checkpointY||436;p.vy=0;p.vx=0;p.jumps=0;feedback(p,'Yeniden dene!')}
- s.gems.forEach(g=>{if(!g.taken&&Math.hypot(p.x-g.x,p.y-17-g.y)<25){g.taken=true;p.score+=5;offer(p,'platform')}});
+function platformGateOpen(s,g){return (g.latch!==undefined&&s.switches[g.latch])||g.needs.every(i=>s.switches[i])}
+function platformFerry(s){const f=LEVELS[s.level].ferry;if(!f||!s.switches[f.control])return null;return {x:s.ferryX??f.from,y:f.y,w:f.w}}
+function platformSurfaces(s){const l=LEVELS[s.level],v=[...l.floor.map(([a,b])=>[a,436,b-a]),...l.platforms];if(s.switches[0]){if(l.bridge)v.push(l.bridge);if(l.extra)v.push(...l.extra)}const f=platformFerry(s);if(f)v.push([f.x,f.y,f.w,'ferry']);return v}
+function platformOwned(s,p,q){return s.players.length===1||p.index===q.role}
+function platformNear(s,p){const l=LEVELS[s.level];let best=-1,dist=Infinity;l.switches.forEach((q,i)=>{let d=Math.hypot(p.x-q.x,p.y-q.y);if(d<dist){best=i;dist=d}});return dist<53?best:-1}
+function platformGoal(s,p){
+ const l=LEVELS[s.level];if(s.switches.every(Boolean))return s.players.length>1?['Reach the exit together.','İkiniz de çıkışa ulaşın.']:['Reach the exit.','Çıkışa ulaş.'];
+ const first=l.switches.findIndex((_,i)=>!s.switches[i]);
+ const pair=l.pairs?.find(a=>a.includes(first));
+ if(pair){const i=pair.find(i=>platformOwned(s,p,l.switches[i])&&!s.switches[i])??first,q=l.switches[i];return [q.en,s.players.length>1?'İkiniz de kendi mührünüzde bekleyin.':'Mührün üzerinde Kullan tuşuna bas.']}
+ const plate=l.switches[0].kind==='plate'&&!s.switches[1];
+ if(plate){const q=l.switches[0];if(platformOwned(s,p,q))return [q.en,s.players.length===1?'Plakada Kullan tuşuna bas.':s.switches[0]?'Arkadaşın kolu çekene kadar bekle.':q.tr];return s.switches[0]? [l.switches[1].en,l.switches[1].tr]:['Wait for your friend.','Arkadaşının plakaya çıkmasını bekle.']}
+ const q=l.switches[first];if(platformOwned(s,p,q))return [q.en,q.tr];return ['Help your friend.','Arkadaşının mekanizmasını açmasını bekle.']
 }
-function platformAction(s,p){const l=LEVELS[s.level];let k=l.switches.findIndex(v=>Math.hypot(v.x-p.x,v.y-p.y)<44);if(k<0){feedback(p,'Mekanizmaya yaklaş');return}if(s.players.length>1&&p.index!==k){feedback(p,'Arkadaşının kolu — diğerini bul');return}if(!s.switches[k]){s.switches[k]=true;p.checkpointX=l.switches[k].x;p.checkpointY=l.switches[k].y;s.team+=10;p.words++;feedback(p,k===0?'Pull the lever — kolu çek':'Push the switch — düğmeye bas');offer(p,'platform')}}
+function platformTrigger(s,p,i){if(s.switches[i])return;const q=LEVELS[s.level].switches[i];s.switches[i]=true;s.team+=10;p.words++;p.score+=10;p.checkpointX=q.x;p.checkpointY=q.y;feedback(p,q.en+' — '+q.tr);offer(p,'platform')}
+function platformMechanisms(s,dt){
+ const l=LEVELS[s.level];
+ const occupants=l.switches.map(q=>s.players.find(p=>platformOwned(s,p,q)&&p.grounded&&Math.abs(p.x-q.x)<21&&Math.abs(p.y-q.y)<9));
+ s.padReady=occupants.map(Boolean);
+ if(l.switches[0].kind==='plate'&&s.players.length>1){if(s.switches[1])s.switches[0]=true;else s.switches[0]=!!occupants[0]}
+ for(const pair of l.pairs||[]){if(s.players.length===1||pair.every(i=>s.switches[i]))continue;const allowed=pair[0]===0||s.switches.slice(0,pair[0]).every(Boolean);s.syncHold=allowed&&pair.every(i=>occupants[i])?Math.min(.55,s.syncHold+dt):0;if(s.syncHold>=.52){pair.forEach(i=>platformTrigger(s,occupants[i],i));s.syncHold=.55}}
+}
+function platformTick(s,p,dt,prediction=false){
+ const l=LEVELS[s.level],oldY=p.y,oldX=p.x,wasGrounded=p.grounded,accel=wasGrounded?24:15;
+ if(!prediction&&p.riding&&wasGrounded&&s.ferryDelta)p.x+=s.ferryDelta;
+ const input=clamp(p.input.x||0,-1,1);p.vx+=(input*226-p.vx)*(1-Math.exp(-dt*(Math.abs(input)>.05?accel:wasGrounded?25:9)));if(Math.abs(p.vx)<.5)p.vx=0;if(Math.abs(input)>.1)p.face=input>0?1:-1;
+ p.x=clamp(p.x+p.vx*dt,14,746);
+ for(const g of l.gates)if(!platformGateOpen(s,g)){if(oldX<=g.x&&p.x>g.x-14){p.x=g.x-14;p.vx=0}else if(oldX>g.x&&p.x<g.x+14){p.x=g.x+14;p.vx=0}}
+ p.coyote=wasGrounded?.105:Math.max(0,(p.coyote||0)-dt);
+ if(p.jumpQueued||p.input.jump&&!p.jumpHeld)p.jumpBuffer=.14;else p.jumpBuffer=Math.max(0,(p.jumpBuffer||0)-dt);
+ if(p.jumpBuffer>0&&(p.coyote>0||p.jumps<2)){const first=p.coyote>0;p.vy=first?-490:-407;p.jumps=first?1:2;p.grounded=false;p.coyote=0;p.jumpBuffer=0;p.riding=false;p.jumpFx=(p.jumpFx||0)+1}
+ if(p.jumpHeld&&!p.input.jump&&p.vy<-230)p.vy*=.72;
+ p.jumpQueued=false;p.jumpHeld=p.input.jump;p.vy+=925*dt;p.y+=p.vy*dt;p.grounded=false;p.riding=false;
+ if(p.vy>=0){const hit=platformSurfaces(s).filter(([x,y,w])=>p.x+8>x&&p.x-8<x+w&&oldY<=y+2&&p.y>=y).sort((a,b)=>a[1]-b[1])[0];if(hit){p.y=hit[1];p.vy=0;p.grounded=true;p.riding=hit[3]==='ferry';p.jumps=0;p.coyote=.105;if(!wasGrounded){p.landFx=(p.landFx||0)+1;p.landAge=.22}}}
+ p.landAge=Math.max(0,(p.landAge||0)-dt);p.stride=(p.stride||0)+(p.grounded?Math.abs(p.x-oldX)*.125:0);
+ if(p.y>510){p.x=p.checkpointX??46+p.index*24;p.y=p.checkpointY??436;p.vy=0;p.vx=0;p.jumps=0;p.jumpBuffer=0;p.grounded=true;p.riding=false;p.respawnFx=(p.respawnFx||0)+1;feedback(p,'Try again — yeniden dene!')}
+ if(!prediction)s.gems.forEach(g=>{if(!g.taken&&Math.hypot(p.x-g.x,p.y-17-g.y)<28){g.taken=true;p.score+=5;offer(p,'platform')}});
+}
+function platformAction(s,p){
+ const l=LEVELS[s.level],i=platformNear(s,p);if(i<0){feedback(p,'Mekanizmaya yaklaş');return}
+ const q=l.switches[i];if(!platformOwned(s,p,q)){feedback(p,'Partner’s turn — arkadaşının görevi');return}
+ if(s.switches[i]){feedback(p,'Already open — zaten açık');return}
+ if(i>0&&!s.switches.slice(0,i).every(Boolean)&&!l.pairs?.some(pair=>pair.includes(i)&&pair[0]===0)){feedback(p,'Wait for your friend — arkadaşını bekle');return}
+ if(q.kind==='plate'||q.kind==='sync'){if(!p.grounded||Math.abs(p.x-q.x)>21||Math.abs(p.y-q.y)>9){feedback(p,'Stand on it — üzerine çık');return}if(s.players.length>1){feedback(p,q.kind==='plate'?'Hold — üzerinde bekle':'Together — birlikte bekleyin');return}}
+ platformTrigger(s,p,i)
+}
+function platformBeginTick(s,dt){
+ const l=LEVELS[s.level];s.ferryDelta=0;if(l.ferry&&s.switches[l.ferry.control]){const f=l.ferry,old=s.ferryX??f.from;s.ferryAge=(s.ferryAge||0)+dt;const phase=(s.ferryAge%7)/7;s.ferryX=f.from+(f.to-f.from)*(.5-.5*Math.cos(phase*2*Math.PI));s.ferryDelta=s.ferryX-old}
+ platformMechanisms(s,dt)
+}
 function raceTick(s,p,dt){if(p.done)return;p.steer+=(p.input.x*1.95-p.steer)*Math.min(1,dt*7);p.lane=clamp(p.lane+p.steer*dt,-1.28,1.28);let target=40-p.input.y*(p.input.y>0?23:14);if(p.boost>0){target+=16;p.boost-=dt}p.speed+=(target-p.speed)*Math.min(1,dt*1.9);let old=p.dist;p.dist+=p.speed*dt;
  for(let i=0;i<s.obstacles.length;i++){const o=s.obstacles[i];if(p.hits.includes(i))continue;if(old<o.d+5&&p.dist>=o.d-4&&Math.abs(p.lane-o.lane)<.39){p.hits.push(i);p.speed=12;p.score=Math.max(0,p.score-2);feedback(p,'Slow down — yavaşla!')}}
  for(let i=0;i<s.pickups.length;i++){const o=s.pickups[i];if(!p.coins.includes(i)&&old<o.d+5&&p.dist>=o.d-4&&Math.abs(p.lane-o.lane)<.44){p.coins.push(i);p.score+=8;p.boost=Math.max(p.boost,1.2);feedback(p,'Energy +8')}}if(Math.abs(p.lane)>1.19)p.speed*=1-dt*.26;const cp=Math.floor(p.dist/210);if(cp>p.checkpoint){p.checkpoint=cp;offer(p,'race');p.score+=3}
@@ -128,7 +177,7 @@ function treasureAction(s,p){let n=LANDMARKS.map((v,i)=>({...v,i,d:Math.hypot(v.
 function finish(s,result){if(!s.finished){s.finished=true;s.result=result;}}
 function quizAnswer(s,p,a){if(!p.quiz||a.seq!==p.quiz.seq||!Number.isInteger(a.choice)||a.choice<0||a.choice>2)return false;let ok=a.choice===p.quiz.answer;feedback(p,(ok?'Doğru! ':'Doğru cevap: ')+p.quiz.meaning);p.quiz=null;if(ok){p.words++;p.score+=5;if(s.game==='race')p.boost=Math.max(p.boost,4);if(['merge','blocks'].includes(s.game))p.power=Math.min(3,p.power+1);}if(!p.power&&((s.game==='merge'&&!mergePossible(p.board))||(s.game==='blocks'&&!blockPossible(p))))p.done=true;return true}
 function action(s,id,a){if(!s||s.finished||!a||typeof a!=='object')return false;const p=s.players.find(p=>p.id===id);if(!p)return false;
- if(a.type==='input'){if(a.jump===true&&!p.input.jump)p.jumpQueued=true;p.input={x:clamp(Number(a.x)||0,-1,1),y:clamp(Number(a.y)||0,-1,1),jump:a.jump===true};return true}
+ if(a.type==='input'){if(s.game==='platform'&&Number.isSafeInteger(a.seq)){if(a.seq<=(p.inputSeq||0))return true;p.inputSeq=a.seq}if(a.jump===true&&!p.input.jump||s.game==='platform'&&Number.isSafeInteger(a.jumpSerial)&&a.jumpSerial>(p.jumpSerial||0))p.jumpQueued=true;if(s.game==='platform'&&Number.isSafeInteger(a.jumpSerial))p.jumpSerial=Math.max(p.jumpSerial||0,a.jumpSerial);p.input={x:clamp(Number(a.x)||0,-1,1),y:clamp(Number(a.y)||0,-1,1),jump:a.jump===true};return true}
  if(a.type==='quiz')return quizAnswer(s,p,a);
  if(a.type==='power'&&p.power>0&&['merge','blocks'].includes(s.game)){p.power--;p.done=false;if(s.game==='merge'){let n=p.board.findIndex(v=>v===Math.min(...p.board.filter(Boolean)));if(n>=0)p.board[n]=0;p.slide=null;}else{let i=p.board.findIndex(Boolean);if(i>=0){let row=i>>3;p.blockFx={seq:(p.blockFx?.seq||0)+1,placed:[],clear:p.board.flatMap((v,j)=>v&&(j>>3)===row?[{i:j,v}]:[])};p.board.fill(0,row*8,row*8+8);}else refill(p);}feedback(p,'Power-up!');return true}
  if(p.done)return false;
@@ -136,16 +185,17 @@ function action(s,id,a){if(!s||s.finished||!a||typeof a!=='object')return false;
  if(s.game==='blocks'){if(a.type==='select'&&Number.isInteger(a.slot)&&p.pieces[a.slot]){p.selected=a.slot;return true}if(a.type==='rotate'&&p.pieces[p.selected]){p.pieces[p.selected]=rotated(p.pieces[p.selected]);return true}if(a.type==='place')return place(p,a.x,a.y,a.slot)}
  if(a.type==='interact'){if(s.game==='platform')platformAction(s,p);else if(s.game==='kitchen')kitchenAction(s,p);else if(s.game==='treasure')treasureAction(s,p);else return false;return true}
  return false}
-function tick(s,dt){if(!s||s.finished||!Number.isFinite(dt)||dt<=0)return;dt=Math.min(.05,dt);s.elapsed+=dt;if(s.game==='kitchen')s.orderAge+=dt;
+function tick(s,dt){if(!s||s.finished||!Number.isFinite(dt)||dt<=0)return;dt=Math.min(.05,dt);s.elapsed+=dt;if(s.game==='platform')platformBeginTick(s,dt);if(s.game==='kitchen')s.orderAge+=dt;
  for(const p of s.players){if(p.feedbackTime>0)p.feedbackTime=Math.max(0,p.feedbackTime-dt);
  if(s.game==='platform')platformTick(s,p,dt);
  else if(s.game==='race')raceTick(s,p,dt);
  else if(s.game==='kitchen'){if(p.busy<=0)kitchenWalk(p,dt);else{p.walking=false;p.vx=p.vy=0}if(p.busy>0){p.busy-=dt;if(p.busy<=0&&p.carry){p.carry.method=p.preparing;feedback(p,'Ready — hazır')}}}
  else if(s.game==='treasure'){moveTop(p,dt,WALLS);for(const r of s.relics||[])if(!r.taken&&Math.hypot(p.x-r.x,p.y-r.y)<23){r.taken=true;p.score+=5;s.team+=5;feedback(p,'Relic found! — Hatıra bulundu');offer(p,'treasure')}}}
+ if(s.game==='platform')platformMechanisms(s,0);
  if(s.game==='platform'&&s.switches.every(Boolean)&&s.players.every(p=>Math.abs(p.x-LEVELS[s.level].gate.x)<32&&p.y>390)){s.team+=20;s.level++;if(s.level>=LEVELS.length){s.level=LEVELS.length-1;finish(s,'Ormanın kapıları açıldı!')}else resetPlatform(s)}
  if(['blocks','merge','race'].includes(s.game)&&s.players.every(p=>p.done)){finish(s,s.game==='race'?'Yarış tamamlandı!':'Bahçe tamamlandı!')}
  if(s.duration!==null&&s.elapsed>=s.duration)finish(s,'Süre doldu');
 }
 function ranked(s){return [...s.players].sort((a,b)=>s.game==='race'?((b.dist||0)-(a.dist||0))||((a.finishTime||9999)-(b.finishTime||9999)):(b.score-a.score))}
-return{kitchenNear,kitchenGoal,GAME,WORDS,BLOCK_WORDS,blockSize,blockDragTarget,PLANTS,GARDEN,planGardenMove,SHAPES,LEVELS,KITCHEN,LANDMARKS,WALLS,create,action,tick,ranked,copy,clamp,lineMerge,mergeMove,mergePossible,canPlace,place,blockPossible,rotated,finish};
+return{platformPredict:(s,p,dt)=>platformTick(s,p,dt,true),platformGateOpen,platformFerry,platformSurfaces,platformNear,platformGoal,platformOwned,kitchenNear,kitchenGoal,GAME,WORDS,BLOCK_WORDS,blockSize,blockDragTarget,PLANTS,GARDEN,planGardenMove,SHAPES,LEVELS,KITCHEN,LANDMARKS,WALLS,create,action,tick,ranked,copy,clamp,lineMerge,mergeMove,mergePossible,canPlace,place,blockPossible,rotated,finish};
 });

@@ -5,7 +5,23 @@ const action=(s,id,type,extra={})=>E.action(s,id,{type,...extra});
 function test(name,fn){fn();console.log('PASS',name)}
 test('merge: seeded equal board, four-direction move, one merge per tile, quiz and multiplayer independence',()=>{let s=E.create('merge',people,seed,true),[a,b]=s.players;assert.deepEqual(a.board,b.board);a.board=[1,1,1,1,...Array(12).fill(0)];assert.deepEqual(E.lineMerge([1,1,1,1]),{out:[2,2,0,0],gain:8});action(s,'p1','move',{dir:'left'});assert(a.score>=8);assert(b.score===0);assert(a.quiz);action(s,'p1','quiz',{seq:a.quiz.seq,choice:a.quiz.answer});assert.equal(a.words,1);assert(!a.quiz);assert(!E.action(s,'other',{type:'move',dir:'left'}));});
 test('blocks: place, reject overlap, clear full row, rotate, fair board, refill',()=>{let s=E.create('blocks',people,seed,true),[a,b]=s.players;assert.deepEqual(a.pieces,b.pieces);a.board.splice(0,7,1,1,1,1,1,1,1);a.pieces=[{cells:[[0,0]],color:2,word:'seed'},{cells:[[0,0],[1,0]],color:2,word:'leaf'},{cells:[[0,0]],color:3,word:'tree'}];assert(!action(s,'p1','place',{slot:0,x:0,y:0}));assert(action(s,'p1','place',{slot:0,x:7,y:0}));assert(a.board.slice(0,8).every(v=>!v));assert(a.quiz);action(s,'p1','select',{slot:1});action(s,'p1','rotate');assert.deepEqual(a.pieces[1].cells,[[0,0],[0,1]]);action(s,'p1','place',{slot:1,x:0,y:0});action(s,'p1','place',{slot:2,x:2,y:0});assert(a.pieces.every(Boolean));});
-test('platform: jump physics, pits, role-specific switches, all three co-op stages',()=>{let s=E.create('platform',people,seed,true),[a,b]=s.players;action(s,'p1','input',{jump:true,x:0});tick(s,.25);assert(a.y<380);action(s,'p1','input',{jump:false,x:0});tick(s,1);assert(a.grounded);a.x=183;a.y=436;tick(s,1);assert(a.x<100);for(let i=0;i<3;i++){let l=E.LEVELS[i];a.x=l.switches[1].x;a.y=l.switches[1].y;action(s,'p1','interact');assert(!s.switches[1]);a.x=l.switches[0].x;a.y=l.switches[0].y;b.x=l.switches[1].x;b.y=l.switches[1].y;action(s,'p1','interact');action(s,'p2','interact');assert(s.switches.every(Boolean));a.x=b.x=l.gate.x;a.y=b.y=436;tick(s,.03);assert.equal(s.level,Math.min(i+1,2))}assert(s.finished);assert(s.team>0)});
+test('platform: seven stages, gates, alternating roles, hold-and-release, moving ferry, twin seals and exit',()=>{
+ const s=E.create('platform',people,seed,true),[a,b]=s.players;
+ const stand=(p,q)=>{p.x=q.x;p.y=q.y;p.vx=p.vy=0;p.grounded=true;p.input={x:0,y:0,jump:false};p.jumps=0};
+ assert.equal(E.LEVELS.length,7);
+ action(s,a.id,'input',{jump:true,x:0});tick(s,.25);assert(a.y<380);action(s,a.id,'input',{jump:false,x:0});tick(s,1.4);
+ a.x=210;a.y=475;a.vy=120;tick(s,.5);assert(a.x<100);
+ for(let level=0;level<E.LEVELS.length;level++){const l=E.LEVELS[level];assert.equal(s.level,level);
+  const g=l.gates[0];stand(a,{x:g.x-16,y:436});action(s,a.id,'input',{x:1,jump:true});tick(s,.24);assert(a.x<=g.x-13.9,'closed barriers must stop even a jumping player');action(s,a.id,'input',{x:0,jump:false});
+  for(let i=0;i<l.switches.length;i++){let q=l.switches[i];const owner=s.players[q.role],other=s.players[1-q.role];
+   if(q.kind==='plate'){stand(owner,q);tick(s,.08);assert(s.switches[i]);stand(owner,{x:46,y:436});tick(s,.08);assert(!s.switches[i],'plate must close when partner leaves');stand(owner,q);tick(s,.08);assert(s.switches[i]);continue}
+   if(q.kind==='sync'){const pair=l.pairs.find(ids=>ids.includes(i));if(i!==pair[0])continue;stand(owner,q);stand(other,{x:40,y:436});tick(s,.7);assert(!s.switches[i]);const second=l.switches[pair[1]];stand(s.players[second.role],second);tick(s,.7);assert(pair.every(j=>s.switches[j]),'both correctly colored seals required');continue}
+   stand(other,q);action(s,other.id,'interact');assert(!s.switches[i]);stand(owner,q);action(s,owner.id,'interact');assert(s.switches[i]);if(l.ferry&&i===0){let x=E.platformFerry(s).x;tick(s,1.2);assert(E.platformFerry(s).x>x+10)}
+  }
+  assert(s.switches.every(Boolean));stand(a,l.gate);stand(b,{x:40,y:436});tick(s,.07);assert.equal(s.level,level,'one player cannot exit alone');stand(b,l.gate);tick(s,.07);assert.equal(s.level,Math.min(level+1,E.LEVELS.length-1));
+ }
+ assert(s.finished&&s.team>0);
+});
 test('race: driving, brake and turbo, obstacle impact, shared finish',()=>{let s=E.create('race',people,seed,true),[a,b]=s.players;action(s,'p1','input',{x:1,y:1});tick(s,1);assert(a.lane>0&&b.dist>a.dist);s.obstacles=[];action(s,'p1','input',{x:0,y:-1});tick(s,8);assert(a.quiz);action(s,'p1','quiz',{seq:a.quiz.seq,choice:a.quiz.answer});assert(a.boost>0);tick(s,100);assert(s.finished&&a.done&&b.done);assert(E.ranked(s)[0].finishTime<=E.ranked(s)[1].finishTime)});
 test('kitchen: movement, carry, prep, share counter, invalid serving, 5 completed orders',()=>{let s=E.create('kitchen',people,seed,true),[a,b]=s.players;let x=a.x;action(s,'p1','input',{x:1,y:0});tick(s,.5);assert(a.x>x);action(s,'p1','input',{x:0,y:0});function station(p,k){let v=E.KITCHEN.find(q=>q.kind===k);p.x=v.x;p.y=v.y;action(s,p.id,'interact')}station(a,'tomato');station(a,'serve');assert(a.carry&&s.orders===0);station(a,'counter');assert(!a.carry&&s.counter);station(b,'counter');assert(b.carry&&!s.counter);station(b,'chop');tick(s,1.5);station(b,'serve');assert(s.order[0].done);
  while(!s.finished){for(const t of s.order.slice()){if(t.done)continue;station(a,t.item);station(a,t.method);tick(s,1.5);station(a,'serve')}}assert.equal(s.orders,5);assert(s.team>0)});
@@ -20,7 +36,7 @@ test('v23: quiz randomness separated from board randomness, combo, power-up and 
  a.board=[1,1,1,1,...Array(12).fill(0)];b.board=a.board.slice();action(s,'p1','move',{dir:'left'});action(s,'p2','move',{dir:'left'});assert.deepEqual(a.board,b.board);
  assert.equal(a.quiz.question,b.quiz.question);action(s,'p1','quiz',{seq:a.quiz.seq,choice:a.quiz.answer});assert.equal(a.power,1);let before=a.board.filter(Boolean).length;action(s,'p1','power');assert.equal(a.power,0);assert.equal(a.board.filter(Boolean).length,before-1);
 });
-test('v23: short tap buffered, double jump and checkpoint',()=>{let s=E.create('platform',people,seed,true),a=s.players[0];action(s,'p1','input',{jump:true});action(s,'p1','input',{jump:false});tick(s,.08);assert(a.y<420);action(s,'p1','input',{jump:true});tick(s,.02);assert.equal(a.jumps,2);let l=E.LEVELS[0];a.x=l.switches[0].x;a.y=l.switches[0].y;action(s,'p1','interact');a.y=530;tick(s,.02);assert.equal(a.x,l.switches[0].x)});
+test('platform: short tap buffered, double jump and checkpoint',()=>{let s=E.create('platform',people,seed,true),a=s.players[0];action(s,'p1','input',{jump:true});action(s,'p1','input',{jump:false});tick(s,.08);assert(a.y<420);action(s,'p1','input',{jump:true});tick(s,.02);assert.equal(a.jumps,2);let l=E.LEVELS[0];a.x=l.switches[0].x;a.y=l.switches[0].y;action(s,'p1','interact');a.y=530;tick(s,.02);assert.equal(a.x,l.switches[0].x)});
 test('v23: energy pickups, inertial steering and bonus boost',()=>{let s=E.create('race',people,seed,true),a=s.players[0];s.obstacles=[];s.pickups=[{d:10,lane:0}];a.lane=0;tick(s,.6);assert(a.coins.includes(0));assert(a.boost>0);action(s,'p1','input',{x:1,y:-1});tick(s,.3);assert(a.steer>1&&a.lane>0)});
 
 test('garden: 15 illustrated words, shared seeded order, fresh rounds, animation plan, untimed solo',()=>{
@@ -47,3 +63,5 @@ test('Forest Kitchen: acceleration, interaction radius, objective and return',()
  assert.equal(E.kitchenGoal(s,p)[2],'tomato');action(s,p.id,'input',{x:1});tick(s,.02);assert(p.vx>0&&p.vx<1);assert(p.stride>0);
  p.x=85;p.y=175;action(s,p.id,'interact');assert.equal(E.kitchenGoal(s,p)[2],'chop');action(s,p.id,'interact');assert.equal(p.carry,null);
 });
+
+require('./adventure-route.cjs');
