@@ -127,22 +127,25 @@ html.winterfest #vtg-home-entry{border-top:3px solid #e0e9d9}
 @media(hover:hover) and (min-width:760px) and (min-height:700px){#vtg-root[data-view=play] .vtg-gameplay{grid-template-rows:auto auto auto minmax(0,1fr) 76px 112px}.vtg-joystick{--joysize:105px}}
 
 /* Botanical garden — warm paper, sage glaze and watercolor illustrations. */
-.vtg-cover-image[data-cover=merge]{background-image:none;background-color:#d9e2cf}
-#vtg-root[data-view=play][data-active-game=merge]{--g-bg:#f4efe3;--g-card:#fffaf0;--g-line:#b9c4ad;--g-text:#304737;--g-muted:#65705b;--g-green:#536e49;--g-soft:#e2e9d6;--g-main:#68825d;--g-main-text:#fffaf0;background:#f4efe3;color:var(--g-text)}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-header{background:#f4efe3}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-header .vtg-btn{background:#e5e8d7;border-color:#bfc8b0;color:#304737}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-hud h2{font-family:Georgia,serif!important;font-size:clamp(17px,5vw,25px)!important;font-weight:600;letter-spacing:-.02em}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-pill,#vtg-root[data-view=play][data-active-game=merge] .vtg-score{background:#e1e9d6;border-color:#bdc8b1;color:#3c563b}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-mission{background:#e8e8d7;border-color:#c4cbb5;color:#364b35}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-mission span{color:#5b6954}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-board{background:#d6dfcb;border:1px solid #aab99c;box-shadow:none;border-radius:17px}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-quiz-slot{background:#fffaf0;border-color:#c6ccb7}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-quiz-idle{color:#66745b}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-quiz-idle span:first-child{color:#768d63}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-options button{background:#e5ead9;border-color:#a9b99e;color:#314c36}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-options button:active{background:#79936a;color:white}
+.vtg-cover-image:is([data-cover=merge],[data-cover=blocks]){background-image:none;background-color:#d9e2cf}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]){--g-bg:#f4efe3;--g-card:#fffaf0;--g-line:#b9c4ad;--g-text:#304737;--g-muted:#65705b;--g-green:#536e49;--g-soft:#e2e9d6;--g-main:#68825d;--g-main-text:#fffaf0;background:#f4efe3;color:var(--g-text)}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-header{background:#f4efe3}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-header .vtg-btn{background:#e5e8d7;border-color:#bfc8b0;color:#304737}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-hud h2{font-family:Georgia,serif!important;font-size:clamp(17px,5vw,25px)!important;font-weight:600;letter-spacing:-.02em}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-pill,#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-score{background:#e1e9d6;border-color:#bdc8b1;color:#3c563b}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-mission{background:#e8e8d7;border-color:#c4cbb5;color:#364b35}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-mission span{color:#5b6954}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-board{background:#d6dfcb;border:1px solid #aab99c;box-shadow:none;border-radius:17px}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-quiz-slot{background:#fffaf0;border-color:#c6ccb7}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-quiz-idle{color:#66745b}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-quiz-idle span:first-child{color:#768d63}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-options button{background:#e5ead9;border-color:#a9b99e;color:#314c36}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-options button:active{background:#79936a;color:white}
 .vtg-garden-quiz-icon{width:25px;height:25px;flex:none;display:block;background-image:url('garden.webp');background-size:500% 300%;background-repeat:no-repeat;margin-left:auto}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-controls button{background:#e2e8d5;border-color:#aab99f;color:#344d35;box-shadow:0 2px 0 #a8b597}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-controls button[data-power]:not(:disabled){background:#6b875e;color:#fff8e7}
-#vtg-root[data-view=play][data-active-game=merge] .vtg-controls button:active{transform:translateY(2px);box-shadow:none}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-controls button{background:#e2e8d5;border-color:#aab99f;color:#344d35;box-shadow:0 2px 0 #a8b597}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-controls button[data-power]:not(:disabled){background:#6b875e;color:#fff8e7}
+#vtg-root[data-view=play]:is([data-active-game=merge],[data-active-game=blocks]) .vtg-controls button:active{transform:translateY(2px);box-shadow:none}
+
+#vtg-root[data-view=play][data-active-game=blocks] .vtg-board{background:#e8e7d8}
+#vtg-root[data-view=play][data-active-game=blocks] .vtg-controls button[data-piece].selected{background:#8ba07c;color:#fffaf0;border-color:#6a865c}

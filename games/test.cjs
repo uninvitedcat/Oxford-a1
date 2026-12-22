@@ -33,3 +33,12 @@ test('garden: 15 illustrated words, shared seeded order, fresh rounds, animation
  const seen=new Set();for(let i=0;i<15;i++){p.board=[1,1,...Array(14).fill(0)];p.done=false;assert(E.action(solo,p.id,{type:'move',dir:'left'}));assert(p.slide.motions.length>=2);assert(p.slide.spawn>=0);assert(!seen.has(p.quiz.gardenIcon));seen.add(p.quiz.gardenIcon);assert(E.action(solo,p.id,{type:'quiz',seq:p.quiz.seq,choice:p.quiz.answer}))}
  assert.equal(seen.size,15);
 });
+test('v25 blocks: lifted drag, edge-safe snap, 17 shapes, word variation and line-clear animation data',()=>{
+ const s=E.create('blocks',people,seed,true),a=s.players[0],q={cells:[[0,0],[1,0],[0,1]],color:2,word:'book'};
+ assert.equal(E.SHAPES.length,17);assert(E.BLOCK_WORDS.length>=45);
+ const v=E.blockDragTarget(q,155,260,40);assert(v.py+120<=220);assert(v.inside);assert.equal(v.x,1);assert.equal(v.y,1);
+ const edge=E.blockDragTarget(q,510,620,40);assert(!edge.inside);assert.equal(edge.x,6);
+ const bottom=E.blockDragTarget(q,480,540,40);assert(bottom.inside);assert.equal(bottom.y,6);
+ a.pieces=[{cells:[[0,0]],color:3,word:'book'},q,q];a.board.fill(1,0,7);assert(action(s,a.id,'place',{slot:0,x:7,y:0}));assert.equal(a.blockFx.clear.length,8);assert.deepEqual(a.blockFx.placed,[7]);assert.equal(a.quiz.question,'book');assert.equal(a.board.filter(Boolean).length,0);
+ const solo=E.create('blocks',[people[0]],seed);assert.equal(solo.duration,null);solo.elapsed=10000;E.tick(solo,.05);assert(!solo.finished);
+});

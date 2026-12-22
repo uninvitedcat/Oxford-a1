@@ -26,3 +26,6 @@ Test: `node games/test.cjs`. Bu test oyun kuralları, deterministik başlangıç
 
 ## v24 — Kelime Bahçesi
 15 original botanical watercolor tiles, seeded shuffled word order, a non-repeating quiz cycle, picture prompts, 155 ms movement/merge animations and swipe recognition during touch movement. Solo has no time limit; friend matches keep the same timed rules. The other five games retain their v23 graphics and gameplay.
+
+## v25 — Kelime Blokları
+Botanical cream/sage board, eight matte tile colors, 17 shapes, 48 everyday vocabulary words, a non-repeating quiz cycle, lifted drag with a visible placement preview, snap-back on invalid release, 145 ms placement and 340 ms line clear effects. Solo is untimed, multiplayer is unchanged. Tap-to-place and keyboard controls remain.
