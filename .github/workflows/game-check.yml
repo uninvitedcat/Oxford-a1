@@ -4,6 +4,9 @@ on:
     branches: [main, games-mobile-check]
     paths:
       - 'games/**'
+      - 'index.html'
+      - 'ingilizce/**'
+      - 'sitemap.xml'
       - '.github/workflows/game-check.yml'
   workflow_dispatch:
 permissions:
@@ -22,6 +25,8 @@ jobs:
         with:
           node-version: 22
       - run: node games/test.cjs
+      - run: node games/study-integration.cjs
+      - run: node games/seo-test.cjs
       - run: npm install --no-save --no-package-lock playwright@1.62.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Test all six games and simulated online rooms

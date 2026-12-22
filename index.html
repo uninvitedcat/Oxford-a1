@@ -6,7 +6,7 @@
     <title>Ücretsiz İngilizce Öğren | A1-A2 İngilizce Pratik – VocabTree</title>
     <meta name="apple-mobile-web-app-title" content="VocabTree">
     <meta name="application-name" content="VocabTree">
-    <meta name="studio-version" content="2026-12-22-games-v28">
+    <meta name="studio-version" content="2026-12-22-games-v29">
     <meta name="theme-color" content="#f7f3eb">
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
     <meta name="description" content="VocabTree ile ücretsiz İngilizce öğren. A1-A2 kelime, cümle kurma, dinleme ve günlük İngilizce alıştırmaları yap, arkadaşlarınla canlı düellolara katıl.">
@@ -1219,7 +1219,7 @@ html.winterfest :is(.vt-trail-action,.vt-trail-review)::after{content:"";positio
 @media(max-width:350px){.vt-trail-scene{height:330px}.vt-trail-station{width:126px}.vt-trail-disc{width:70px;height:60px}.vt-trail-station-label{font-size:11px}.vt-trail-action-title{font-size:20px}.vt-trail-go{min-width:80px}}
 @media(prefers-reduced-motion:reduce){.vt-trail-disc{transition:none}}
 
-</style>    <link rel="stylesheet" href="./games/games.css?v=28">
+</style>    <link rel="stylesheet" href="./games/games.css?v=29">
 </head>
 <body class="studio-active font-sans antialiased flex flex-col justify-between relative selection:bg-terracotta/20 selection:text-espresso">
 
@@ -3343,6 +3343,7 @@ html.winterfest :is(.vt-trail-action,.vt-trail-review)::after{content:"";positio
             try { initDuel(); } catch (e) { console.error(e); }
         });
     </script>
+<script src="./games/study-v29.js?v=29"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id), studio=$('learning-studio'), gameMain=document.querySelector('body > main'), footer=document.querySelector('body > footer');
@@ -3351,7 +3352,7 @@ html.winterfest :is(.vt-trail-action,.vt-trail-review)::after{content:"";positio
  const today=()=>new Date().toLocaleDateString("sv-SE");
  if(state.day!==today()){state.day=today();state.done=0;}
  const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){};updateDaily()};
- const updateDaily=()=>{if(state.day!==today()){state.day=today();state.done=0;}const n=Math.min(state.done||0,10);$('studio-done').textContent=n;$('studio-daily-bar').style.width=n*10+'%';document.querySelector('.daily-progress').setAttribute('aria-valuenow',n);$('daily-message').textContent=n>=10?'Günlük hedef tamamlandı!':(10-n)+' pratik kaldı.'};
+ const updateDaily=()=>{if(state.day!==today()){state.day=today();state.done=0;}const n=Math.min(state.done||0,10);$('studio-done').textContent=n;$('studio-daily-bar').style.width=n*10+'%';document.querySelector('.daily-progress').setAttribute('aria-valuenow',n);const minutes=window.VTStudy29?.minutes(localStorage,accountScope())||0;$('daily-message').textContent=(n>=10?'Günlük hedef tamamlandı!':(10-n)+' pratik kaldı.')+(minutes?' · '+minutes+' dk aktif pratik':'')};
  const mark=()=>{if(state.day!==today()){state.day=today();state.done=0;}state.done=Math.min(10,(state.done||0)+1);save()};
  // Turkish cues, natural English model answers and optional equivalents.
  const parsePairs=(raw)=>raw.trim().split('\n').map(line=>{const [tr,en,...alts]=line.split('|');return {tr:tr.trim(),en:en.trim(),alts:alts.flatMap(a=>a.split(';')).map(a=>a.trim()).filter(Boolean)};});
@@ -4173,6 +4174,7 @@ What are you going to do tomorrow?|Yarın ne yapacaksın?|Yarın ne yapacaksın�
 `)
  );
 
+ if(window.VTStudy29)lessons.push(...window.VTStudy29.lessons.map(row=>lesson(...row)));
  const makeText=(q,label)=>({kind:'text',label,prompt:q.tr,answer:q.en,alts:q.alts||[],en:q.en,tr:q.tr,enAlts:q.alts||[],trAlts:q.trAlts||[],explanation:q.explanation||'',dir:1,context:'İngilizcesini yaz.',id:'en:'+arenaNorm(q.en)});
  const makeDialogue=q=>({...makeText(q,'Konuşma'),prompt:q.cue,context:'Yanıtın: '+q.tr,audio:q.cue,dialogue:true,dialogueCue:q.cue});
  const makeListen=q=>({...makeText(q,'Dinleme'),prompt:'Dinlediğini Türkçe yaz.',context:'Dinle ve Türkçesini yaz.',audio:q.en,dictation:true,translation:q.tr});
@@ -4206,8 +4208,9 @@ What are you going to do tomorrow?|Yarın ne yapacaksın?|Yarın ne yapacaksın�
    }return r;
  }
  window.lessonWordHint=(en,tr)=>{const words=en.toLowerCase().match(/[a-z]+/g)||[];for(const l of lessons){const hits=l.stages[0].filter(x=>words.includes(x.en.toLowerCase())&&x.en.length>2);if(hits.length)return hits.slice(0,2).map(x=>x.en+' = '+x.tr).join('; ')+'.'}return 'İngilizce ifadeyi ve Türkçe anlamını birlikte hatırla.'};
+ const gameStudy=(window.VTStudy29?.gameWords||[]).map(([en,tr])=>makeText({en,tr},'Kelime'));
  const groups={
-  review:()=>[...ENGLISH_WORDS.map(w=>makeWord(w)),...lessons.flatMap(l=>l.stages[0]).map(q=>makeText(q,'Kelime'))],
+  review:()=>[...ENGLISH_WORDS.map(w=>makeWord(w)),...lessons.flatMap(l=>l.stages[0]).map(q=>makeText(q,'Kelime')),...gameStudy],
   sentences:()=>uniquePairs([...lessons.flatMap(l=>l.stages[2]),...allSentences]).map(q=>makeText(q,'Cümle')),
   grammar:()=>uniquePairs([...lessons.flatMap(l=>l.stages[1]),...allPhrases]).map(q=>makeText(q,'Kalıp')),
   dialogue:()=>dialogues.map(makeDialogue),
@@ -4319,6 +4322,7 @@ Bana yardım et.|Help me.
  const practicePrompt=q=>q.kind==='word'?(q.dir===0?q.word:WORD_BY_EN.get(q.word).tr):q.prompt;
  const memoryKey=(m,q)=>m+':'+qid(q);
  const memory=state.practiceMemory&&typeof state.practiceMemory==='object'?state.practiceMemory:(state.practiceMemory={});
+ 
  const journeyState=state.journey&&typeof state.journey==='object'?state.journey:(state.journey={progress:{},last:lessons[0].id});
  if(!journeyState.progress||typeof journeyState.progress!=='object')journeyState.progress={};
  const stageNames=['Kelimeleri tanı','Kısa kalıplar','Cümle kur'];
@@ -4382,6 +4386,15 @@ Bana yardım et.|Help me.
    saveReview();scheduleReviewSync();
  }
  window.vtRememberDuelQuestion=(q,ok)=>rememberPractice(q,!ok,true);
+ window.vtRememberGameQuestion=r=>{if(!r||typeof r.en!=='string'||typeof r.tr!=='string')return;const q=gameStudy.find(x=>x.en===r.en&&x.tr===r.tr);if(q)rememberPractice(withDirection(q,r.reverse?1:0),!r.ok,true)};
+ const adaptiveHistory=()=>window.VTStudy29?.history(localStorage,accountScope())||[];
+ const adaptiveCap=()=>window.VTStudy29?.cap(adaptiveHistory())||5;
+ const adaptiveSelect=(pool,n)=>window.VTStudy29?.choose(pool,adaptiveHistory(),n)||pool.slice(0,n);
+ let lastActive=0,lastActiveTick=Date.now();
+ const activityEvent=()=>{lastActive=Date.now()};
+ document.addEventListener('pointerdown',activityEvent,{passive:true});document.addEventListener('keydown',activityEvent);
+ setInterval(()=>{const now=Date.now(),seconds=Math.min(5,(now-lastActiveTick)/1000);lastActiveTick=now;if(document.hidden||now-lastActive>45000||!window.VTStudy29)return;const g=document.getElementById('vtg-root');const active=(g&&!g.hidden&&g.dataset.view==='play')||document.body.classList.contains('duel-open')||(document.body.classList.contains('studio-active')&&!$('studio-workspace').classList.contains('hidden')&&!!$('studio-content').querySelector('form'));if(active){window.VTStudy29.addTime(localStorage,accountScope(),seconds)}},5000);
+
  function scheduleReviewSync(){clearTimeout(reviewTimer);if(accountScope()!=='guest')reviewTimer=setTimeout(syncReview,1100)}
  async function syncReview(){
    ensureReviewScope();const uid=reviewScope;if(uid==='guest'||reviewSyncBusy||typeof getToken!=='function'||!ONLINE||document.hidden)return;
@@ -4412,14 +4425,11 @@ Bana yardım et.|Help me.
  const priority=(m,q)=>{const v=reviewRecord(q);return v?(v.due<=Date.now()?0:v.misses>0?2:3):m==='review'&&q.kind==='word'&&isLearned(q.word)?2:1};
  const ordered=(m,pool)=>mix(pool).sort((a,b)=>priority(m,a)-priority(m,b));
  function dailyPool(){
-   const out=dueReview().slice(0,3),seen=new Set(out.map(reviewKey));
-   const plan=[['review',4],['sentences',2],['grammar',2],['dialogue',1],['listening',1],['travel',1]];
-   for(const [m,n] of plan){
-     const pool=m==='review'?quickPool():m==='sentences'?uniquePairs([...quickSentences,...lessons.flatMap(l=>l.stages[1])]).map(q=>makeText(q,'Cümle')):m==='grammar'?uniquePairs([...patterns.filter(quickLength),...lessons.flatMap(l=>l.stages[1])]).map(q=>makeText(q,'Kalıp')):m==='dialogue'?dialogues.filter(quickLength).map(makeDialogue):m==='listening'?listening.filter(quickLength).map(makeListen):groups[m]().filter(q=>q.en?.split(/\s+/).length<=5);
-     for(const q of ordered(m,pool).filter(q=>!seen.has(reviewKey(q))).slice(0,n)){if(out.length>=10)break;seen.add(reviewKey(q));out.push({...q,originMode:m})}
-     if(out.length>=10)break;
-   }
-   return mix(out);
+ const out=dueReview().slice(0,3),seen=new Set(out.map(reviewKey)),cap=adaptiveCap(),topic=['travel','kitchen','work'][new Date().getDate()%3];
+ const plan=[['review',3],[topic,2],['sentences',2],['grammar',2],['dialogue',1],['listening',1]];
+ for(const [m,n] of plan){const pool=m==='review'?(cap<6?quickPool():groups[m]()):m==='sentences'?uniquePairs([...quickSentences,...lessons.flatMap(l=>l.stages[cap<6?1:2]),...allSentences]).map(q=>makeText(q,'Cümle')):m==='grammar'?uniquePairs([...patterns,...lessons.flatMap(l=>l.stages[1])]).map(q=>makeText(q,'Kalıp')):groups[m]();
+  for(const q of adaptiveSelect(ordered(m,pool).filter(q=>!seen.has(reviewKey(q))),n)){if(out.length>=10)break;seen.add(reviewKey(q));out.push({...q,originMode:m})}if(out.length>=10)break;
+ } return mix(out);
  }
  function repeatPool(early=false){return dueReview(new Set(),early)}
  function withDirection(q,dir,scaffold=false){
@@ -4433,7 +4443,7 @@ Bana yardım et.|Help me.
    pool.forEach((q,i)=>{if(q.isReview&&remaining[q.reviewDir]>0){dirs[i]=q.reviewDir;remaining[q.reviewDir]--}});
    const rest=mix([...Array(remaining[0]).fill(0),...Array(remaining[1]).fill(1)]);dirs.forEach(()=>{});
    return pool.map((q,i)=>{const dir=dirs[i]===undefined?rest.shift():dirs[i];const x=withDirection(q,dir,sourceMode(mode,q)==='sentences'&&dir===1);
-     if(x.kind==='word'&&x.dir===0&&!x.isReview&&['review','daily'].includes(mode)&&(state.vocabRounds||0)<5){
+     if(x.kind==='word'&&x.dir===0&&!x.isReview&&['review','daily'].includes(mode)&&(state.vocabRounds||0)<5&&adaptiveCap()<=6){
        const correct=questionAnswer(x),accepted=new Set(buildAccepted(WORD_BY_EN.get(x.word)).map(a=>a.key));const options=mix(quickPool()).map(y=>WORD_BY_EN.get(y.word).tr).filter(t=>!accepted.has(normTR(t)));x.choices=mix([correct,...[...new Map(options.map(t=>[normTR(t),t])).values()].slice(0,2)]);
      }return x;
    });
@@ -4441,7 +4451,7 @@ Bana yardım et.|Help me.
  function getPractice(m,early=false){
    if(m==='repeat')return repeatPool(early).slice(0,10).map(q=>withDirection(q,q.reviewDir,false));
    const pool=m==='daily'?dailyPool():m==='review'?ordered(m,(state.vocabRounds||0)<5?quickPool():groups[m]()):ordered(m,groups[m]());
-   return balanced([...new Map(pool.map(q=>[reviewKey(q),q])).values()].slice(0,10));
+   const unique=[...new Map(pool.map(q=>[reviewKey(q),q])).values()];if(m==='daily')return balanced(unique.slice(0,10));const urgent=unique.filter(q=>{const v=reviewRecord(q);return v&&v.misses>0&&v.due<=Date.now()}).slice(0,3);const seen=new Set(urgent.map(reviewKey));return balanced([...urgent,...adaptiveSelect(unique.filter(q=>!seen.has(reviewKey(q))),10-urgent.length)]);
  }
  function startMode(m,early=false){
    stopVoice();activeLesson=null;resumeLesson=null;mode=m;items=getPractice(m,early);idx=0;score=0;firstScore=0;workspace(modeNames[m],'A1–A2');
@@ -4549,14 +4559,14 @@ Bana yardım et.|Help me.
    else if(current.order){ui.input.blur();const selected=[],buttons=current.tokens.map(word=>{const b=btn(word,()=>{if(answered)return;ui.input.value=[ui.input.value.trim(),word].filter(Boolean).join(' ');b.disabled=true;selected.push(b)},'vt-token');ui.tokens.append(b);return b});ui.tokens.append(btn('Geri al',()=>{if(answered)return;const last=selected.pop();if(last)last.disabled=false;ui.input.value=ui.input.value.trim().split(/\s+/).slice(0,-1).join(' ')},'vt-token-reset'),btn('Temizle',()=>{if(answered)return;ui.input.value='';selected.length=0;buttons.forEach(b=>b.disabled=false)},'vt-token-reset'))}
    else if(!document.body.classList.contains('duel-open')&&!document.querySelector('#welcome-modal:not(.hidden),#lb-modal:not(.hidden)'))ui.input.focus({preventScroll:true});
  }
- function finish(){
+ function finish(){window.VTStudy29?.record(localStorage,accountScope(),firstScore,items.length);
    stopVoice();ui.input.blur();const c=$('studio-content');c.innerHTML='';const tree=el('div','text-center py-2');tree.innerHTML=window.groveArt?.(score)||'';c.append(tree);
    if(resumeLesson){const resume=resumeLesson;resumeLesson=null;c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center','Hatırlama tamamlandı!'),el('p','text-center text-taupe mt-2',score+' yeni yaprak'),btn('Yoluna devam et',()=>startLesson(resume.l,resume.stage,true)),btn('Yolculuğa dön',showPath,'studio-option'));return;}
-   if(activeLesson){const l=activeLesson,s=activeStage,passed=score>=4;const already=stageOf(l);if(passed){journeyState.progress[l.id]=Math.max(already,s+1);journeyState.last=l.id;save();}
+   if(activeLesson){const l=activeLesson,s=activeStage,passed=score>=4&&firstScore>=3;const already=stageOf(l);if(passed){journeyState.progress[l.id]=Math.max(already,s+1);journeyState.last=l.id;save();}
      c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center',passed?(s===2?'Harika, bu konuyu tamamladın!':'Bir sonraki adıma hazırsın!'):'Biraz daha pekiştirelim'),el('p','text-center text-taupe mt-2',firstScore+' / '+items.length+' ilk denemede doğru · '+score+' yeni yaprak'));
      if(passed&&s<2)c.append(btn(stageNames[s+1]+' →',()=>showPath(l,s+1)));else if(passed)c.append(btn('Sonraki konu →',()=>{const next=nextLesson();showPath(next,Math.min(stageOf(next),2))}));else c.append(btn('Bu adımı tekrar et',()=>openLesson(l,s)));
      c.append(btn('Konulara dön',showPath,'studio-option'));
-   }else{if(mode==='review'){state.vocabRounds=(state.vocabRounds||0)+1;save()}c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center','Pratik tamamlandı!'),el('p','text-center text-taupe mt-2',firstScore+' / '+items.length+' ilk denemede doğru · '+score+' yeni yaprak'),btn('Yeni pratik',()=>startMode(mode)),btn('Öğrenme yoluna geç',showPath,'studio-option'),btn('Ana sayfaya dön',home,'studio-option'))}
+   }else{if(mode==='review'){state.vocabRounds=(state.vocabRounds||0)+1;save()}c.append(el('h4','font-serif text-2xl font-bold text-espresso text-center','Pratik tamamlandı!'),el('p','text-center text-taupe mt-2',firstScore+' / '+items.length+' ilk denemede doğru · '+score+' yeni yaprak'),btn('Devam et',()=>startMode(mode)),btn('Öğrenme yoluna geç',showPath,'studio-option'),btn('Ana sayfaya dön',home,'studio-option'))}
  }
  function syncDashboard(){
    const name=profile&&profile.name;
@@ -4633,9 +4643,9 @@ Bana yardım et.|Help me.
 (()=>{const version=document.querySelector('meta[name="studio-version"]').content;let busy=false,last=0;const current=new URL(location.href);if(current.searchParams.has('_studio_check')){current.searchParams.delete('_studio_check');history.replaceState(null,'',current.href)}
 async function refreshCheck(){if(busy||document.hidden||Date.now()-last<15000)return;last=Date.now();busy=true;
  try{const u=new URL(location.href);u.searchParams.set('_studio_check',String(Date.now()));const response=await fetch(u,{cache:'no-store'});if(!response.ok)return;const html=await response.text();const match=html.match(/<meta name="studio-version" content="([^"]+)"/);if(!match||match[1]===version)return;
- const idle=document.body.classList.contains('studio-active')&&!document.getElementById('studio-home').classList.contains('hidden')&&!document.querySelector('#duel-modal:not(.hidden),#welcome-modal:not(.hidden),#lb-modal:not(.hidden)');
+ const idle=document.body.classList.contains('studio-active')&&!document.getElementById('studio-home').classList.contains('hidden')&&!document.querySelector('#duel-modal:not(.hidden),#welcome-modal:not(.hidden),#lb-modal:not(.hidden),#vtg-root:not([hidden])');
  if(idle){location.replace(u.href);return;}
- if(!document.getElementById('studio-update')){const b=document.createElement('button');b.id='studio-update';b.textContent='Yeni sürüm hazır · yenile';b.onclick=()=>{if(document.body.classList.contains('duel-open')){toast('Düello bitince güncelleyebilirsin.');return;}location.replace(u.href)};document.body.append(b);}
+ if(!document.getElementById('studio-update')){const b=document.createElement('button');b.id='studio-update';b.textContent='Yeni sürüm hazır · yenile';b.onclick=()=>{if(document.body.classList.contains('duel-open')||document.querySelector('#vtg-root:not([hidden])')){toast('Oyun bitince güncelleyebilirsin.');return;}location.replace(u.href)};document.body.append(b);}
  }catch{}finally{busy=false;}}
  window.addEventListener('pageshow',refreshCheck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCheck()});
 })();
@@ -4660,8 +4670,8 @@ async function refreshCheck(){if(busy||document.hidden||Date.now()-last<15000)re
 })();
 </script>
 <script>window.VTGamesBridge=Object.freeze({url:SUPABASE_URL,key:SUPABASE_KEY,user:()=>session&&session.user_id?{id:session.user_id,name:profile?.name||"Oyuncu"}:null,token:()=>getToken(),rpc:(name,args)=>friendRpc(name,args),login:()=>openFriends(),earn:id=>window.groveEarn?.(id)});</script>
-<script src="./games/engine.js?v=28"></script>
-<script src="./games/art.js?v=28"></script>
-<script src="./games/games.js?v=28"></script>
+<script src="./games/engine.js?v=29"></script>
+<script src="./games/art.js?v=29"></script>
+<script src="./games/games.js?v=29"></script>
 </body>
 </html>

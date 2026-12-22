@@ -6,9 +6,9 @@ const GAME={
  merge:{name:'Kelime Bahçesi',tag:'Strateji',description:'Tohumları birleştir, bahçeni büyüt.',capacity:2,w:540,h:540,duration:150},
  blocks:{name:'Kelime Blokları',tag:'Bulmaca',description:'Blokları yerleştir, satırları temizle.',capacity:2,w:540,h:640,duration:150},
  platform:{name:'Orman Macerası',tag:'Macera',description:'Engelleri aş, mekanizmaları çalıştır.',capacity:2,w:760,h:480,duration:1800},
- race:{name:'VocabRace',tag:'Yarış',description:'Pistte hızlan, rakiplerini geç.',capacity:4,w:540,h:620,duration:130},
- kitchen:{name:'Forest Kitchen',tag:'İş birliği',description:'Siparişleri hazırla ve servis et.',capacity:4,w:720,h:540,duration:260},
- treasure:{name:'Hazine Avı',tag:'Keşif',description:'İpuçlarını takip et, sandıkları bul.',capacity:4,w:720,h:540,duration:180}
+ race:{name:'VocabRace',tag:'Yarış',description:'Pistte hızlan, rakiplerini geç.',capacity:4,w:540,h:620,duration:155},
+ kitchen:{name:'Forest Kitchen',tag:'İş birliği',description:'Siparişleri hazırla ve servis et.',capacity:4,w:720,h:540,duration:420},
+ treasure:{name:'Hazine Avı',tag:'Keşif',description:'İpuçlarını takip et, sandıkları bul.',capacity:4,w:720,h:540,duration:300}
 };
 const WORDS=[
  ['seed','tohum'],['sprout','filiz'],['leaf','yaprak'],['flower','çiçek'],['branch','dal'],['tree','ağaç'],['grove','koru'],['forest','orman'],['garden','bahçe'],['water','su'],['stone','taş'],['bridge','köprü'],['cloud','bulut'],['sun','güneş'],['rain','yağmur'],['snow','kar'],['path','patika'],['hill','tepe'],['turn left','sola dön'],['turn right','sağa dön'],['slow down','yavaşla'],['go straight','düz git'],['fast','hızlı'],['stop','dur'],['road','yol'],['finish','bitiş'],['start','başla'],['open','aç'],['close','kapat'],['jump','zıpla'],['pull','çek'],['push','it'],['key','anahtar'],['door','kapı'],['help','yardım'],['wait','bekle'],['plate','tabak'],['knife','bıçak'],['chop','doğra'],['cook','pişir'],['serve','servis et'],['tomato','domates'],['potato','patates'],['onion','soğan'],['carrot','havuç'],['look','bak'],['find','bul'],['under','altında'],['near','yakınında'],['behind','arkasında'],['tree stump','ağaç kütüğü'],['pond','gölet'],['bench','bank'],['cabin','kulübe'],['well','kuyu'],['mushroom','mantar']
@@ -16,23 +16,29 @@ const WORDS=[
 const ADVENTURE_WORDS=[...WORDS.slice(27,36),['bridge','köprü'],['gate','geçit'],['rope','halat'],['hold','tut'],['together','birlikte'],['ferry','sal'],['step','adım'],['climb','tırman'],['cross','karşıya geç'],['platform','platform'],['friend','arkadaş'],['release','serbest bırak'],['stand','ayakta dur'],['follow','takip et'],['exit','çıkış'],['safe','güvenli'],['help your friend','arkadaşına yardım et'],['jump over','üzerinden zıpla'],['open the gate','geçidi aç'],['wait here','burada bekle'],['stand on the plate','plakanın üzerinde dur']];
 const BLOCK_WORDS=[...WORDS.slice(0,18),['home','ev'],['book','kitap'],['bread','ekmek'],['milk','süt'],['chair','sandalye'],['table','masa'],['door','kapı'],['window','pencere'],['bag','çanta'],['friend','arkadaş'],['morning','sabah'],['night','gece'],['walk','yürümek'],['read','okumak'],['write','yazmak'],['play','oynamak'],['happy','mutlu'],['small','küçük'],['big','büyük'],['warm','ılık'],['cold','soğuk'],['river','nehir'],['bird','kuş'],['apple','elma'],['coffee','kahve'],['school','okul'],['work','iş'],['shop','mağaza'],['street','sokak'],['city','şehir']];
 const GARDEN=[['acorn','palamut'],['fern','eğrelti otu'],['rose','gül'],['sunflower','ayçiçeği'],['mushroom','mantar'],['apple','elma'],['lemon','limon'],['pear','armut'],['lavender','lavanta'],['cactus','kaktüs'],['pine cone','çam kozalağı'],['olive','zeytin'],['tulip','lale'],['maple leaf','akçaağaç yaprağı'],['blueberry','yaban mersini']];
+const EXTRA_WORDS={
+ race:[['traffic','trafik'],['curve','viraj'],['brake','fren'],['speed','hız'],['overtake','sollamak'],['keep left','solda kal'],['keep right','sağda kal'],['careful','dikkatli'],['cross the line','çizgiyi geç'],['wheel','tekerlek'],['engine','motor'],['fuel','yakıt']],
+ kitchen:[['bowl','kase'],['soup','çorba'],['salad','salata'],['slice','dilimle'],['mix','karıştır'],['boil','haşla'],['fry','kızart'],['ready','hazır'],['order','sipariş'],['wash','yıka'],['spoon','kaşık'],['hot','sıcak'],['prepare','hazırla'],['put it on the plate','tabağa koy'],['give me the plate','tabağı bana ver']],
+ treasure:[['treasure','hazine'],['chest','sandık'],['map','harita'],['lock','kilit'],['key','anahtar'],['next to','yanında'],['in front of','önünde'],['between','arasında'],['search','ara'],['find the key','anahtarı bul'],['open the chest','sandığı aç'],['follow the path','patikayı takip et'],['meet me here','benimle burada buluş']]
+};
 const PLANTS=['','Seed','Sprout','Leaf','Flower','Sapling','Tree','Grove','Forest','Ancient tree','Canopy','Woodland'];
 function rand(obj){let x=obj.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;obj.rng=x>>>0||1;return obj.rng/4294967296}
 function int(obj,n){return Math.floor(rand(obj)*n)}
 function shuffle(a,o){for(let i=a.length-1;i>0;i--){const j=int(o,i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeQuiz(p,game){let range=game==='merge'?GARDEN:game==='blocks'?BLOCK_WORDS:game==='race'?WORDS.slice(18,27):game==='kitchen'?WORDS.slice(36,45):game==='platform'?ADVENTURE_WORDS:game==='treasure'?WORDS.slice(45):WORDS.slice(0,18);
- const quizRng={rng:p.quizRng||p.rng};let choices=range.filter(v=>v[0]!==p.lastWord);if(game==='merge'){if(p.gardenAsked.length===GARDEN.length)p.gardenAsked=[];choices=range.filter((v,i)=>!p.gardenAsked.includes(i));let seen=choices.filter(v=>p.gardenSeen.includes(GARDEN.indexOf(v)));if(seen.length)choices=seen}if(game==='blocks'){if(p.blockAsked.length===range.length)p.blockAsked=[];choices=range.filter(v=>!p.blockAsked.includes(v[0]));const recent=choices.find(v=>v[0]===p.blockWord);if(recent)choices=[recent]}const src=choices[int(quizRng,choices.length)],reverse=p.quizSeq%5>=3;p.lastWord=src[0];if(game==='blocks')p.blockAsked.push(src[0]);p.quizSeq++;const a=reverse?0:1,b=1-a,opts=[src[a]];while(opts.length<3){let v=range[int(quizRng,range.length)][a];if(!opts.includes(v))opts.push(v)}shuffle(opts,quizRng);p.quizRng=quizRng.rng;
- return{seq:p.quizSeq,question:src[b],options:opts,answer:opts.indexOf(src[a]),meaning:src[0]+' — '+src[1],reverse,...(game==='merge'?{gardenIcon:(p.gardenAsked.push(GARDEN.indexOf(src)),GARDEN.indexOf(src))}:{})};
+ range=[...new Map([...range,...(EXTRA_WORDS[game]||[])].map(v=>[v[0],v])).values()];
+ const quizRng={rng:p.quizRng||p.rng};p.asked??=[];if(p.asked.length>=range.length)p.asked=[];let choices=range.filter(v=>!p.asked.includes(v[0])&&v[0]!==p.lastWord);if(!choices.length)choices=range.filter(v=>v[0]!==p.lastWord);if(game==='merge'){if(p.gardenAsked.length===GARDEN.length)p.gardenAsked=[];choices=range.filter((v,i)=>!p.gardenAsked.includes(i));let seen=choices.filter(v=>p.gardenSeen.includes(GARDEN.indexOf(v)));if(seen.length)choices=seen}if(game==='blocks'){if(p.blockAsked.length===range.length)p.blockAsked=[];choices=range.filter(v=>!p.blockAsked.includes(v[0]));const recent=choices.find(v=>v[0]===p.blockWord);if(recent)choices=[recent]}const src=choices[int(quizRng,choices.length)],reverse=p.quizSeq%5>=3;p.lastWord=src[0];p.asked.push(src[0]);if(game==='blocks')p.blockAsked.push(src[0]);p.quizSeq++;const a=reverse?0:1,b=1-a,opts=[src[a]];while(opts.length<3){let v=range[int(quizRng,range.length)][a];if(!opts.includes(v))opts.push(v)}shuffle(opts,quizRng);p.quizRng=quizRng.rng;
+ return{seq:p.quizSeq,question:src[b],options:opts,answer:opts.indexOf(src[a]),meaning:src[0]+' — '+src[1],en:src[0],tr:src[1],reverse,...(game==='merge'?{gardenIcon:(p.gardenAsked.push(GARDEN.indexOf(src)),GARDEN.indexOf(src))}:{})};
 }
 function offer(p,game){if(!p.quiz)p.quiz=makeQuiz(p,game)}
-function player(id,name,seed,index){return{id,name:String(name||'Oyuncu').slice(0,24),index,rng:(seed>>>0)||1,score:0,words:0,combo:0,power:0,quizRng:(seed^0x9e3779b9)>>>0,quizSeq:0,quiz:null,feedback:'',feedbackTime:0,done:false,input:{x:0,y:0,jump:false},x:0,y:0,vx:0,vy:0}}
+function player(id,name,seed,index){return{id,name:String(name||'Oyuncu').slice(0,24),index,rng:(seed>>>0)||1,score:0,words:0,combo:0,power:0,quizRng:(seed^0x9e3779b9)>>>0,quizSeq:0,quiz:null,asked:[],merges:0,lines:0,challenge:0,feedback:'',feedbackTime:0,done:false,input:{x:0,y:0,jump:false},x:0,y:0,vx:0,vy:0}}
 function feedback(p,msg){p.feedback=msg;p.feedbackTime=3}
 function gardenDiscover(p){for(const v of p.board)if(v){const id=p.gardenOrder[v-1];if(!p.gardenSeen.includes(id))p.gardenSeen.push(id)}}
 function spawnTile(p){let free=[];p.board.forEach((v,i)=>{if(!v)free.push(i)});if(!free.length)return -1;const slot=free[int(p,free.length)],r=rand(p);p.board[slot]=p.moves>=24&&r<.07?4:p.moves>=12&&r<.18?3:r<.37?2:1;gardenDiscover(p);return slot}
 function lineMerge(line){let v=line.filter(Boolean),out=[],gain=0;for(let i=0;i<v.length;i++){if(v[i]===v[i+1]){let n=Math.min(15,v[i]+1);out.push(n);gain+=2**n;i++}else out.push(v[i])}while(out.length<4)out.push(0);return{out,gain}}
 function planGardenMove(board,dir){const next=Array(16).fill(0),motions=[];let gain=0;for(let i=0;i<4;i++){let ix=Array.from({length:4},(_,j)=>dir==='left'||dir==='right'?i*4+j:j*4+i);if(dir==='right'||dir==='down')ix.reverse();const occupied=ix.filter(k=>board[k]);let dst=0;for(let j=0;j<occupied.length;j++){const from=occupied[j],to=ix[dst++],value=board[from],merged=value===board[occupied[j+1]];motions.push({from,to,value,merged});if(merged){motions.push({from:occupied[++j],to,value,merged});next[to]=Math.min(15,value+1);gain+=2**next[to]}else next[to]=value}}return{next,motions,gain}}
 function mergeMove(p,dir){if(!['left','right','up','down'].includes(dir)||p.done)return false;const {next,motions,gain}=planGardenMove(p.board,dir);
- if(next.every((v,i)=>v===p.board[i]))return false;p.board=next;p.combo=gain?p.combo+1:0;p.score+=gain+(p.combo>=3?3*p.combo:0);p.moves++;const spawn=spawnTile(p);p.slide={seq:p.moves,motions,spawn};if(p.combo>=3)feedback(p,'Combo ×'+p.combo);if(gain||p.moves%3===0)offer(p,'merge');
+ if(next.every((v,i)=>v===p.board[i]))return false;p.board=next;p.merges+=(motions.filter(v=>v.merged).length/2);p.combo=gain?p.combo+1:0;p.score+=gain+(p.combo>=3?3*p.combo:0);p.moves++;const spawn=spawnTile(p);p.slide={seq:p.moves,motions,spawn};if(p.combo>=3)feedback(p,'Combo ×'+p.combo);if(gain||p.moves%3===0)offer(p,'merge');
  if(!mergePossible(p.board)&&!p.power&&!p.quiz)p.done=true;return true}
 function mergePossible(b){return b.some((v,i)=>!v||(i%4<3&&v===b[i+1])||(i<12&&v===b[i+4]))}
 const SHAPES=[[[0,0]],[[0,0],[1,0]],[[0,0],[0,1]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[0,1]],[[0,0],[1,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[0,1],[1,1],[1,2]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[1,0],[2,0],[2,1]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[2,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[3,0],[4,0]]];
@@ -47,7 +53,7 @@ function place(p,x,y,slot){if(p.done||!Number.isInteger(slot)||slot<0||slot>2)re
  const placed=piece.cells.map(([dx,dy])=>(y+dy)*8+x+dx);piece.cells.forEach(([dx,dy])=>p.board[(y+dy)*8+x+dx]=piece.color);p.blockWord=piece.word;p.score+=piece.cells.length;p.moves++;p.pieces[slot]=null;
  let rows=[],cols=[];for(let i=0;i<8;i++){if(Array.from({length:8},(_,j)=>p.board[i*8+j]).every(Boolean))rows.push(i);if(Array.from({length:8},(_,j)=>p.board[j*8+i]).every(Boolean))cols.push(i)}
  const clear=p.board.flatMap((v,i)=>v&&(rows.includes(i>>3)||cols.includes(i%8))?[{i,v}]:[]);p.blockFx={seq:(p.blockFx?.seq||0)+1,placed,clear};
- if(rows.length+cols.length){p.combo++;for(let i=0;i<64;i++)if(rows.includes(i>>3)||cols.includes(i%8))p.board[i]=0;p.score+=(rows.length+cols.length)*12+Math.max(0,rows.length+cols.length-1)*8+Math.max(0,p.combo-1)*5;offer(p,'blocks');feedback(p,(rows.length+cols.length)+' çizgi · Combo ×'+p.combo)}else p.combo=0
+ if(rows.length+cols.length){p.lines+=rows.length+cols.length;p.combo++;for(let i=0;i<64;i++)if(rows.includes(i>>3)||cols.includes(i%8))p.board[i]=0;p.score+=(rows.length+cols.length)*12+Math.max(0,rows.length+cols.length-1)*8+Math.max(0,p.combo-1)*5;offer(p,'blocks');feedback(p,(rows.length+cols.length)+' çizgi · Combo ×'+p.combo)}else p.combo=0
  if(p.pieces.every(v=>!v))refill(p);else p.selected=p.pieces.findIndex(Boolean);if(p.moves%4===0)offer(p,'blocks');if(!blockPossible(p)&&!p.power&&!p.quiz)p.done=true;return true;
 }
 const LEVELS=[
@@ -66,9 +72,23 @@ const LEVELS=[
  {name:'Starlight Stair',tr:'Yıldız Basamakları',scene:'star',mode:'rope',floor:[[0,195],[260,406],[468,760]],platforms:[[99,351,94],[477,335,96],[614,348,93]],extra:[[265,365,97],[347,303,95],[421,247,106]],switches:[{x:145,y:351,role:0,kind:'lever',en:'Lower the star steps.',tr:'Yıldız basamaklarını indir.'},{x:474,y:247,role:1,kind:'lever',en:'Open the star gate.',tr:'Yıldız geçidini aç.'},{x:661,y:348,role:0,kind:'lever',en:'Unlock the sanctuary.',tr:'Tapınağın yolunu aç.'}],gates:[{x:254,needs:[0]},{x:580,needs:[1]},{x:695,needs:[2]}],gate:{x:733,y:436},gems:[[312,332],[473,213],[660,315]]},
  {name:'Moonlit Sanctuary',tr:'Ay Işığı Tapınağı',scene:'moon',mode:'final',floor:[[0,185],[245,415],[467,760]],platforms:[[292,345,99],[505,330,90]],switches:[{x:118,y:436,role:1,kind:'plate',en:'Hold the moon plate.',tr:'Ay plakasında bekle.'},{x:350,y:345,role:0,kind:'lever',en:'Release your friend.',tr:'Arkadaşının yolunu aç.'},{x:516,y:436,role:0,kind:'sync',en:'Activate your seal.',tr:'Kendi mühründe dur.'},{x:550,y:330,role:1,kind:'sync',en:'Activate your seal.',tr:'Kendi mühründe dur.'}],pairs:[[2,3]],gates:[{x:234,needs:[0],latch:1},{x:465,needs:[1]},{x:659,needs:[2,3]}],gate:{x:714,y:436},gems:[[342,310],[548,294],[690,400]]}
 ];
+const TRACKS=[
+ {name:'Amber Coast',tr:'Kehribar Sahili',scene:'coast',length:1800,curve:1.0,weather:'sunset',colors:['#F0D1AE','#8FA8B6','#C9A2A3','#7898A5','#3E717A','#F9CC83','#546A7C','#233C51']},
+ {name:'Pine Valley',tr:'Çam Vadisi',scene:'valley',length:2010,curve:1.45,weather:'mist',colors:['#D9DFD0','#90B6AC','#A8B8A1','#6E9285','#355C50','#F5EDC2','#607A74','#29464B']},
+ {name:'Moonlit Pass',tr:'Ay Işığı Geçidi',scene:'night',length:1900,curve:1.25,weather:'stars',colors:['#263552','#676783','#74728D','#474D71','#243D55','#F3DFC3','#475571','#182C44']},
+ {name:'Snow Ridge',tr:'Karlı Sırt',scene:'snow',length:1950,curve:1.1,weather:'snow',colors:['#DAE6EB','#91A9C6','#CACDE2','#94A8C2','#556D88','#FFF5D1','#667B91','#344D66']}
+];
+function raceTrack(s){return TRACKS[s.track??0]||TRACKS[0]}
+function raceCurve(s,d){const t=raceTrack(s);return (Math.sin(d/125)*.62+Math.sin(d/287+1.2)*.38)*t.curve}
+const CHALLENGES={
+ merge:[{key:'merges',n:4,en:'Merge four plants',tr:'Dört bitki birleştir'},{key:'words',n:4,en:'Learn four words',tr:'Dört doğru kelime'},{key:'merges',n:16,en:'Grow your garden',tr:'Bahçeni büyüt'}],
+ blocks:[{key:'moves',n:6,en:'Place six blocks',tr:'Altı parça yerleştir'},{key:'lines',n:2,en:'Clear two lines',tr:'İki çizgi temizle'},{key:'words',n:5,en:'Learn five words',tr:'Beş doğru kelime'}]
+};
+function puzzleGoal(s,p){const g=CHALLENGES[s.game]?.[p.challenge];return g?[g.en,g.tr+' · '+Math.min(g.n,p[g.key]||0)+'/'+g.n]:['Free play','Görevler tamamlandı']}
+function advanceChallenge(s,p){if(!CHALLENGES[s.game])return;const g=CHALLENGES[s.game][p.challenge];if(g&&(p[g.key]||0)>=g.n){p.challenge++;feedback(p,'Goal complete! — Görev tamamlandı');if(p.challenge===3&&s.mode==='daily')p.done=true}}
 const KITCHEN=[
  {x:85,y:92,kind:'tomato',name:'Tomato'},{x:225,y:92,kind:'potato',name:'Potato'},{x:365,y:92,kind:'onion',name:'Onion'},{x:505,y:92,kind:'carrot',name:'Carrot'},
- {x:90,y:325,kind:'chop',name:'Chop'},{x:90,y:445,kind:'cook',name:'Cook'},{x:625,y:230,kind:'counter',name:'Counter'},{x:625,y:420,kind:'serve',name:'Serve'}
+ {x:90,y:325,kind:'chop',name:'Chop'},{x:90,y:445,kind:'cook',name:'Cook'},{x:625,y:96,kind:'plate',name:'Plate'},{x:625,y:230,kind:'counter',name:'Counter'},{x:625,y:420,kind:'serve',name:'Serve'}
 ];
 const KITCHEN_WALLS=KITCHEN.map(q=>[q.x-49,q.y-34,98,68]);
 const RECIPES=[
@@ -76,8 +96,12 @@ const RECIPES=[
  [{item:'potato',method:'cook'},{item:'carrot',method:'chop'}],
  [{item:'onion',method:'cook'},{item:'tomato',method:'chop'}],
  [{item:'carrot',method:'cook'},{item:'potato',method:'chop'}],
- [{item:'potato',method:'cook'},{item:'onion',method:'chop'}]
+ [{item:'potato',method:'cook'},{item:'onion',method:'chop'}],
+ [{item:'carrot',method:'cook',prep:true},{item:'onion',method:'chop'}],
+ [{item:'tomato',method:'cook',prep:true},{item:'potato',method:'cook'}],
+ [{item:'onion',method:'cook',prep:true},{item:'carrot',method:'chop'}]
 ];
+const RECIPE_NAMES=['Garden Salad','Root Soup','Warm Salad','Harvest Bowl','Potato Plate','Carrot Soup','Tomato Stew','Forest Feast'];
 const LANDMARKS=[
  {name:'Pond',tr:'gölet',x:113,y:124,color:'#91b6bc'},
  {name:'Cabin',tr:'kulübe',x:608,y:125,color:'#bc8664'},
@@ -88,15 +112,25 @@ const LANDMARKS=[
  {name:'Mushroom',tr:'mantar',x:365,y:258,color:'#c47c6c'}
 ];
 const WALLS=[[185,145,136,30],[399,145,136,30],[185,350,136,30],[399,350,136,30],[225,217,36,82],[459,217,36,82]];
+const TREASURE_MAPS=[
+ {name:'Fern Hollow',tr:'Eğrelti Vadisi',scene:'fern',colors:['#BFD2B9','#86AEA3','#E6CDA5','#315E5B','#578D79'],walls:WALLS,order:[0,1,2,3,4,5,6]},
+ {name:'Amber Ruins',tr:'Kehribar Harabeleri',scene:'amber',colors:['#DCC49D','#C68F76','#F3D8B1','#795B62','#A8807A'],walls:[[183,178,134,26],[410,178,134,26],[184,333,134,26],[410,333,134,26],[255,235,27,60],[438,235,27,60]],order:[4,0,5,2,6,3,1]},
+ {name:'Frost Grove',tr:'Buz Korusu',scene:'frost',colors:['#D9E4E6','#8FAEC4','#F5EBDD','#426580','#789BB1'],walls:[[188,145,110,30],[422,145,112,30],[188,350,112,30],[422,350,112,30],[298,225,25,65],[397,225,25,65]],order:[3,5,1,6,2,0,4]}
+];
+function treasureMap(s){return TREASURE_MAPS[s.map??0]||TREASURE_MAPS[0]}
+function treasureLandmarks(s){const map=treasureMap(s);return LANDMARKS.map((item,i)=>({...item,x:LANDMARKS[map.order[i]].x,y:LANDMARKS[map.order[i]].y}))}
+function treasureRoles(s){const n=s.players.length;return {finder:s.players[s.found%n],opener:s.players[(s.found+1)%n]}}
+function treasureGoal(s,p){if(s.found>=s.clues.length)return ['Treasure found!','Tüm hazineler bulundu'];const find=!s.hasKey,place=treasureLandmarks(s)[find?s.keys[s.found]:s.clues[s.found]],who=treasureRoles(s)[find?'finder':'opener'];if(who.id!==p.id)return [find?'Help find the key.':'Meet at the chest.',who.name+' · '+(find?'Anahtarı arıyor':'Sandığı açacak')+' · '+place.tr];return [(find?'Find the key near the ':'Open the chest near the ')+place.name.toLowerCase(),place.tr+' · '+s.found+'/'+s.clues.length]}
 function resetPlatform(s){const l=LEVELS[s.level];s.switches=l.switches.map(()=>false);s.padReady=l.switches.map(()=>false);s.syncHold=0;s.ferryAge=0;s.ferryX=l.ferry?.from??null;s.ferryDelta=0;s.gems=l.gems.map(v=>({x:v[0],y:v[1],taken:false}));s.players.forEach((p,i)=>{p.x=46+i*24;p.y=436;p.vy=0;p.vx=0;p.grounded=true;p.jumpHeld=false;p.jumpQueued=false;p.jumps=0;p.coyote=.105;p.jumpBuffer=0;p.riding=false;p.face=1;p.stride=0;p.landAge=0;p.checkpointX=p.x;p.checkpointY=436;p.input={x:0,y:0,jump:false}})}
-function setOrder(s){s.orderAge=0;s.order=copy(RECIPES[s.orders%RECIPES.length]).map(t=>({...t,done:false}));s.counter=null;if(s.orders>=2&&s.players.length>=2)s.order.push({item:s.orders%2?'carrot':'tomato',method:'chop',done:false})}
-function create(game,people,seed,online=false){if(!GAME[game]||!Array.isArray(people)||!people.length||people.length>GAME[game].capacity)throw Error('Invalid game');seed=(Number(seed)>>>0)||1;let s={game,online,seed,rng:seed,elapsed:0,duration:['merge','blocks'].includes(game)&&!online?null:game==='kitchen'&&people.length===1?420:GAME[game].duration,finished:false,result:'',team:0,players:people.map((p,i)=>player(p.id,p.name,seed,i))};
+function setOrder(s){s.orderAge=0;s.order=copy(RECIPES[s.orders%RECIPES.length]).map(t=>({...t,done:false}));s.counter=null;s.orderName=RECIPE_NAMES[s.orders%RECIPES.length];s.order.forEach(t=>t.plate=s.orders>=2);if(s.orders>=2&&s.players.length>=2){const item=['tomato','potato','onion','carrot'].find(v=>!s.order.some(t=>t.item===v));s.order.push({item,method:'chop',plate:true,done:false})}}
+function create(game,people,seed,online=false,options={}){if(!GAME[game]||!Array.isArray(people)||!people.length||people.length>GAME[game].capacity)throw Error('Invalid game');seed=(Number(seed)>>>0)||1;let s={game,online,seed,rng:seed,elapsed:0,duration:['merge','blocks'].includes(game)&&!online?null:game==='kitchen'&&people.length===1?600:GAME[game].duration,finished:false,result:'',team:0,players:people.map((p,i)=>player(p.id,p.name,seed,i))};
+ if(['merge','blocks'].includes(game)){s.mode=!online&&options.mode==='daily'?'daily':'free'}
  if(game==='merge')s.players.forEach(p=>{p.board=Array(16).fill(0);p.moves=0;p.gardenOrder=shuffle(Array.from({length:15},(_,i)=>i),{rng:(seed^0x85ebca6b)>>>0||1});p.gardenSeen=[];p.gardenAsked=[];p.slide=null;spawnTile(p);spawnTile(p)});
  if(game==='blocks')s.players.forEach(p=>{p.board=Array(64).fill(0);p.moves=0;p.blockAsked=[];p.blockFx=null;refill(p)});
- if(game==='platform'){s.level=0;resetPlatform(s)}
- if(game==='race'){s.obstacles=[];s.length=1800;for(let d=95;d<1725;d+=95+int(s,38))s.obstacles.push({d,lane:int(s,3)-1});s.pickups=[];for(let d=140;d<1750;d+=125)s.pickups.push({d,lane:int(s,3)-1});s.players.forEach((p,i)=>{p.dist=0;p.lane=(i-(people.length-1)/2)*.45;p.speed=20;p.boost=0;p.steer=0;p.hits=[];p.coins=[];p.checkpoint=0;p.finishTime=0})}
- if(game==='kitchen'){s.orders=0;s.orderAge=0;setOrder(s);s.players.forEach((p,i)=>{p.x=285+i*44;p.y=268;p.carry=null;p.busy=0})}
- if(game==='treasure'){s.clues=shuffle([0,1,2,3,4,5,6],s).slice(0,5);s.found=0;s.relics=[[164,260],[551,272],[360,185],[360,395]].map(([x,y])=>({x,y,taken:false}));s.players.forEach((p,i)=>{p.x=320+i*28;p.y=310})}
+ if(game==='platform'){s.level=online?0:clamp(Math.trunc(options.stage)||0,0,LEVELS.length-1);resetPlatform(s)}
+ if(game==='race'){s.track=Number.isInteger(options.track)?clamp(options.track,0,TRACKS.length-1):seed%TRACKS.length;s.obstacles=[];s.length=raceTrack(s).length;for(let d=95;d<s.length-60;d+=85+int(s,55))s.obstacles.push({d,lane:int(s,3)-1,kind:int(s,3)});s.pickups=[];for(let d=140;d<s.length-50;d+=125){let lane=int(s,3)-1;const occupied=s.obstacles.find(o=>Math.abs(o.d-d)<22&&o.lane===lane);if(occupied)lane=lane===1?-1:lane+1;s.pickups.push({d,lane})}s.players.forEach((p,i)=>{p.dist=0;p.lane=(i-(people.length-1)/2)*.45;p.speed=20;p.boost=0;p.steer=0;p.hits=[];p.coins=[];p.checkpoint=0;p.finishTime=0})}
+ if(game==='kitchen'){s.orders=0;s.orderTarget=RECIPES.length;s.orderAge=0;s.served=0;setOrder(s);s.players.forEach((p,i)=>{p.x=285+i*44;p.y=268;p.carry=null;p.busy=0})}
+ if(game==='treasure'){s.map=Number.isInteger(options.map)?clamp(options.map,0,TREASURE_MAPS.length-1):seed%TREASURE_MAPS.length;s.clues=shuffle([0,1,2,3,4,5,6],s).slice(0,5);s.keys=s.clues.map(v=>shuffle([0,1,2,3,4,5,6].filter(i=>i!==v),s)[0]);s.found=0;s.hasKey=false;s.relics=[[164,260],[551,272],[360,185],[360,395]].map(([x,y])=>({x,y,taken:false}));s.players.forEach((p,i)=>{p.x=320+i*28;p.y=310})}
  return s}
 function rectHit(x,y,r,b){return x+r>b[0]&&x-r<b[0]+b[2]&&y+r>b[1]&&y-r<b[1]+b[3]}
 function moveTop(p,dt,walls=[]){let x=Number(p.input.x)||0,y=Number(p.input.y)||0,n=Math.max(1,Math.hypot(x,y)),speed=170;let nx=clamp(p.x+x/n*speed*dt,28,692),ny=clamp(p.y+y/n*speed*dt,30,510);if(!walls.some(b=>rectHit(nx,p.y,13,b)))p.x=nx;if(!walls.some(b=>rectHit(p.x,ny,13,b)))p.y=ny}
@@ -161,14 +195,17 @@ function kitchenGoal(s,p){
  if(!task)return ['Order complete!','Sipariş tamamlandı','serve'];
  const item=task.item,tr={tomato:'Domates',potato:'Patates',onion:'Soğan',carrot:'Havuç'}[item],verb=task.method==='cook'?'Cook':'Chop';
  if(!p.carry)return ['Pick up the '+item+'.',tr+' al',item];
- if(p.carry.item!==item||p.carry.method&&p.carry.method!==task.method)return ['Return the '+p.carry.item+'.','Malzemeyi kasasına geri koy',p.carry.item];
- if(!p.carry.method)return [verb+' the '+item+'.',tr+(item==='carrot'?'u':item==='onion'?'ı':'i')+(verb==='Cook'?' pişir':' doğra'),task.method];
+ if(p.carry.item!==item||p.carry.method&&p.carry.method!==task.method&&!(task.prep&&p.carry.method==='chop'))return ['Return the '+p.carry.item+'.','Malzemeyi kasasına geri koy',p.carry.item];
+ const next=task.prep&&!p.carry.method?'chop':task.prep&&p.carry.method==='chop'?'cook':!p.carry.method?task.method:null;
+ if(next)return [(next==='cook'?'Cook':'Chop')+' the '+item+'.',tr+(item==='carrot'?'u':item==='onion'?'ı':'i')+(next==='cook'?' pişir':' doğra'),next];
+ if(task.plate&&!p.carry.plated)return ['Put it on the plate.','Tabağa koy','plate'];
  return ['Serve the '+item+'.','Tabağı servis et','serve']
 }
-function kitchenWalk(p,dt){
+function kitchenWalk(p,dt){topWalk(p,dt,KITCHEN_WALLS)}
+function topWalk(p,dt,walls){
  const k=1-Math.exp(-dt*19),n=Math.max(1,Math.hypot(p.input.x,p.input.y));
  p.vx+=(p.input.x/n-p.vx)*k;p.vy+=(p.input.y/n-p.vy)*k;
- const oldX=p.x,oldY=p.y,raw=p.input;p.input={x:p.vx,y:p.vy};moveTop(p,dt,KITCHEN_WALLS);p.input=raw;
+ const oldX=p.x,oldY=p.y,raw=p.input;p.input={x:p.vx,y:p.vy};moveTop(p,dt,walls);p.input=raw;
  const dx=p.x-oldX,dy=p.y-oldY,d=Math.hypot(dx,dy);
  p.walking=d>.08;p.stride=(p.stride||0)+d*.145;
  if(p.walking){p.faceX=dx/d;p.faceY=dy/d}
@@ -177,12 +214,21 @@ function kitchenAction(s,p){if(p.busy>0)return;let q=kitchenNear(p);if(q.d>88){f
  if(['tomato','potato','onion','carrot'].includes(q.kind)){if(p.carry?.item===q.kind){p.carry=null;feedback(p,'Returned — geri koydun');return}p.carry={item:q.kind,method:''};feedback(p,q.name);return}
  if(q.kind==='counter'){if(p.carry&&!s.counter){s.counter=p.carry;p.carry=null;feedback(p,'Arkadaşına bıraktın')}else if(!p.carry&&s.counter){p.carry=s.counter;s.counter=null;feedback(p,'Malzemeyi aldın')}else feedback(p,'Tezgâh dolu veya boş');return}
  if(!p.carry){feedback(p,'Önce bir malzeme al');return}
- if(q.kind==='chop'||q.kind==='cook'){if(p.carry.method){feedback(p,'Bu malzeme hazır');return}p.busy=q.kind==='cook'?2:.9;p.preparing=q.kind;feedback(p,q.name+' '+p.carry.item);return}
- let t=s.order.find(t=>!t.done&&t.item===p.carry.item&&t.method===p.carry.method);if(!t){feedback(p,'Siparişteki malzeme ve işlemi kontrol et');return}t.done=true;p.score+=10;p.words++;p.carry=null;s.team+=10;feedback(p,'Served! — Servis edildi');if(s.order.every(t=>t.done)){s.orders++;s.team+=10+Math.max(0,Math.floor((55-s.orderAge)/5));offer(p,'kitchen');if(s.orders>=5)finish(s,'Mutfak tamamlandı!');else setOrder(s)}
+ const task=s.order.find(t=>!t.done&&t.item===p.carry.item);
+ if(q.kind==='plate'){if(!p.carry.method||task?.method!==p.carry.method){feedback(p,'Finish preparing — önce hazırla');return}if(p.carry.plated){feedback(p,'Already plated — tabakta');return}p.carry.plated=true;feedback(p,'Plated — tabağa kondu');return}
+ if(q.kind==='chop'||q.kind==='cook'){const acceptable=task&&(task.prep?(!p.carry.method&&q.kind==='chop'||p.carry.method==='chop'&&q.kind==='cook'):!p.carry.method&&q.kind===task.method);if(!acceptable){feedback(p,'Check the order — siparişi kontrol et');return}p.busy=q.kind==='cook'?2:.9;p.preparing=q.kind;feedback(p,q.name+' '+p.carry.item);return}
+ let t=s.order.find(t=>!t.done&&t.item===p.carry.item&&t.method===p.carry.method&&(!t.plate||p.carry.plated));if(!t){feedback(p,'Siparişteki malzeme ve işlemi kontrol et');return}t.done=true;s.served++;p.score+=10;p.words++;p.carry=null;s.team+=10;feedback(p,'Served! — Servis edildi');if(s.order.every(t=>t.done)){s.orders++;s.team+=10+Math.max(0,Math.floor((55-s.orderAge)/5));offer(p,'kitchen');if(s.orders>=s.orderTarget)finish(s,'Mutfak tamamlandı!');else setOrder(s)}
 }
-function treasureAction(s,p){let n=LANDMARKS.map((v,i)=>({...v,i,d:Math.hypot(v.x-p.x,v.y-p.y)})).sort((a,b)=>a.d-b.d)[0];if(n.d>58){feedback(p,'İşaretli bir yere yaklaş');return}if(n.i!==s.clues[s.found]){feedback(p,'Look near the '+LANDMARKS[s.clues[s.found]].name.toLowerCase()+' — '+LANDMARKS[s.clues[s.found]].tr+' yakınında ara');return}s.found++;s.team+=20;p.score+=20;p.words++;offer(p,'treasure');feedback(p,'Treasure found! — Hazine bulundu');if(s.found===s.clues.length)finish(s,'Tüm hazineler bulundu!')}
+function treasureAction(s,p){
+ if(s.found>=s.clues.length)return;
+ const landmarks=treasureLandmarks(s),find=!s.hasKey,i=find?s.keys[s.found]:s.clues[s.found],q=landmarks[i],role=treasureRoles(s)[find?'finder':'opener'];
+ if(p.id!==role.id){feedback(p,role.name+' · '+(find?'Find the key — anahtarı arıyor':'Open the chest — sandığı açacak'));return}
+ if(Math.hypot(q.x-p.x,q.y-p.y)>58){feedback(p,'Look near the '+q.name.toLowerCase()+' — '+q.tr+' yakınında ara');return}
+ if(find){s.hasKey=true;s.team+=5;p.score+=5;p.words++;offer(p,'treasure');feedback(p,'Key found! — Anahtar bulundu');return}
+ s.hasKey=false;s.found++;s.team+=20;p.score+=20;p.words++;offer(p,'treasure');feedback(p,'Treasure found! — Sandık açıldı');if(s.found===s.clues.length)finish(s,'Tüm hazineler bulundu!')
+}
 function finish(s,result){if(!s.finished){s.finished=true;s.result=result;}}
-function quizAnswer(s,p,a){if(!p.quiz||a.seq!==p.quiz.seq||!Number.isInteger(a.choice)||a.choice<0||a.choice>2)return false;let ok=a.choice===p.quiz.answer;feedback(p,(ok?'Doğru! ':'Doğru cevap: ')+p.quiz.meaning);p.quiz=null;if(ok){p.words++;p.score+=5;if(s.game==='race')p.boost=Math.max(p.boost,4);if(['merge','blocks'].includes(s.game))p.power=Math.min(3,p.power+1);}if(!p.power&&((s.game==='merge'&&!mergePossible(p.board))||(s.game==='blocks'&&!blockPossible(p))))p.done=true;return true}
+function quizAnswer(s,p,a){if(!p.quiz||a.seq!==p.quiz.seq||!Number.isInteger(a.choice)||a.choice<0||a.choice>2)return false;let ok=a.choice===p.quiz.answer;p.lastQuizResult={seq:p.quiz.seq,en:p.quiz.en,tr:p.quiz.tr,reverse:p.quiz.reverse,ok};feedback(p,(ok?'Doğru! ':'Doğru cevap: ')+p.quiz.meaning);p.quiz=null;if(ok){p.words++;p.score+=5;if(s.game==='race')p.boost=Math.max(p.boost,4);if(['merge','blocks'].includes(s.game))p.power=Math.min(3,p.power+1);}if(!p.power&&((s.game==='merge'&&!mergePossible(p.board))||(s.game==='blocks'&&!blockPossible(p))))p.done=true;return true}
 function action(s,id,a){if(!s||s.finished||!a||typeof a!=='object')return false;const p=s.players.find(p=>p.id===id);if(!p)return false;
  if(a.type==='input'){if(s.game==='platform'&&Number.isSafeInteger(a.seq)){if(a.seq<=(p.inputSeq||0))return true;p.inputSeq=a.seq}if(a.jump===true&&!p.input.jump||s.game==='platform'&&Number.isSafeInteger(a.jumpSerial)&&a.jumpSerial>(p.jumpSerial||0))p.jumpQueued=true;if(s.game==='platform'&&Number.isSafeInteger(a.jumpSerial))p.jumpSerial=Math.max(p.jumpSerial||0,a.jumpSerial);p.input={x:clamp(Number(a.x)||0,-1,1),y:clamp(Number(a.y)||0,-1,1),jump:a.jump===true};return true}
  if(a.type==='quiz')return quizAnswer(s,p,a);
@@ -196,13 +242,14 @@ function tick(s,dt){if(!s||s.finished||!Number.isFinite(dt)||dt<=0)return;dt=Mat
  for(const p of s.players){if(p.feedbackTime>0)p.feedbackTime=Math.max(0,p.feedbackTime-dt);
  if(s.game==='platform')platformTick(s,p,dt);
  else if(s.game==='race')raceTick(s,p,dt);
- else if(s.game==='kitchen'){if(p.busy<=0)kitchenWalk(p,dt);else{p.walking=false;p.vx=p.vy=0}if(p.busy>0){p.busy-=dt;if(p.busy<=0&&p.carry){p.carry.method=p.preparing;feedback(p,'Ready — hazır')}}}
- else if(s.game==='treasure'){moveTop(p,dt,WALLS);for(const r of s.relics||[])if(!r.taken&&Math.hypot(p.x-r.x,p.y-r.y)<23){r.taken=true;p.score+=5;s.team+=5;feedback(p,'Relic found! — Hatıra bulundu');offer(p,'treasure')}}}
+ else if(s.game==='kitchen'){if(p.busy<=0)kitchenWalk(p,dt);else{p.walking=false;p.vx=p.vy=0}if(p.busy>0){p.busy=Math.max(0,p.busy-dt);if(p.busy<=0&&p.carry){p.carry.method=p.preparing;feedback(p,'Ready — hazır')}}}
+ else if(s.game==='treasure'){topWalk(p,dt,treasureMap(s).walls);for(const r of s.relics||[])if(!r.taken&&Math.hypot(p.x-r.x,p.y-r.y)<23){r.taken=true;p.score+=5;s.team+=5;feedback(p,'Relic found! — Hatıra bulundu');offer(p,'treasure')}}}
+ if(['merge','blocks'].includes(s.game))for(const p of s.players)advanceChallenge(s,p);
  if(s.game==='platform')platformMechanisms(s,0);
  if(s.game==='platform'&&s.switches.every(Boolean)&&s.players.every(p=>Math.abs(p.x-LEVELS[s.level].gate.x)<32&&p.y>390)){s.team+=20;s.level++;if(s.level>=LEVELS.length){s.level=LEVELS.length-1;finish(s,'Ormanın kapıları açıldı!')}else resetPlatform(s)}
- if(['blocks','merge','race'].includes(s.game)&&s.players.every(p=>p.done)){finish(s,s.game==='race'?'Yarış tamamlandı!':'Bahçe tamamlandı!')}
+ if(['blocks','merge','race'].includes(s.game)&&s.players.every(p=>p.done)){finish(s,s.game==='race'?'Yarış tamamlandı!':s.mode==='daily'&&s.players.every(p=>p.challenge===3)?'Günün görevi tamamlandı!':s.game==='merge'?'Bahçe tamamlandı!':'Bloklar tamamlandı!')}
  if(s.duration!==null&&s.elapsed>=s.duration)finish(s,'Süre doldu');
 }
 function ranked(s){return [...s.players].sort((a,b)=>s.game==='race'?((b.dist||0)-(a.dist||0))||((a.finishTime||9999)-(b.finishTime||9999)):(b.score-a.score))}
-return{platformPredict:(s,p,dt)=>platformTick(s,p,dt,true),platformGateOpen,platformFerry,platformSurfaces,platformNear,platformGoal,platformOwned,kitchenNear,kitchenGoal,GAME,WORDS,BLOCK_WORDS,blockSize,blockDragTarget,PLANTS,GARDEN,planGardenMove,SHAPES,LEVELS,KITCHEN,LANDMARKS,WALLS,create,action,tick,ranked,copy,clamp,lineMerge,mergeMove,mergePossible,canPlace,place,blockPossible,rotated,finish};
+return{platformPredict:(s,p,dt)=>platformTick(s,p,dt,true),platformGateOpen,platformFerry,platformSurfaces,platformNear,platformGoal,platformOwned,kitchenNear,kitchenGoal,raceTrack,raceCurve,TRACKS,TREASURE_MAPS,treasureMap,treasureLandmarks,treasureRoles,treasureGoal,puzzleGoal,CHALLENGES,RECIPES,EXTRA_WORDS,ADVENTURE_WORDS,GAME,WORDS,BLOCK_WORDS,blockSize,blockDragTarget,PLANTS,GARDEN,planGardenMove,SHAPES,LEVELS,KITCHEN,LANDMARKS,WALLS,create,action,tick,ranked,copy,clamp,lineMerge,mergeMove,mergePossible,canPlace,place,blockPossible,rotated,finish};
 });

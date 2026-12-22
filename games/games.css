@@ -252,3 +252,18 @@ html.winterfest #vtg-home-entry{border-top:3px solid #e0e9d9}
 #vtg-root[data-view=play][data-active-game] .vtg-feedback{background:var(--ui-panel);color:var(--ui-text);border-color:var(--ui-border)}
 .vtg-cover-image[data-cover=race]{background-image:none;background-color:#7596A0}
 .vtg-cover-image[data-cover=treasure]{background-image:none;background-color:#86AEA3}
+
+/* v29: touch-first world chooser and distinct travel themes */
+.vtg-choice-label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:750;color:var(--g-muted)}
+.vtg-choice-label select{width:100%;min-height:48px;border:1px solid var(--g-line);border-radius:13px;background:var(--g-card);color:var(--g-text);font:inherit;font-size:16px;padding:8px 12px;outline-offset:3px;touch-action:manipulation}
+#vtg-root[data-view=play][data-active-game=race][data-scene=valley]{--ui-bg:#263E39;--ui-panel:#344E45;--ui-soft:#426254;--ui-border:#91AC9B;--ui-text:#FFF8E9;--ui-muted:#DDE8D8;--ui-accent:#F2D190;--ui-on-accent:#3C3021;--ui-secondary:#ADD6CB;--ui-on-secondary:#26443F;--ui-shadow:#162A25;--ui-board:#4D756D;--ui-mission:#F1E3C8;--ui-mission-text:#344B3D;--ui-mission-muted:#6C5039;--ui-joy:#97BEAA}
+#vtg-root[data-view=play][data-active-game=race][data-scene=night]{--ui-bg:#292B44;--ui-panel:#3D405C;--ui-soft:#50536F;--ui-border:#969CBD;--ui-text:#FFF4E5;--ui-muted:#E0DFF1;--ui-accent:#F4D297;--ui-on-accent:#3C3021;--ui-secondary:#C8C5EB;--ui-on-secondary:#373350;--ui-shadow:#191B30;--ui-board:#3F5273;--ui-mission:#F2E5ED;--ui-mission-text:#3C3856;--ui-mission-muted:#65526C;--ui-joy:#A8ACD0}
+#vtg-root[data-view=play][data-active-game=race][data-scene=snow],#vtg-root[data-view=play][data-active-game=treasure][data-scene=frost]{--ui-bg:#263950;--ui-panel:#354B62;--ui-soft:#48617A;--ui-border:#96B3CD;--ui-text:#FFF7E8;--ui-muted:#D8E5F2;--ui-accent:#F4C899;--ui-on-accent:#442D25;--ui-secondary:#A9D8E6;--ui-on-secondary:#253D4A;--ui-shadow:#152436;--ui-board:#7294AA;--ui-mission:#F2E4D4;--ui-mission-text:#35495B;--ui-mission-muted:#6A5349;--ui-joy:#9BC3D7}
+#vtg-root[data-view=play][data-active-game=treasure][data-scene=amber]{--ui-bg:#402D35;--ui-panel:#554047;--ui-soft:#685054;--ui-border:#BA9485;--ui-text:#FFF6E5;--ui-muted:#F0DCD2;--ui-accent:#F8CF8C;--ui-on-accent:#442C24;--ui-secondary:#B2D8CF;--ui-on-secondary:#244237;--ui-shadow:#261C23;--ui-board:#B08575;--ui-mission:#F8E4BC;--ui-mission-text:#48372C;--ui-mission-muted:#70503B;--ui-joy:#D1AAA1}
+#vtg-root[data-view=play] .vtg-mission [data-mission]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#vtg-root[data-view=play] .vtg-mission [data-submission]{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#vtg-root[data-view=play] .vtg-hud h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vtg-root[data-view=play] :is(button,canvas,[data-joystick]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#vtg-root[data-view=play] .vtg-controls button{min-height:44px}
+@media(max-height:580px) and (orientation:portrait){#vtg-root[data-view=play] .vtg-controls button{min-height:42px}}
+@media(orientation:landscape) and (max-height:600px){#vtg-root[data-view=play] .vtg-controls button{min-height:40px}}
