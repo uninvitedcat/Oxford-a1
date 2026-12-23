@@ -5,4 +5,4 @@ for(const raw of urls){const u=new URL(raw);assert.equal(u.origin,'https://vocab
 assert(read('robots.txt').includes('https://vocabtree.tr/sitemap.xml'));
 const hub=read('ingilizce/index.html');for(const raw of urls.filter(x=>x.includes('/ingilizce/')&&x!=='https://vocabtree.tr/ingilizce/'))assert(hub.includes('href="'+new URL(raw).pathname+'"'),raw);
 const index=read('index.html');for(const m of index.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)){const body=m[1].trim();if(body&&!body.startsWith('{'))new Function(body)}
-assert(index.includes('study-v29.js?v=29'));assert(/games\.js\?v=\d+/.test(index));assert(index.includes('social.js?v=31'));console.log('PASS '+urls.length+' sitemap URLs, canonical links, index JS syntax and internal navigation');
+assert(index.includes('study-v29.js?v=29'));assert(/games\.js\?v=\d+/.test(index));assert(/social\.js\?v=\d+(?:\.\d+)?/.test(index));assert(/okey-engine\.js\?v=\d+(?:\.\d+)?/.test(index));console.log('PASS '+urls.length+' sitemap URLs, canonical links, index JS syntax and internal navigation');
