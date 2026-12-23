@@ -44,3 +44,28 @@ html.vts-open{overflow:hidden}#vts-panel{--ink:#f5eddc;--muted:#b7c8b7;--bg:#142
 .vt31-stage-groups{flex:1;min-height:0}.vt31-new{min-height:34px;align-self:stretch}
 #vts-panel.vts-playing #vt-voice-bar{top:48px;bottom:auto;max-width:min(92vw,480px)}
 @media(orientation:landscape) and (max-height:500px){.vt31-stage{flex:0 1 38%;min-height:30px;max-height:61%}.vt31-new{min-height:24px}#vts-panel.vts-playing #vt-voice-bar{top:34px}}
+
+/* V32: ivory tiles, carved walnut rack, wide felt and compact in-table chat. */
+#vts-panel.vts-playing{background:#102e3b}
+.vt31-table{padding:0 3px 4px;max-width:1200px}
+.vt31-board{border:3px solid #476f79;border-radius:9px 9px 0 0;background:radial-gradient(ellipse at 50% 45%,#2a6172,#163f51 90%);box-shadow:inset 0 0 0 1px #91a6a4,inset 0 0 20px #082d40;grid-template-columns:clamp(35px,10%,76px) minmax(0,1fr) clamp(35px,10%,76px)}
+.vt31-surface{background-color:#12394c;background-image:linear-gradient(#7ba7b41c 1px,transparent 1px),linear-gradient(90deg,#7ba7b41c 1px,transparent 1px);border-color:#7399a45c}
+.vt31-stage{order:-1;flex:0 1 35%;max-height:62%;border-top:0;border-bottom:1px solid #91b1b04a;background:#153b4c80}
+.vt31-public{flex:1}
+.vt31-new{border-color:#9eb6b94a}
+#vts-panel .vt31-rack{height:clamp(110px,29vw,170px);padding:5px 3px 9px;gap:5px 1px;border:2px solid #dca663;border-top:4px solid #f1c47d;border-bottom:8px solid #633616;background:repeating-linear-gradient(1deg,#a55b24 0px,#c58337 3px,#b16d2c 6px,#d3974a 8px,#bd792f 12px);box-shadow:inset 0 3px 5px #ffe0a4,inset 0 -6px 0 #74431d,0 3px 8px #071d29}
+.vt31-slot{border-bottom:3px solid #75411e;box-shadow:0 2px 0 #e3aa64}
+#vts-panel .vt31-rack .vts-tile,#vts-panel .vt31-board .vts-tile{background:linear-gradient(135deg,#fffef8 0%,#f7f5ec 45%,#e2ded0 100%);border:1px solid #c4c2b8;border-top-color:#fff;border-left-color:#fff;box-shadow:inset -2px -2px 2px #bdb9ac80,0 3px 0 #a29b89,0 4px 4px #0005;border-radius:4px;justify-content:space-between;padding:3px 0 5px}
+#vts-panel .vt31-rack .vts-tile{font-size:clamp(17px,5.6vw,35px);font-weight:850}
+#vts-panel .vt31-rack .vts-tile i,#vts-panel .vt31-board .vts-tile i{font-size:0;width:30%;aspect-ratio:1;border-radius:50%;background:linear-gradient(140deg,#c7c3b9,#f8f6ee);box-shadow:inset 0 1px 2px #a39e9280;opacity:1}
+#vts-panel .vts-tile.c0{color:#b6252d}#vts-panel .vts-tile.c1{color:#bd940b}#vts-panel .vts-tile.c2{color:#087ba8}#vts-panel .vts-tile.c3{color:#161a1d}
+#vts-panel .vts-tile.joker i{font-size:10px;background:none;box-shadow:none;width:auto}
+#vts-panel .vt31-rack .vt32-valid{border-bottom:3px solid #72a986}
+.vt32-rackhead{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;background:linear-gradient(#835020,#b77b38);color:#fff1ce;font-size:11px;flex:none;border-top:1px solid #e4b67d}
+.vt32-rackhead strong{font-size:19px;font-variant-numeric:tabular-nums}.vt32-rackhead small{font-size:11px;font-weight:500}
+.vt31-player,.vt31-self{position:relative;z-index:3}.vt32-bubble{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:8;background:#fff8e8;color:#26333a;border:1px solid #d5c6aa;border-radius:10px;padding:7px 9px;min-width:72px;width:max-content;max-width:min(160px,42vw);white-space:normal;overflow-wrap:anywhere;box-shadow:0 3px 10px #0005;font:600 12px/1.3 system-ui;text-align:left;pointer-events:none}
+.vp1 .vt32-bubble{left:auto;right:0;transform:none}.vp3 .vt32-bubble{left:0;transform:none}.vt31-self .vt32-bubble{top:auto;bottom:100%}
+.vt31-table .vt32-chat{bottom:auto;top:4px;right:4px;width:min(94%,340px);padding:8px;z-index:12;box-shadow:0 6px 24px #0008}.vt32-chathead{display:flex;align-items:center;justify-content:space-between}.vt32-chathead button{min-height:30px!important;padding:2px 12px!important}.vt32-chat .vts-chat-log{max-height:100px}.vt32-chat input{font-size:16px!important}
+.vt31-status{bottom:calc(clamp(110px,29vw,170px) + 35px)}
+@media(orientation:portrait){.vt31-board{grid-template-columns:36px minmax(0,1fr) 36px;gap:2px;padding:4px 1px;grid-template-rows:42px 1fr 1fr 38px}.vt31-player.vp1 b,.vt31-player.vp3 b{max-width:35px}.vt31-player small{font-size:8px}.vt31-rack .vts-tile{min-width:0}.vt31-stage{flex-basis:36%}.vt31-head{gap:5px}.vt31-head-controls{gap:3px}#vts-panel .vt31-head-controls button{width:31px}}
+@media(orientation:landscape) and (max-height:500px){#vts-panel .vt31-rack{height:88px;max-width:850px}.vt32-rackhead{width:min(100%,850px);align-self:center;padding:1px 10px}.vt32-rackhead strong{font-size:15px}.vt31-status{bottom:112px}.vt31-stage{flex-basis:38%}}
